@@ -1,8 +1,21 @@
 {
   "repository": "NVlabs/SoL-Pi",
-  "fetchedAt": "2026-11-29T07:20:46.199Z",
+  "fetchedAt": "2026-11-29T08:23:24.086Z",
   "currentStars": 3703,
   "weeks": [
+    {
+      "week": 1795910400,
+      "total": 0,
+      "days": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
     {
       "week": 1795305600,
       "total": 13,
