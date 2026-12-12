@@ -64,18 +64,22 @@ describe("action fusion renderers on a host without built-in renderers", () => {
 
 			expect(call).toContain("⚡ SoL-Pi · Action Fusion");
 			expect(call).toContain("Money saved · 1 model round-trip avoided");
+			expect(call).toContain("target.ts");
+			expect(call).toContain("npm test");
+			expect(rendered).toContain("ok");
 			expect(rendered).toContain("Money saved · 1 model round-trip avoided");
 		}
 	});
 
-	it("renders nothing of its own for an unfused call without the built-in renderers", () => {
-		const { write } = loadFusedTools();
-		const args = { path: "target.ts", content: "export {};\n" };
-		const context = { args, cwd, isError: false };
-
-		expect(componentText(write.renderCall!(args, plainTheme, context as never))).toBe("");
-		expect(
-			componentText(write.renderResult!(result, { expanded: false, isPartial: false }, plainTheme, context as never)),
-		).toBe("");
+	it("renders unfused calls and errors without the built-in renderers", () => {
+		const { edit, write } = loadFusedTools();
+		for (const tool of [edit, write]) {
+			const args = { path: "target.ts", content: "export {};" };
+			const context = { args, cwd, isError: true };
+			const error = { content: [{ type: "text" as const, text: "mutation failed" }], details: undefined };
+			expect(componentText(tool.renderCall!(args, plainTheme, context as never))).toContain("target.ts");
+			expect(componentText(tool.renderResult!(error, { expanded: false, isPartial: false }, plainTheme, context as never)))
+				.toContain("mutation failed");
+		}
 	});
 });

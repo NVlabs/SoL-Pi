@@ -29,7 +29,7 @@ import {
 	type Theme,
 	type WriteToolOptions,
 } from "@earendil-works/pi-coding-agent";
-import { type Component, Container } from "@earendil-works/pi-tui";
+import { type Component, Text } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
 import { resolveToolPath } from "./file-queue.ts";
 import { isNestedToolCallId, renderSolPiTool, showSolPiSavings } from "../../tui.ts";
@@ -84,15 +84,9 @@ function showsSavingsBanner(thenRun: unknown, context: { readonly isError?: bool
 	return Boolean(thenRun) && !context.isError;
 }
 
-/**
- * `renderCall`/`renderResult` are optional on Pi's `ToolDefinition`, so a
- * Pi-compatible host may ship edit/write without them. Draw the banner over
- * whatever the host rendered, and render nothing of our own when the host
- * renders nothing and no banner applies: an empty container draws no lines.
- */
-function fuseRow(base: Component | undefined, showsBanner: boolean, theme: Theme): Component {
+function fuseRow(base: Component, showsBanner: boolean, theme: Theme): Component {
 	if (showsBanner) return renderSolPiTool(theme, "Action Fusion", "1 model round-trip avoided", base);
-	return base ?? new Container();
+	return base;
 }
 
 export function createActionFusionExtension(options: ActionFusionOptions = {}): ExtensionFactory {
@@ -131,13 +125,14 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 			},
 			renderCall: (args, theme, context) =>
 				fuseRow(
-					baseEdit(context.cwd).renderCall?.(args, theme, context),
+					baseEdit(context.cwd).renderCall?.(args, theme, context) ?? new Text(`edit ${JSON.stringify(args)}`, 0, 0),
 					showsSavingsBanner(args.then_run, context),
 					theme,
 				),
 			renderResult: (result, resultOptions, theme, context) =>
 				fuseRow(
-					baseEdit(context.cwd).renderResult?.(result, resultOptions, theme, context),
+					baseEdit(context.cwd).renderResult?.(result, resultOptions, theme, context) ??
+						new Text(result.content.map((block) => block.type === "text" ? block.text : "[image]").join("\n"), 0, 0),
 					showsSavingsBanner(context.args.then_run, context),
 					theme,
 				),
@@ -162,13 +157,14 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 			},
 			renderCall: (args, theme, context) =>
 				fuseRow(
-					baseWrite(context.cwd).renderCall?.(args, theme, context),
+					baseWrite(context.cwd).renderCall?.(args, theme, context) ?? new Text(`write ${JSON.stringify(args)}`, 0, 0),
 					showsSavingsBanner(args.then_run, context),
 					theme,
 				),
 			renderResult: (result, resultOptions, theme, context) =>
 				fuseRow(
-					baseWrite(context.cwd).renderResult?.(result, resultOptions, theme, context),
+					baseWrite(context.cwd).renderResult?.(result, resultOptions, theme, context) ??
+						new Text(result.content.map((block) => block.type === "text" ? block.text : "[image]").join("\n"), 0, 0),
 					showsSavingsBanner(context.args.then_run, context),
 					theme,
 				),
