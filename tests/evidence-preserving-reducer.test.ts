@@ -303,6 +303,25 @@ describe("evidence-preserving reducer", () => {
 		expect(DIAGNOSTIC_COMMAND.test("rg test src")).toBe(false);
 	});
 
+	it("recognizes diagnostic commands behind env and time without admitting command arguments", () => {
+		for (const command of [
+			"env RUST_BACKTRACE=1 cargo test",
+			"time pytest",
+			"time -p env MODE=test cargo check",
+			"env -- time pytest -q",
+		]) {
+			expect([command, DIAGNOSTIC_COMMAND.test(command)]).toEqual([command, true]);
+		}
+		for (const command of [
+			"env RUST_BACKTRACE=1 cargo publish",
+			"time cargo fmt",
+			"env echo pytest",
+			"echo time pytest",
+		]) {
+			expect([command, DIAGNOSTIC_COMMAND.test(command)]).toEqual([command, false]);
+		}
+	});
+
 	it("admits only the diagnostic cargo subcommands", () => {
 		for (const command of [
 			"cargo build",

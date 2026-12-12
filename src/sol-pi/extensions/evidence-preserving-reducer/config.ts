@@ -120,7 +120,18 @@ function isShellAssignment(token: string): boolean {
 
 function segmentRunsDiagnostic(tokens: readonly string[]): boolean {
 	let index = 0;
-	while (isShellAssignment(tokens[index] ?? "")) index += 1;
+	while (true) {
+		while (isShellAssignment(tokens[index] ?? "")) index += 1;
+		if (tokens[index] === "time") {
+			index += 1;
+			if (tokens[index] === "-p") index += 1;
+		} else if (tokens[index] === "env") {
+			index += 1;
+			if (tokens[index] === "--") index += 1;
+		} else {
+			break;
+		}
+	}
 	// NUL separates argv entries without treating whitespace inside an entry as a boundary.
 	if (NON_CARGO_DIAGNOSTIC_COMMAND.test(tokens.slice(index).join("\0"))) return true;
 	if ((tokens[index] ?? "").toLowerCase() !== "cargo") return false;
