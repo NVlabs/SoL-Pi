@@ -65,7 +65,7 @@ describe("action fusion renderers on a host without built-in renderers", () => {
 			expect(call).toContain("⚡ SoL-Pi · Action Fusion");
 			expect(call).toContain("Money saved · 1 model round-trip avoided");
 			expect(call).toContain("target.ts");
-			expect(call).toContain("npm test");
+			expect(call).not.toContain("npm test");
 			expect(rendered).toContain("ok");
 			expect(rendered).toContain("Money saved · 1 model round-trip avoided");
 		}
@@ -80,6 +80,34 @@ describe("action fusion renderers on a host without built-in renderers", () => {
 			expect(componentText(tool.renderCall!(args, plainTheme, context as never))).toContain("target.ts");
 			expect(componentText(tool.renderResult!(error, { expanded: false, isPartial: false }, plainTheme, context as never)))
 				.toContain("mutation failed");
+		}
+	});
+
+	it("omits mutation contents and commands from fallback calls", () => {
+		const { edit, write } = loadFusedTools();
+		for (const tool of [edit, write]) {
+			const args = { path: "target.ts", content: "private-content", edits: [{ oldText: "private-old", newText: "private-new" }], then_run: { command: "private-command" } };
+			const call = componentText(tool.renderCall!(args, plainTheme, { args, cwd, isError: false } as never));
+			expect(call).toContain("target.ts");
+			expect(call).not.toContain("private-");
+		}
+	});
+
+	it("limits collapsed text and preserves full text and image placeholders when expanded", () => {
+		const { edit, write } = loadFusedTools();
+		for (const tool of [edit, write]) {
+			const args = { path: "target.ts" };
+			const context = { args, cwd, isError: true };
+			const result = {
+				content: [{ type: "text" as const, text: `${"x".repeat(2100)}\nlast line` }, { type: "image" as const, data: "ignored", mimeType: "image/png" }],
+				details: undefined,
+			};
+			const collapsed = componentText(tool.renderResult!(result, { expanded: false, isPartial: false }, plainTheme, context as never));
+			const expanded = componentText(tool.renderResult!(result, { expanded: true, isPartial: false }, plainTheme, context as never));
+			expect(collapsed).toContain("expand to see more");
+			expect(collapsed).not.toContain("last line");
+			expect(expanded).toContain("last line");
+			expect(expanded).toContain("[image]");
 		}
 	});
 });

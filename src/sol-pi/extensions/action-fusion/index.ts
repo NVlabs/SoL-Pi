@@ -89,6 +89,13 @@ function fuseRow(base: Component, showsBanner: boolean, theme: Theme): Component
 	return base;
 }
 
+function fallbackResult(text: string, expanded: boolean): Component {
+	if (expanded) return new Text(text, 0, 0);
+	const lines = text.split("\n");
+	const preview = lines.slice(0, 10).join("\n").slice(0, 2000);
+	return new Text(preview + (lines.length > 10 || preview.length < text.length ? "\n... (expand to see more)" : ""), 0, 0);
+}
+
 export function createActionFusionExtension(options: ActionFusionOptions = {}): ExtensionFactory {
 	const baseEdit = memoizeByCwd((cwd: string) => createEditToolDefinition(cwd, options.editOptions));
 	const baseWrite = memoizeByCwd((cwd: string) => createWriteToolDefinition(cwd, options.writeOptions));
@@ -125,14 +132,14 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 			},
 			renderCall: (args, theme, context) =>
 				fuseRow(
-					baseEdit(context.cwd).renderCall?.(args, theme, context) ?? new Text(`edit ${JSON.stringify(args)}`, 0, 0),
+					baseEdit(context.cwd).renderCall?.(args, theme, context) ?? new Text(`edit ${args.path ?? ""}`, 0, 0),
 					showsSavingsBanner(args.then_run, context),
 					theme,
 				),
 			renderResult: (result, resultOptions, theme, context) =>
 				fuseRow(
 					baseEdit(context.cwd).renderResult?.(result, resultOptions, theme, context) ??
-						new Text(result.content.map((block) => block.type === "text" ? block.text : "[image]").join("\n"), 0, 0),
+						fallbackResult(result.content.map((block) => block.type === "text" ? block.text : "[image]").join("\n"), resultOptions.expanded),
 					showsSavingsBanner(context.args.then_run, context),
 					theme,
 				),
@@ -157,14 +164,14 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 			},
 			renderCall: (args, theme, context) =>
 				fuseRow(
-					baseWrite(context.cwd).renderCall?.(args, theme, context) ?? new Text(`write ${JSON.stringify(args)}`, 0, 0),
+					baseWrite(context.cwd).renderCall?.(args, theme, context) ?? new Text(`write ${args.path ?? ""}`, 0, 0),
 					showsSavingsBanner(args.then_run, context),
 					theme,
 				),
 			renderResult: (result, resultOptions, theme, context) =>
 				fuseRow(
 					baseWrite(context.cwd).renderResult?.(result, resultOptions, theme, context) ??
-						new Text(result.content.map((block) => block.type === "text" ? block.text : "[image]").join("\n"), 0, 0),
+						fallbackResult(result.content.map((block) => block.type === "text" ? block.text : "[image]").join("\n"), resultOptions.expanded),
 					showsSavingsBanner(context.args.then_run, context),
 					theme,
 				),
