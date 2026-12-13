@@ -1,0 +1,106 @@
+# Built-in defaults. Your user config (~/.config/sol-pi-swarm/config.toml) and a project's
+# swarm.toml override any key here. The values are the configuration of the published SoL-Pi v2
+# result (EdgeBench, 51 tasks): a Claude Opus 5.5 (high) coordinator with up to 20 GPT-6.1-Sol
+# (xhigh) workers, each handing the routine rest of a task to GPT-6-Luna.
+
+[providers.openai]
+base_url = "https://api.openai.com/v1"
+key_file = "~/.config/sol-pi-swarm/openai.key"
+auth = "bearer"                     # Authorization: Bearer <key>
+
+[providers.anthropic]
+base_url = "https://api.anthropic.com/v1"
+key_file = "~/.config/sol-pi-swarm/anthropic.key"
+auth = "x-api-key"                  # x-api-key: <key>; "bearer" for gateways that expect it
+
+# A model entry is everything the harness and the agent runtime need to know about one model.
+# context_window is the window declared to the agent runtime (it decides when to compact).
+# Prices are USD per million tokens; they are used only to report comparison costs.
+[models.opus]
+provider = "anthropic"
+id = "claude-opus-5-5"
+api = "anthropic-messages"
+context_window = 272000
+max_output_tokens = 128000
+input = ["text"]
+reasoning = true
+thinking_levels = { off = false, minimal = "low", low = "low", medium = "medium", high = "high", xhigh = "xhigh" }
+compat = { forceAdaptiveThinking = true, supportsLongCacheRetention = true }
+price = { input = 4, output = 20, cache_read = 0.2, cache_write = 5, cache_write_1h = 8 }
+
+[models.sol]
+provider = "openai"
+id = "gpt-6.1-sol"
+api = "openai-responses"
+context_window = 272000
+max_output_tokens = 128000
+input = ["text", "image"]
+reasoning = true
+thinking_levels = { xhigh = "xhigh", max = "max", minimal = "low", off = "low" }
+price = { input = 2, output = 10, cache_read = 0.1, cache_write = 2.5 }
+price_tiers = [{ input_tokens_above = 272000, input = 4, output = 15, cache_read = 0.2, cache_write = 5 }]
+
+[models.luna]
+provider = "openai"
+id = "gpt-6-luna"
+api = "openai-responses"
+context_window = 272000
+max_output_tokens = 128000
+input = ["text", "image"]
+reasoning = true
+thinking_levels = { xhigh = "xhigh", max = "max", minimal = "low" }
+price = { input = 0.1, output = 0.5, cache_read = 0.01, cache_write = 0.125 }
+price_tiers = [{ input_tokens_above = 272000, input = 0.2, output = 0.75, cache_read = 0.02, cache_write = 0.25 }]
+
+[coordinator]
+runtime = "pi"                      # "pi", or "codex" when the codex_coordinator feature is enabled
+model = "opus"
+thinking = "high"
+
+[worker]
+runtime = "pi"
+model = "sol"
+thinking = "xhigh"
+
+# Hand the rest of a task to a cheaper model once a judge says it is safe (docs/configuration.md).
+[worker.model_handoff]
+enabled = true
+to = "luna"                         # the judge defaults to this model too
+judge_thinking = "high"
+min_calls = 10                      # first judgment at this many model calls in a task
+every_calls = 10                    # then again after this many further calls
+
+[reducer]
+model = "sol"                       # SoL-Pi's evidence-preserving reducer
+
+[team]
+mode = "swarm"                      # "swarm", or "single" when the single_mode feature is enabled
+max_workers = 20                    # an upper bound; the coordinator decides how many to create
+# max_concurrent = 20               # worker turns at once; defaults to max_workers
+shared_line_limit = 4               # actors (coordinator included) that may share one work line
+knowledge_scope = "team"            # findings and notes reach the whole team; "group" keeps them inside a worker's group
+push_updates = true                 # teammates' notes, findings, reports and the summary reach a working worker between steps
+
+[runtime.pi]
+executable = "pi"
+sol_pi = true                       # load SoL-Pi into workers; false runs plain Pi
+sol_pi_path = "~/.local/share/sol-pi-swarm/sol-pi"
+
+[runtime.codex]
+executable = "codex"
+auto_compact_tokens = 128000
+
+[isolation]
+mode = "none"                       # "none" or "bubblewrap" (Linux only)
+
+[gateway]
+anthropic_cache_ttl = "1h"          # "1h" or "5m"; long coordinator waits need the 1-hour tier
+
+[dashboard]
+port = 8890                         # 0 disables the live dashboard
+
+# Optional features. install.sh asks about them; you can also switch them here.
+[features]
+codex_coordinator = false           # allow coordinator.runtime = "codex"
+task_models = false                 # let the coordinator choose a model, tools and context per task
+single_mode = false                 # allow team.mode = "single" (one agent, no workers)

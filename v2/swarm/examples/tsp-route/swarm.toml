@@ -1,0 +1,13 @@
+# Example with a scorer: workers submit work lines, the coordinator promotes better candidates.
+[task]
+statement = "TASK.md"
+time_limit = "30m"
+
+[evaluation]
+command = "python3 score.py"
+direction = "minimize"
+timeout = "2m"
+parallel = 3
+
+[team]
+max_workers = 4

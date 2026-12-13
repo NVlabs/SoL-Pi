@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoL-Pi Swarm</title>
+<style>
+:root{--bg:#f4f6f8;--ink:#172d3b;--muted:#6f7c87;--line:#e2e8ec;--card:#fff;--green:#07836b;--amber:#a8670d;--red:#c14b4b;--blue:#3672c5;--head:#122b36}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a20;--ink:#dce6ec;--muted:#8d9ba5;--line:#22343e;--card:#15242c;--head:#0b151a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+header{background:var(--head);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+header h1{margin:0;font-size:18px}header .sub{color:#a9bcc6;font-size:12px}.bar{height:5px;background:#2a4653;border-radius:4px;overflow:hidden;width:260px;margin-top:8px}.bar div{height:100%;background:#54c6a8}
+main{max-width:1500px;margin:auto;padding:20px 16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:10px}.card{padding:14px}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}.big{font-size:24px;font-weight:650;margin-top:6px;font-variant-numeric:tabular-nums}
+.panel{padding:16px;margin-bottom:16px;overflow:auto}.panel h2{font-size:14px;margin:0 0 10px}.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}@media (max-width:900px){.grid{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:11px}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;background:#e8eef2;color:#516672}.running,.complete,.done{background:#dff3ea;color:var(--green)}.starting,.queued{background:#e7eefb;color:var(--blue)}
+.blocked,.checkpoint,.draining,.stopping,.releasing,.interrupted{background:#fbefd9;color:var(--amber)}.error,.negative,.failed{background:#fbe3e3;color:var(--red)}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:12px}.muted{color:var(--muted)}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}.goal{max-width:520px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="title">SoL-Pi Swarm</h1><div class="sub" id="subtitle">loading…</div><div class="bar"><div id="progress" style="width:0"></div></div></div>
+  <div class="sub" id="updated"></div>
+</header>
+<main>
+  <div class="cards" id="cards"></div>
+  <div class="grid">
+    <div>
+      <div class="panel"><h2>Workers</h2><table><thead><tr><th>worker</th><th>status</th><th>line</th><th>task</th><th>last report</th></tr></thead><tbody id="workers"></tbody></table></div>
+      <div class="panel"><h2>Versions</h2><table><thead><tr><th>#</th><th>min</th><th>by</th><th>line</th><th>score</th><th>note</th></tr></thead><tbody id="versions"></tbody></table></div>
+      <div class="panel" id="candidatesPanel"><h2>Scored candidates</h2><table><thead><tr><th>min</th><th>worker</th><th>line</th><th>score</th><th>note</th></tr></thead><tbody id="candidates"></tbody></table></div>
+      <div class="panel"><h2>Recent reports</h2><table><thead><tr><th>task</th><th>worker</th><th>outcome</th><th>summary</th></tr></thead><tbody id="reports"></tbody></table></div>
+    </div>
+    <div>
+      <div class="panel"><h2>Coordinator</h2><div class="msg" id="coordinator"></div></div>
+      <div class="panel"><h2>Shared summary</h2><div class="msg" id="summary"></div></div>
+      <div class="panel"><h2>Work lines</h2><table><thead><tr><th>line</th><th>parent</th><th>members</th></tr></thead><tbody id="lines"></tbody></table></div>
+      <div class="panel"><h2>Events</h2><table><tbody id="events"></tbody></table></div>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pill = s => `<span class="pill ${esc(s)}">${esc(s)}</span>`;
+const minutes = s => s == null ? '' : (s / 60).toFixed(1);
+const card = (label, value, hint='') => `<div class="card"><div class="label">${esc(label)}</div><div class="big">${esc(value)}</div><div class="muted">${esc(hint)}</div></div>`;
+
+function render(d) {
+  const run = d.run || {}, state = d.state || {}, ops = d.operations || {}, versions = (d.versions || {}).versions || [];
+  const duration = run.duration_seconds || 1, elapsed = d.elapsed_seconds || 0;
+  $('title').textContent = run.label || run.id || 'SoL-Pi Swarm';
+  const coordinator = run.coordinator || {}, worker = run.worker || {};
+  $('subtitle').textContent = `${state.status || 'preparing'} · ${minutes(elapsed)} of ${minutes(duration)} min · coordinator ${coordinator.model} (${coordinator.thinking}) · workers ${worker.model} (${worker.thinking})${run.sol_pi ? ' + SoL-Pi' : ''} · ${run.scored ? 'scored (' + run.direction + ')' : 'no scorer'}`;
+  $('progress').style.width = Math.min(100, 100 * elapsed / duration) + '%';
+  $('updated').textContent = 'updated ' + new Date(d.updated_at * 1000).toLocaleTimeString();
+  const best = versions[versions.length - 1] || {};
+  const counts = ops.counts || {}, fb = ops.feedback || {}, usage = d.usage || {};
+  $('cards').innerHTML = [
+    card('Status', state.status || 'preparing', state.interruption_reason || ''),
+    card('Workers running', counts.running || 0, `${(ops.workers || []).length} created · max ${run.max_workers ?? 0}`),
+    card('Decisions pending', fb.decisions || 0, `${fb.undelivered || 0} reports undelivered`),
+    card('Versions recorded', Math.max(0, versions.length - 1), best.version ? `latest v${best.version} by ${best.worker}` : 'only the import'),
+    card(run.scored ? 'Best score' : 'Latest version', run.scored ? (best.score ?? '—') : (best.version ?? 0), best.summary || ''),
+    card('Comparison cost', '$' + (usage.settled_usd || 0).toFixed(2), Object.entries(usage.by_role_usd || {}).map(([k, v]) => `${k} $${v.toFixed(2)}`).join(' · ')),
+    card('Shared evidence', (ops.evidence || {}).entries || 0, `${(ops.evidence || {}).citations || 0} citations`),
+  ].join('');
+  $('workers').innerHTML = (ops.workers || []).map(w => {
+    const task = w.active || w.next;
+    const latest = w.latest && w.latest.result ? `${w.latest.id} ${w.latest.result.outcome}: ${w.latest.result.summary || (w.latest.result.note || '').slice(0, 140)}` : '';
+    return `<tr><td class="mono">${esc(w.id)}${w.group != null ? ' g' + esc(w.group) : ''}</td><td>${pill(w.status)}${w.blocked_reason ? '<div class="muted">' + esc(w.blocked_reason) + '</div>' : ''}${w.last_error ? '<div class="muted">' + esc(String(w.last_error).slice(0, 120)) + '</div>' : ''}</td>
+      <td class="mono">${esc(w.line || '')}</td><td class="goal">${task ? '<span class="mono">' + esc(task.id) + '</span> ' + esc(task.goal.slice(0, 220)) : '<span class="muted">—</span>'}</td><td class="goal muted">${esc(latest)}</td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="muted">No workers yet.</td></tr>';
+  $('versions').innerHTML = versions.slice().reverse().map(v => `<tr><td>${v.version}</td><td>${minutes(v.elapsed_seconds)}</td><td class="mono">${esc(v.worker)}</td><td class="mono">${esc(v.line || '')}</td><td>${esc(v.score ?? '')}</td><td class="goal">${esc((v.note || '').slice(0, 240))}</td></tr>`).join('');
+  $('candidatesPanel').style.display = run.scored ? '' : 'none';
+  $('candidates').innerHTML = (d.candidates || []).slice(-30).reverse().map(c => `<tr><td>${minutes(c.elapsed_seconds)}</td><td class="mono">${esc(c.worker)}</td><td class="mono">${esc(c.line)}</td><td>${c.correct ? esc(c.score) : pill('invalid')}</td><td class="goal muted">${esc(c.note.slice(0, 200))}</td></tr>`).join('');
+  $('reports').innerHTML = (ops.reports || []).map(r => `<tr><td class="mono">${esc(r.id)}</td><td class="mono">${esc(r.worker)}</td><td>${pill(r.state)}</td><td class="goal">${esc((r.result && (r.result.summary || r.result.note) || '').slice(0, 260))}</td></tr>`).join('');
+  $('coordinator').textContent = (d.coordinator_messages || []).slice(-3).join('\n\n———\n\n') || 'No coordinator message yet.';
+  $('summary').textContent = (d.summary || {}).summary || 'Nothing published yet.';
+  const lines = (d.lines || {}).lines || {}, members = (d.lines || {}).members || {};
+  $('lines').innerHTML = Object.values(lines).map(l => `<tr><td class="mono">${esc(l.name)} ${l.state !== 'open' ? pill(l.state) : ''}</td><td class="mono">${esc(l.parent || '')}</td><td class="mono">${esc(Object.entries(members).filter(([, n]) => n === l.name).map(([a]) => a).join(' '))}</td></tr>`).join('');
+  $('events').innerHTML = (ops.events || []).slice(0, 40).map(e => `<tr><td class="muted">${new Date(e.time * 1000).toLocaleTimeString()}</td><td class="mono">${esc(e.kind)}</td><td class="muted">${esc(Object.entries(e.data).map(([k, v]) => k + '=' + (typeof v === 'object' ? JSON.stringify(v) : v)).join(' ').slice(0, 160))}</td></tr>`).join('');
+}
+
+async function refresh() {
+  try {
+    const response = await fetch('/api/status', {cache: 'no-store'});
+    render(await response.json());
+  } catch (error) {
+    $('updated').textContent = 'connection lost; retrying';
+  }
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

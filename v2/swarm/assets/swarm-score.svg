@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="316.8pt" height="198pt" viewBox="0 0 316.8 198" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>EdgeBench, 51 tasks: SoL-Pi Swarm against Codex ultra and Claude Code ultracode, mean score</title>
+ <title>EdgeBench, 51 tasks: SoL-Pi Swarm against Codex ultra and Claude Code ultracode, mean score</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>EdgeBench, 51 tasks: SoL-Pi Swarm against Codex ultra and Claude Code ultracode, mean score</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 198 
+L 316.8 198 
+L 316.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 15.953594 171.710313 
+L 313.641632 171.710313 
+L 313.641632 22.8 
+L 15.953594 22.8 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 8.4px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(35.830138 183.455332)">Claude Code</text>
+      <text style="font-size: 8.4px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(22.294326 192.602473)">ultracode · Opus 5.5</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 8.4px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(144.955238 183.455332)">Codex CLI</text>
+      <text style="font-size: 8.4px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(130.0203 192.597715)">ultra · GPT-6.1 Sol</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 8.4px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(244.040368 183.455332)">SoL-Pi Swarm</text>
+      <text style="font-size: 8.4px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(232.478556 192.602637)">Opus + Sol → Luna</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 15.953594 171.710313 
+L 313.641632 171.710313 
+" clip-path="url(#pebc6c138b2)" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="12.453594" y="174.804429" transform="rotate(-0 12.453594 174.804429)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 15.953594 136.672592 
+L 313.641632 136.672592 
+" clip-path="url(#pebc6c138b2)" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_5">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="12.453594" y="139.766708" transform="rotate(-0 12.453594 139.766708)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 15.953594 101.634871 
+L 313.641632 101.634871 
+" clip-path="url(#pebc6c138b2)" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="12.453594" y="104.728988" transform="rotate(-0 12.453594 104.728988)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 15.953594 66.597151 
+L 313.641632 66.597151 
+" clip-path="url(#pebc6c138b2)" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="12.453594" y="69.691267" transform="rotate(-0 12.453594 69.691267)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 15.953594 31.55943 
+L 313.641632 31.55943 
+" clip-path="url(#pebc6c138b2)" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="12.453594" y="34.653546" transform="rotate(-0 12.453594 34.653546)">80</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 34.232684 171.710313 
+L 86.458655 171.710313 
+L 86.458655 54.018609 
+L 34.232684 54.018609 
+z
+" clip-path="url(#pebc6c138b2)" style="fill: #d3d6d0"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 138.684627 171.710313 
+L 190.910598 171.710313 
+L 190.910598 45.574518 
+L 138.684627 45.574518 
+z
+" clip-path="url(#pebc6c138b2)" style="fill: #9fa49b"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 243.13657 171.710313 
+L 295.362542 171.710313 
+L 295.362542 43.770076 
+L 243.13657 43.770076 
+z
+" clip-path="url(#pebc6c138b2)" style="fill: #76b900"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 15.953594 171.710313 
+L 313.641632 171.710313 
+" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077" x="60.34567" y="49.14636" transform="rotate(-0 60.34567 49.14636)">67.18</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077" x="164.797613" y="40.702269" transform="rotate(-0 164.797613 40.702269)">72.00</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="269.249556" y="38.897827" transform="rotate(-0 269.249556 38.897827)">73.03</text>
+   </g>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="6.336" y="14.574287" transform="rotate(-0 6.336 14.574287)">EdgeBench, 51 tasks · mean score (0–100)</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pebc6c138b2">
+   <rect x="15.953594" y="22.8" width="297.688038" height="148.910313"/>
+  </clipPath>
+ </defs>
+</svg>

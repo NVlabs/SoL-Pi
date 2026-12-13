@@ -1,0 +1,13 @@
+# Dynamic task and lifecycle contract
+
+The coordinator chooses work, team size, grouping and when to reconsider its approach. There is no required plan format, group size, planning cadence or minimum participation count.
+
+- `team` creates groups/workers on demand; `observe` returns the authoritative roster. IDs are allocated by infrastructure, never invented by a model. Repeat a mutation with the same `request_id` to recover its receipt safely.
+- A worker has one active and one pending task. `dispatch` replaces only pending work. To change active work, cancel it and dispatch its replacement. Allowances are coordinator-selected positive seconds within the remaining run budget; omitting an allowance permits work until the global deadline. No fixed research cadence is required.
+- The supervisor supplies task and invocation identities. Workers read `work`, execute that assignment, report evidence and end the invocation. At the selected deadline the supervisor retains an explicit checkpoint if no report arrived. A checkpoint caused by termination is not a negative research result.
+- `handoff` requests a report and drains the current task, then stops the worker. Workers see the request in `work`; otherwise the existing task deadline bounds the wait. `stop` interrupts the exact invocation; `release` additionally frees worker capacity after process exit. Pending work is cancelled with a receipt. `resume` preserves the native session and work line. Released IDs are never reused; evidence, sessions and artifacts remain accessible.
+- `move` changes an idle worker's group (or removes membership with null). Finish or cancel existing assignments before moving; task provenance keeps its original group. Groups have no predefined roles or size and may be closed after members leave.
+- Task IDs and invocation generations fence stale reports. Process exit acknowledgement, not a coordinator request, frees concurrency. The supervisor enforces the global deadline and configured resource limits.
+- Reports enter shared evidence independently of coordinator approval. {report_access}. Reading evidence is not proof of correctness or permission to alter another work line. Cite evidence actually used; preserve uncertainty and conditions.
+- Feedback delivery and semantic decisions are separate. Two undelivered reports or one unresolved consequential decision block only that worker's next task. {attention} reports need `resolve`; ordinary reports remain searchable. `resolve.accept` is not {version_action}.
+- Only the coordinator assigns tasks and records delivered versions. Workers cannot spawn agents or change models, budgets, credentials, harness{protected} or the version history. Use the runtime's configured tools and authorization boundaries.
