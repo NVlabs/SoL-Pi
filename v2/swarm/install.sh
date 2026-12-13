@@ -13,8 +13,9 @@ SOL_PI_REPO="https://github.com/NVlabs/SoL-Pi.git"
 SOL_PI_REF="main"
 SOL_PI_PATH=""
 SOL_PI_CLONE=0
+NO_SOL_PI=0
 # In a SoL-Pi checkout (this directory is v2/swarm), the workers load the SoL-Pi of the same checkout.
-HOST_SOL_PI="$(cd "$REPO/../.." 2>/dev/null && pwd)"
+HOST_SOL_PI="$(cd "$REPO/../.." 2>/dev/null && pwd || true)"
 grep -qs '"name": "sol-pi"' "$HOST_SOL_PI/package.json" || HOST_SOL_PI=""
 CODEX_COORDINATOR="ask"
 TASK_MODELS="ask"
@@ -59,9 +60,9 @@ while [ $# -gt 0 ]; do
     --yes) YES=1 ;;
     --prefix) PREFIX="$2"; shift ;;
     --pi-version) PI_VERSION="$2"; shift ;;
-    --no-sol-pi) SOL_PI="no" ;;
-    --sol-pi-repo) SOL_PI_REPO="$2"; SOL_PI_CLONE=1; shift ;;
-    --sol-pi-ref) SOL_PI_REF="$2"; SOL_PI_CLONE=1; shift ;;
+    --no-sol-pi) NO_SOL_PI=1 ;;
+    --sol-pi-repo) SOL_PI_REPO="$2"; SOL_PI_CLONE=1; SOL_PI="yes"; shift ;;
+    --sol-pi-ref) SOL_PI_REF="$2"; SOL_PI_CLONE=1; SOL_PI="yes"; shift ;;
     --sol-pi-path) SOL_PI_PATH="$2"; SOL_PI="yes"; shift ;;
     --codex-coordinator) CODEX_COORDINATOR="yes" ;;
     --task-models) TASK_MODELS="yes" ;;
@@ -77,6 +78,14 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+conflict() { echo "install.sh: $1" >&2; exit 2; }
+if [ "$NO_SOL_PI" = 1 ]; then
+  [ "$SOL_PI" = ask ] || conflict "--no-sol-pi cannot be combined with --sol-pi-path, --sol-pi-repo or --sol-pi-ref"
+  SOL_PI="no"
+fi
+[ -z "$SOL_PI_PATH" ] || [ "$SOL_PI_CLONE" = 0 ] || conflict "--sol-pi-path cannot be combined with --sol-pi-repo or --sol-pi-ref"
+PREFIX="${PREFIX/#\~/$HOME}"
+SOL_PI_PATH="${SOL_PI_PATH/#\~/$HOME}"
 [ -n "$SOL_PI_PATH" ] || [ "$SOL_PI_CLONE" = 1 ] || SOL_PI_PATH="$HOST_SOL_PI"
 
 say() { printf '\n== %s\n' "$*"; }
@@ -101,9 +110,10 @@ say "Checking tools"
 command -v python3 >/dev/null || fail "python3 is required (3.11 or newer)"
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' || fail "Python 3.11 or newer is required; found $(python3 --version)"
 command -v git >/dev/null || fail "git is required"
-command -v node >/dev/null || fail "Node.js 22 or newer is required"
-NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
-[ "$NODE_MAJOR" -ge 22 ] || fail "Node.js 22 or newer is required; found $(node --version)"
+command -v node >/dev/null || fail "Node.js 22.19 or newer is required"
+# Pi 1.3.0 declares node >= 22.19.0.
+node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 19) ? 0 : 1)' \
+  || fail "Node.js 22.19 or newer is required; found $(node --version)"
 command -v npm >/dev/null || fail "npm is required"
 echo "python $(python3 --version | cut -d' ' -f2), node $(node --version), $(git --version)"
 
@@ -133,6 +143,8 @@ ANTHROPIC_KEY_FILE="${ANTHROPIC_KEY_FILE/#\~/$HOME}"
 say "Installing the sol-pi-swarm command"
 # The package uses only the standard library: a launcher that runs it from this checkout is enough.
 mkdir -p "$PREFIX" "$BIN_DIR" "$CONFIG_DIR"
+# The config records absolute paths: sol-pi-swarm runs from other directories.
+PREFIX="$(cd "$PREFIX" && pwd)"
 PYTHON="$(command -v python3)"
 cat > "$BIN_DIR/sol-pi-swarm" <<EOF
 #!$PYTHON
@@ -156,6 +168,7 @@ if [ "$SOL_PI" = yes ]; then
     SOL_PI_PATH="$PREFIX/sol-pi"
     say "Installing SoL-Pi ($SOL_PI_REPO @ $SOL_PI_REF)"
     if [ -d "$SOL_PI_PATH/.git" ]; then
+      git -C "$SOL_PI_PATH" remote set-url origin "$SOL_PI_REPO"
       git -C "$SOL_PI_PATH" fetch --quiet origin
     else
       git clone --quiet "$SOL_PI_REPO" "$SOL_PI_PATH"
@@ -163,7 +176,9 @@ if [ "$SOL_PI" = yes ]; then
     git -C "$SOL_PI_PATH" checkout --quiet "$SOL_PI_REF"
     if git -C "$SOL_PI_PATH" symbolic-ref -q HEAD >/dev/null; then git -C "$SOL_PI_PATH" pull --quiet --ff-only; fi
   fi
-  [ -f "$SOL_PI_PATH/package.json" ] || fail "$SOL_PI_PATH is not a SoL-Pi checkout"
+  node -e 'process.exit(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).name === "sol-pi" ? 0 : 1)' \
+    "$SOL_PI_PATH/package.json" 2>/dev/null || fail "$SOL_PI_PATH is not a SoL-Pi checkout (its package.json must name sol-pi)"
+  SOL_PI_PATH="$(cd "$SOL_PI_PATH" && pwd)"
   echo "SoL-Pi $(git -C "$SOL_PI_PATH" rev-parse --short HEAD 2>/dev/null || echo '(not a git checkout)') at $SOL_PI_PATH"
 fi
 
@@ -196,8 +211,10 @@ else
   read_key Anthropic "$ANTHROPIC_KEY_FILE"
 fi
 
-say "Writing $CONFIG_DIR/config.toml"
-CONFIG="$CONFIG_DIR/config.toml"
+CONFIG="${SOL_PI_SWARM_CONFIG:-$CONFIG_DIR/config.toml}"
+CONFIG="${CONFIG/#\~/$HOME}"
+mkdir -p "$(dirname "$CONFIG")"
+say "Writing $CONFIG"
 [ -f "$CONFIG" ] && cp "$CONFIG" "$CONFIG.bak.$(date +%Y%m%d%H%M%S)" && echo "Previous config kept as $CONFIG.bak.*"
 # Base URLs and the auth style are written only when they differ from the built-in defaults.
 OPENAI_EXTRA=""

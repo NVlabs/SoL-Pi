@@ -314,9 +314,6 @@ class GatewayAccounting(unittest.TestCase):
             self.assertNotIn('workers', ledger.snapshot()['by_role_usd'])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 class TaskModels(ControllerCase):
     """The coordinator picks a model per task (sol, mid or luna) in one shared session; handoff starts from it."""
@@ -480,3 +477,7 @@ class LunaFirst(ControllerCase):
                     {'downgrade': 'no', 'upgrade_to': 'sol'}, {'upgrade_to': 'opus', 'downgrade': False}):
             with self.assertRaises(ValueError, msg=bad):
                 resolve(self.root / 'x', {'worker': {'model': 'luna', 'model_handoff': {'enabled': True, **bad}}})
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -75,7 +75,7 @@ Read the [SoL-Pi v2 blog post](https://nvlabs.github.io/SoL-Pi/v2/#agent-swarm) 
 ### Requirements
 
 - macOS or Linux
-- Python 3.11 or newer, Node.js 22 or newer, and git
+- Python 3.11 or newer, Node.js 22.19 or newer, and git
 - An OpenAI API key and an Anthropic API key. One endpoint that serves both APIs under one key also works; see [Using a gateway that serves both APIs](docs/configuration.md#using-a-gateway-that-serves-both-apis).
 
 ### Install
@@ -179,7 +179,7 @@ Runs live under `~/.local/share/sol-pi-swarm/runs/<run-id>/` (`--runs-dir` or `S
 - **Keys.** API keys are read only from their key files and are never passed to an agent. The gateway listens on `127.0.0.1` and on a Unix socket in a private directory (mode 700), accepts only the tokens it issued for active agent turns, and records usage without prompts, responses or provider keys. Without isolation, an agent runs as your user and could still read the key files itself.
 - **What leaves your machine.** The task statement, your code, and the agents' tool output are sent to the configured model providers.
 - **What agents can do.** Agents edit files and run shell commands. With the default `isolation.mode = "none"`, they run as ordinary processes with your user's permissions. On Linux, `isolation.mode = "bubblewrap"` runs each agent in fresh namespaces that see only the run directory and the tools, with no network except the gateway.
-- **Check and scoring commands run outside the sandbox.** The supervisor runs them on your machine, on code the agents wrote, so bubblewrap does not contain a task that has a check command or a scorer. Isolation also does not separate the agents of one run from each other. Use a disposable machine for untrusted tasks.
+- **Check and scoring commands run outside the sandbox.** The supervisor runs them on your machine, on code the agents wrote, so bubblewrap does not contain a task that has a check command or a scorer. The check of a merge runs in the coordinator's command, inside the coordinator's sandbox when isolation is on. Isolation also does not separate the agents of one run from each other. Use a disposable machine for untrusted tasks.
 - **Dashboard.** It is read-only and listens on `127.0.0.1` only.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).

@@ -146,9 +146,6 @@ class Enabled(TupleCase):
         self.assertFalse(tm.enabled(config))
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 SHARED = {'team': {'max_workers': 3, 'task_models': ['sol', 'mid', 'luna'], 'task_models_session': 'shared', 'task_model_fields': ['model']},
           'features': {'task_models': True}, 'worker': {'model': 'sol', 'thinking': 'xhigh', 'model_handoff': {'enabled': True}},
@@ -221,3 +218,7 @@ class ModelViewOff(TupleCase):
         [note] = self.slots.feedback.packet()['notifications']
         self.assertNotIn('model', note)
         self.assertFalse((self.root / 'control' / 'task-models.json').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

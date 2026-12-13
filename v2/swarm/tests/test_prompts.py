@@ -41,7 +41,7 @@ class Coordinator(unittest.TestCase):
         self.assertIn('"watch":[PID or result file, ...]', contract['bindings']['wait']['description'])
 
     def test_team_sized_by_routes_and_routes_given_as_whole_tasks(self):
-        # From MR 3 (barry-jin), the team-sizing and whole-route sentences only: the coordinator keeps its own work line
+        # The team-sizing and whole-route sentences only: the coordinator keeps its own work line
         # and no worker count is prescribed.
         policy = prompts.coordinator_policy(self.root, config_for())
         self.assertIn('Size the team by independent routes, not by sub-goals', policy)

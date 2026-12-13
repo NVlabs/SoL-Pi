@@ -20,7 +20,7 @@ from .runtime.pi import Pi
 from .util import write_json
 
 MARKER = 'SWARM_READY'
-NODE_MINIMUM = 22
+NODE_MINIMUM = (22, 19)   # Pi 1.3.0 declares node >= 22.19.0
 
 
 def _version(command):
@@ -52,8 +52,9 @@ def tool_checks(config):
     checks = [('python >= 3.11', sys.version_info >= (3, 11), sys.version.split()[0])]
     checks.append(('git', shutil.which('git') is not None, _version(['git', '--version']) or 'not found'))
     node = _version(['node', '--version'])
-    major = int(re.match(r'v?(\d+)', node).group(1)) if node and re.match(r'v?(\d+)', node) else 0
-    checks.append((f'node >= {NODE_MINIMUM}', major >= NODE_MINIMUM, node or 'not found'))
+    found = re.match(r'v?(\d+)\.(\d+)', node or '')
+    have = (int(found.group(1)), int(found.group(2))) if found else (0, 0)
+    checks.append(('node >= %d.%d' % NODE_MINIMUM, have >= NODE_MINIMUM, node or 'not found'))
     pi = config['runtimes']['pi']
     version = _version([pi['executable'], '--version'])
     checks.append(('pi', version is not None, f"{pi['executable']} {version or 'not runnable'} (tested with 1.3.0)"))

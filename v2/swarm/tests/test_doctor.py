@@ -37,5 +37,26 @@ class ProbeStdin(unittest.TestCase):
         self.assertNotIn('input', seen)
 
 
+class NodeMinimum(unittest.TestCase):
+    """Pi 1.3.0 declares node >= 22.19.0, so the minor version counts too."""
+
+    def node_ok(self, node_version):
+        config = {'runtimes': {'pi': {'executable': 'pi', 'sol_pi': False}},
+                  'coordinator': {'runtime': 'pi'}, 'isolation': {'mode': 'none'}}
+        versions = {'node': node_version, 'git': 'git version 2.45.0', 'pi': '1.3.0'}
+        with mock.patch.object(doctor, '_version', lambda command: versions.get(command[0])), \
+                mock.patch.object(doctor, 'used_providers', lambda config: []):
+            checks = {name: ok for name, ok, _ in doctor.tool_checks(config)}
+        return checks['node >= 22.19']
+
+    def test_older_minor_versions_fail(self):
+        for version in ('v22.0.0', 'v22.18.1', 'v20.19.0', None):
+            self.assertFalse(self.node_ok(version), version)
+
+    def test_22_19_and_newer_pass(self):
+        for version in ('v22.19.0', 'v22.20.1', 'v24.1.0', 'v26.0.0'):
+            self.assertTrue(self.node_ok(version), version)
+
+
 if __name__ == '__main__':
     unittest.main()
