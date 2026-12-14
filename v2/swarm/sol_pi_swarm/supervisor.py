@@ -110,9 +110,7 @@ class Supervisor:
                 line = 'new:' + wid
             placed = lines.place(wid, line, (assignment or {}).get('source_line') or TRUNK)
         directory = Path(placed['directory'])
-        if wid != 'main' or self.run.single:
-            # Worker Pi project settings (SoL-Pi registration) stay out of git via the local exclude file.
-            self.worker_runtime.project_settings(self.root, directory)
+        # Files Pi may create under .pi/ in a line stay out of the line's commits.
         exclude = Path(git(directory, 'rev-parse', '--git-path', 'info/exclude').stdout.strip())
         if not exclude.is_absolute():
             exclude = directory / exclude
@@ -215,6 +213,8 @@ class Supervisor:
                 token = self.gateway.ledger.identity(wid, generation, assignment['id'] if assignment else None)
                 env[TOKEN_ENV] = token
                 args, stdin, runtime = self.command(wid, turn, assignment, resume_id)
+                if runtime is self.worker_runtime and (wid != 'main' or self.run.single):
+                    env = runtime.sol_pi_environment(self.root, env)
                 if assignment and model_state.visible(self.config):
                     model_state.record_start(self.root, assignment['id'], wid, task_models.launch(self.config, assignment)[0])
                 if self.model_handoff and assignment:

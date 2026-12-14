@@ -16,8 +16,18 @@ Durations accept seconds or text such as `45s`, `30m`, `2h`, `1h30m`.
 | `time_limit` | `2h` | Research window; the run stops at this deadline |
 | `check` | none | Command that must pass before `accept` and after every `merge` (runs in a fresh copy) |
 | `check_timeout` | `10m` | Limit for one check |
+| `protected` | `[]` | Files and directories the agents may not change, e.g. `["tests/", "data/"]` (see below) |
 | `guidance` | generated | Advice to the coordinator on team size; replaces the default CPU-based text |
 | `skills` | `[]` | Directories with a `SKILL.md`, copied into the run and passed to every agent with `--skill` |
+
+**Protected files.** The check and the scorer are files of your project too, so an agent could pass a
+check or win a score by editing the tests, the scorer or its data instead of the solution. Before a check
+or a score runs, the supervisor compares the tree with the imported project: when the tree changes a path
+in `protected`, or the script that the `check` or `evaluation` command runs (`score.py` for
+`python3 score.py`, `score.sh` for `./score.sh`; the command's other arguments are not included, since they
+are often the agents' own output), the command does not run. The check fails, or the candidate is recorded as incorrect, with
+the changed files in its feedback, so no version can change them. The final audit checks every recorded
+version again (`protected_files_unchanged`). Git-ignored files are not covered.
 
 ## `[evaluation]` (optional)
 

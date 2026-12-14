@@ -1,8 +1,0 @@
-# Example without a scorer: the coordinator records a version with `accept` once the work is done.
-[task]
-statement = "TASK.md"
-time_limit = "30m"
-check = "python3 -m unittest discover -q"
-
-[team]
-max_workers = 3

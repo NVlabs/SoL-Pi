@@ -113,15 +113,6 @@ When the time is up, you get:
 
 The branches need the project directory to be the root of a git repository. For any other directory, the last recorded version is written to `RESULT/` in the run directory instead.
 
-### Try the examples
-
-```bash
-sol-pi-swarm run examples/add-feature --time 15m   # no scorer: add a feature; the tests must pass
-sol-pi-swarm run examples/tsp-route --time 15m     # with a scorer: shortest tour through 400 cities
-```
-
-The examples are subdirectories of this checkout, so their results go to `RESULT/` in the run directory. Copy an example into a git repository of its own to get the result branches.
-
 ## Writing a Task
 
 The task statement is all the agents know about your goals. State the acceptance criteria and the rules: files that must not change, interfaces to keep, tools that are unavailable.
@@ -133,6 +124,7 @@ The task statement is all the agents know about your goals. State the acceptance
 statement = "TASK.md"          # what to achieve and how success is judged
 time_limit = "2h"
 check = "pytest -q"            # must pass before `accept` records a version, and after each merge
+protected = ["tests/"]         # files the agents may not change; a tree that changes them is never checked or scored
 
 [evaluation]                   # optional scorer
 command = "./score.sh"
@@ -144,7 +136,7 @@ parallel = 4
 max_workers = 8                # an upper bound; the coordinator decides how many to create
 ```
 
-Most real tasks have no automatic grader; `check` then gates every recorded version and every merge, and without either the coordinator decides from the workers' evidence. When a task has a scorer, the command runs in a fresh copy of each candidate, and its last output line is a number or a JSON object such as `{"score": 12.5, "valid": true, "summary": "...", "feedback": "..."}`. The full contract is in [docs/configuration.md](docs/configuration.md#evaluation-optional).
+Most real tasks have no automatic grader; `check` then gates every recorded version and every merge, and without either the coordinator decides from the workers' evidence. `protected` lists the files the check and the scorer depend on (tests, scorer, data); the script that the `check` or `evaluation` command runs, such as `score.py` in `python3 score.py`, is protected without being listed (its other arguments are not). A candidate or version that changes a protected file is refused, so the agents cannot pass or win by changing how their work is measured. When a task has a scorer, the command runs in a fresh copy of each candidate, and its last output line is a number or a JSON object such as `{"score": 12.5, "valid": true, "summary": "...", "feedback": "..."}`. The full contract is in [docs/configuration.md](docs/configuration.md#evaluation-optional).
 
 ## Configuration
 

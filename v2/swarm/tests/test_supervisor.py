@@ -68,9 +68,9 @@ class LinePlacement(SupervisorCase):
         self.assertEqual(main_place['line'], TRUNK)
         self.assertEqual((p0['line'], p1['line']), ('w00', 'w01'))
         self.assertNotEqual(w0, w1)
-        # Pi project settings come from the run's prepared worker settings and are never committed.
-        self.assertTrue((w0 / '.pi/settings.json').exists())
-        self.assertFalse((main_dir / '.pi/settings.json').exists())
+        # Pi's settings (SoL-Pi registration) live in the run's Pi directory; nothing is written into a line.
+        self.assertFalse((w0 / '.pi').exists())
+        self.assertFalse((main_dir / '.pi').exists())
         status = helpers.git(w0, 'status', '--porcelain', '--untracked-files=all')
         self.assertNotIn('.pi', status)
         exclude = Path(helpers.git(w0, 'rev-parse', '--git-path', 'info/exclude'))

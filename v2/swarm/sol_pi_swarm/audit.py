@@ -64,6 +64,9 @@ def version_checks(run):
         trees.append(result.returncode == 0 and result.stdout.strip() == point['tree'])
     checks['version_commits_match_trees'] = all(trees)
     checks['best_is_last_version'] = bool(points) and run.best().get('version') == points[-1]['version']
+    # No recorded version changes the files the check and the scorer depend on (task.protected and the commands' scripts).
+    checks['protected_files_unchanged'] = all(not scoring.protected_changes(run.root, run.config, point['tree'], repo)[2]
+                                              for point in points[1:])
     if run.scored:
         checks['strict_improvements'] = all(scoring.improves(b, a, run.direction) for a, b in zip(points, points[1:]))
         records = []

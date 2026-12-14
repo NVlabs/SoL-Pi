@@ -246,6 +246,13 @@ def resolve(data, project, statement, run_id, label=None):
     check = None
     if task_section.get('check'):
         check = {'command': str(task_section['check']), 'timeout': parse_duration(task_section.get('check_timeout', '10m'))}
+    protected = task_section.get('protected', [])
+    if not isinstance(protected, list) or not all(isinstance(p, str) and p.strip() for p in protected):
+        raise ValueError('task.protected must be a list of paths')
+    protected = [p.strip().removeprefix('./').rstrip('/') for p in protected]
+    for path in protected:
+        if Path(path).is_absolute() or '..' in Path(path).parts or not path:
+            raise ValueError(f'task.protected: {path!r} must be a path inside the project')
     evaluation = None
     section = data.get('evaluation')
     if section and section.get('command'):
@@ -276,7 +283,8 @@ def resolve(data, project, statement, run_id, label=None):
         'label': label or f'{Path(project).name}: {run_id}',
         'duration_seconds': duration,
         'project': str(Path(project).resolve()),
-        'task': {'statement': statement, 'check': check, 'guidance': task_section.get('guidance'), 'skills': skills},
+        'task': {'statement': statement, 'check': check, 'guidance': task_section.get('guidance'), 'skills': skills,
+                 'protected': protected},
         'evaluation': evaluation,
         'team': {'mode': mode, 'max_workers': max_workers, 'max_concurrent': max_concurrent,
                  'shared_line_limit': shared_limit, 'task_models': task_models, 'task_models_session': task_models_session,

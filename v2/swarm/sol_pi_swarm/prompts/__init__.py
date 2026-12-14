@@ -40,7 +40,15 @@ def team_contract(config):
                        + (', and read scored candidates directly' if scored else '')),
         attention='Candidate, blocked, checkpoint and explicitly escalated' if scored else 'Blocked, checkpoint and explicitly escalated',
         version_action='promotion of a candidate' if scored else 'version acceptance',
-        protected=', the scorer' if scored else '')
+        protected=(', the scorer' if scored else '') + protected_files(config))
+
+
+def protected_files(config):
+    paths = config['task'].get('protected') or []
+    if not paths:
+        return ''
+    return (', the protected files (' + ', '.join(paths[:20]) + (', ...' if len(paths) > 20 else '')
+            + '; a check or score of a tree that changes them is refused)')
 
 
 def evidence_contract(root, config, coordinator=False):

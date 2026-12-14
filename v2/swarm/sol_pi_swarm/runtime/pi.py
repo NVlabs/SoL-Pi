@@ -7,7 +7,6 @@ a hard time limit). Workers run plain Pi, plus SoL-Pi when it is enabled.
 """
 import json
 import os
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -16,6 +15,11 @@ from .base import TOKEN_ENV, Runtime, records
 
 EXTENSIONS = Path(__file__).with_name('pi_extensions')
 COORDINATOR_TOOLS = ['read', 'bash', 'edit', 'write']
+# Pi's configuration directories (PI_CODING_AGENT_DIR) in the run: one without packages for the coordinator and the
+# readiness probes, one with SoL-Pi registered for the actors that load it. Nothing is written into a work line, so
+# a project's own .pi directory (tracked, or a symlink to somewhere else) is never touched.
+AGENT_DIR = 'pi-agent'
+SOL_PI_AGENT_DIR = 'pi-agent-sol-pi'
 
 
 def provider_name(model):
@@ -98,64 +102,66 @@ class Pi(Runtime):
                 'evidencePreservingReducerProvider': provider_name(reducer), 'evidencePreservingReducerModel': reducer['id'],
                 'onlineContextCompact': True, 'cacheWriteReadRatio': 12.5}
 
-    def prepare_agent_dir(self, root):
-        """Pi's own configuration directory for this run (PI_CODING_AGENT_DIR): settings and models."""
-        agent_dir = Path(root) / 'pi-agent'
+    def prepare_agent_dir(self, root, name=AGENT_DIR):
+        """A Pi configuration directory of this run (PI_CODING_AGENT_DIR): settings and models."""
+        agent_dir = Path(root) / name
         write_json(agent_dir / 'settings.json', {'quietStartup': True, 'packages': [], 'transport': 'sse',
                                                  'defaultTools': ['read', 'bash', 'edit', 'write']})
         write_json(agent_dir / 'models.json', self.models_file())
         write_json(agent_dir / 'models-store.json', {})
+        return agent_dir
 
     def prepare(self, root):
         root = Path(root)
         self.prepare_agent_dir(root)
-        # Worker project settings, copied into a worker's line directory before each turn.
-        project = root / 'pi-project'
-        project.mkdir(exist_ok=True)
         receipt = {'sol_pi': False}
         if self.sol_pi:
-            env = self.environment(root, dict(os.environ))
+            agent_dir = self.prepare_agent_dir(root, SOL_PI_AGENT_DIR)
+            env = self.sol_pi_environment(root, self.environment(root, dict(os.environ)))
             path = self.config['runtimes']['pi']['sol_pi_path']
-            result = subprocess.run([self.executable, 'install', path, '--local', '--approve'], cwd=project, env=env,
+            # An empty working directory: `pi install` without --local registers the package in agent_dir.
+            project = root / 'pi-project'
+            project.mkdir(exist_ok=True)
+            result = subprocess.run([self.executable, 'install', path, '--approve'], cwd=project, env=env,
                                     capture_output=True, text=True, timeout=180)
             if result.returncode:
                 raise RuntimeError('pi install of SoL-Pi failed: ' + (result.stderr or result.stdout)[-600:])
             listed = subprocess.run([self.executable, 'list', '--approve'], cwd=project, env=env, capture_output=True, text=True, timeout=60)
             if listed.returncode or path not in listed.stdout:
                 raise RuntimeError('pi list does not show SoL-Pi after installation')
-            # pi install records a path relative to this directory; these settings are copied into work
-            # lines at another depth, so the package reference must be absolute.
-            settings_path = project / '.pi' / 'settings.json'
+            # pi install records the package relative to agent_dir; an absolute path survives a moved run directory
+            # and the bubblewrap view of it.
+            settings_path = agent_dir / 'settings.json'
             settings = json.loads(settings_path.read_text())
             settings['packages'] = [str(Path(path).resolve())]
             write_json(settings_path, settings)
-            write_json(project / '.pi' / 'sol-pi.json', self.sol_pi_settings())
+            write_json(agent_dir / 'sol-pi.json', self.sol_pi_settings())
             receipt = {'sol_pi': True, 'path': path, 'commit': self.sol_pi_commit(), 'package_list': listed.stdout.strip()}
             checker = Path(path) / 'scripts' / 'check-sol-pi-config.mjs'
             if checker.is_file():
-                check = subprocess.run(['node', str(checker), '--config', str(project / '.pi' / 'sol-pi.json'), '--require-all-enabled'],
+                check = subprocess.run(['node', str(checker), '--config', str(agent_dir / 'sol-pi.json'), '--require-all-enabled'],
                                        capture_output=True, text=True, timeout=60)
                 if check.returncode:
                     raise RuntimeError('SoL-Pi rejected its configuration: ' + (check.stderr or check.stdout)[-600:])
                 receipt['configuration_check'] = 'passed'
-        else:
-            write_json(project / '.pi' / 'settings.json', {'packages': []})
         write_json(root / 'control' / 'pi-project.json', receipt)
         return receipt
 
     def bind_gateway(self, root, url):
-        write_json(Path(root) / 'pi-agent' / 'models.json', self.models_file({'gateway': url}))
+        for name in (AGENT_DIR, SOL_PI_AGENT_DIR):
+            if (Path(root) / name).is_dir():
+                write_json(Path(root) / name / 'models.json', self.models_file({'gateway': url}))
 
     def environment(self, root, env):
         env = dict(env)
-        env.update(PI_CODING_AGENT_DIR=str(Path(root) / 'pi-agent'), PI_TELEMETRY='0')
+        env.update(PI_CODING_AGENT_DIR=str(Path(root) / AGENT_DIR), PI_TELEMETRY='0')
         return env
 
-    def project_settings(self, root, directory):
-        """Copy the worker's Pi project settings (SoL-Pi registration) into a line directory."""
-        source = Path(root) / 'pi-project' / '.pi'
-        if source.is_dir():
-            shutil.copytree(source, Path(directory) / '.pi', dirs_exist_ok=True)
+    def sol_pi_environment(self, root, env):
+        """The environment of an actor that loads SoL-Pi (workers, and the agent of single mode)."""
+        if self.sol_pi:
+            env = dict(env, PI_CODING_AGENT_DIR=str(Path(root) / SOL_PI_AGENT_DIR))
+        return env
 
     # Turns ------------------------------------------------------------------------------------
 

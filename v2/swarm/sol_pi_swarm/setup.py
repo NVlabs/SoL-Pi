@@ -61,6 +61,20 @@ def _remove(path):
         path.unlink()
 
 
+def _beyond_link(base, relative):
+    """True when a parent of `relative` under `base` is a symlink or not a directory. Git treats such a path as
+    gone, and following it would read, write or delete outside `base`."""
+    current = Path(base)
+    for part in Path(relative).parts[:-1]:
+        current = current / part
+        try:
+            if not stat.S_ISDIR(current.lstat().st_mode):
+                return True
+        except FileNotFoundError:
+            return False
+    return False
+
+
 def _special_files(directory, names):
     """copytree ignore: sockets, FIFOs and devices (copying one fails or blocks)."""
     skipped = []
@@ -76,7 +90,7 @@ def _copy_entry(source, target, relative):
     that is a link (or has the wrong type, e.g. a link checked out from HEAD that the user replaced with a file)
     is replaced first, so every write stays inside target."""
     origin, destination = source / relative, target / relative
-    if not os.path.lexists(origin):
+    if _beyond_link(source, relative) or not os.path.lexists(origin):
         return
     parent = target
     for part in Path(relative).parts[:-1]:
@@ -138,14 +152,16 @@ def import_project(source, root, branch, copy_ignored=True):
             git(main, 'init', '-q', '-b', branch)
         _copy_excludes(source, main)
         # Overlay the working tree: tracked and untracked (not ignored) files. Every path of HEAD that the working
-        # tree no longer has goes too: deleted files, and files removed or renamed with `git rm` / `git mv`.
+        # tree no longer has goes first: deleted files, files removed or renamed with `git rm` / `git mv`, and files
+        # under a directory the user replaced with a symlink. Removing them before the copy means no removal can
+        # follow a symlink the copy creates.
         present = _listed(source, 'ls-files', '--cached', '--others', '--exclude-standard')
+        kept = {relative for relative in present if not _beyond_link(source, relative) and os.path.lexists(source / relative)}
+        for relative in _listed(main, 'ls-files', '--cached'):
+            if relative not in kept and not _beyond_link(main, relative):
+                _remove(main / relative)
         for relative in present:
             _copy_entry(source, main, relative)
-        kept = {relative for relative in present if os.path.lexists(source / relative)}
-        for relative in _listed(main, 'ls-files', '--cached'):
-            if relative not in kept:
-                _remove(main / relative)
         git(main, 'add', '-A')
         dirty = git(main, 'diff', '--cached', '--quiet', check=False).returncode != 0
         if dirty or not head:

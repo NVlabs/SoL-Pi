@@ -17,6 +17,8 @@ import hashlib
 import json
 import math
 import os
+import re
+import shlex
 import shutil
 import signal
 import socket
@@ -27,7 +29,7 @@ import threading
 import time
 from pathlib import Path
 
-from .util import is_secret_name, socket_dir
+from .util import is_secret_name, read_json, socket_dir
 
 SOCKET = 'score.sock'
 OUTPUT_LIMIT = 4 * 1024 * 1024
@@ -164,10 +166,84 @@ def command_env(root):
     return env
 
 
+def _git(repo, *args):
+    return subprocess.run(['git', *args], cwd=repo, capture_output=True, timeout=120)
+
+
+INTERPRETERS = re.compile(r'^(python[0-9.]*|bash|sh|zsh|node|ruby|perl|Rscript|julia)$')
+
+
+def command_script(command):
+    """The project file a command runs: `./score.sh` -> score.sh, `python3 -u score.py data.txt` -> score.py.
+    Later arguments are not included; they are often the agents' own output."""
+    try:
+        tokens = shlex.split(command)
+    except ValueError:
+        return None
+    while tokens and '=' in tokens[0] and not tokens[0].startswith(('-', '/', '.')):
+        tokens = tokens[1:]                     # VAR=value prefixes
+    if not tokens:
+        return None
+    program = tokens[0]
+    if INTERPRETERS.match(Path(program).name):
+        for token in tokens[1:]:
+            if token in ('-m', '-c', '-e', '--eval'):
+                return None                     # a module or inline code, not a file
+            if not token.startswith('-'):
+                return token.removeprefix('./')
+        return None
+    return program.removeprefix('./')
+
+
+def protected_paths(repo, config, base):
+    """task.protected, plus the script the check and scoring commands run when the imported project tracks it."""
+    paths = list(config['task'].get('protected') or [])
+    commands = [(config['task'].get('check') or {}).get('command'), (config.get('evaluation') or {}).get('command')]
+    for command in filter(None, commands):
+        path = command_script(command)
+        if (path and path not in paths and not path.startswith('/') and '..' not in Path(path).parts
+                and _git(repo, 'cat-file', '-e', f'{base}:{path}').returncode == 0):
+            paths.append(path)
+    return paths
+
+
+def protected_changes(root, config, tree, repo=None):
+    """(base commit, protected paths, the protected paths `tree` changes relative to the imported project).
+
+    The check and the scorer must judge the agents' work with the project's own rules: a candidate that edits the
+    scorer, its data or the tests could otherwise pass or win by changing how it is measured."""
+    base = ((read_json(Path(root) / 'versions.json', {}) or {}).get('versions') or [{}])[0].get('commit')
+    repo = Path(repo or Path(root) / 'lines' / 'trunk')
+    if not base or not repo.is_dir():
+        return None, [], []           # before version 0 is recorded, i.e. scoring the imported project itself
+    paths = protected_paths(repo, config, base)
+    if not paths:
+        return base, [], []
+    diff = _git(repo, 'diff', '--name-only', '-z', '--no-renames', base, tree, '--', *[':(literal)' + p for p in paths])
+    if diff.returncode:
+        raise RuntimeError('git diff of protected files failed: ' + diff.stderr.decode(errors='replace')[:300])
+    return base, paths, [p for p in diff.stdout.decode(errors='surrogateescape').split('\0') if p]
+
+
+def protected_refusal(changed, log_path):
+    text = ('This tree changes files the check and the scorer depend on (task.protected, or the script a command '
+            'runs): ' + ', '.join(changed[:20]) + (' ...' if len(changed) > 20 else '') +
+            '. Restore them to the project\'s version; they were not run.')
+    Path(log_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(log_path).write_text(text + '\n')
+    return text
+
+
 def score_tree(root, config, tree, folder):
     """Materialize and score one tree; returns the evaluation record."""
     evaluation = config['evaluation']
     folder = Path(folder)
+    base, paths, changed = protected_changes(root, config, tree)
+    if changed:
+        text = protected_refusal(changed, folder / 'output.log')
+        return {'correct': False, 'score': None, 'reason': 'changes protected files', 'feedback': text,
+                'protected_changed': changed, 'protected': {'base': base, 'paths': paths}, 'direction': evaluation['direction'],
+                'seconds': 0, 'result_path': str(folder / 'output.log'), 'source_sha256': candidate_id(tree)}
     with tempfile.TemporaryDirectory(prefix='score-', dir=root / 'tmp') as work:
         materialize(root / 'lines' / 'trunk', tree, work, root / 'worker-template')
         ran = run_command(evaluation['command'], work, evaluation['timeout'], folder / 'output.log', command_env(root))
@@ -182,6 +258,8 @@ def score_tree(root, config, tree, folder):
     result.setdefault('feedback', tail)
     result.update(direction=evaluation['direction'], seconds=ran['seconds'], result_path=str(folder / 'output.log'),
                   source_sha256=candidate_id(tree))
+    if paths:
+        result['protected'] = {'base': base, 'paths': paths}
     return result
 
 
@@ -248,8 +326,13 @@ def relay_submit(root, request, timeout):
 
 
 def check_tree(root, config, tree, log_path):
-    """Run the task's check command on a tree. ok is True when there is no check."""
+    """Run the task's check command on a tree. ok is True when there is no check and no protected file changed."""
     check = config['task'].get('check')
+    base, paths, changed = protected_changes(root, config, tree)
+    if changed:
+        text = protected_refusal(changed, log_path)
+        return {'ok': False, 'command': (check or {}).get('command'), 'returncode': None, 'timed_out': False, 'seconds': 0,
+                'output_tail': text, 'log': str(log_path), 'protected_changed': changed}
     if not check:
         return {'ok': True, 'skipped': True}
     with tempfile.TemporaryDirectory(prefix='check-', dir=Path(root) / 'tmp') as work:
