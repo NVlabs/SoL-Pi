@@ -54,7 +54,7 @@ The coordinator keeps the decisions about the search in one place and reads comp
 | **Workers** | Each runs one sub-task at a time in Pi with SoL-Pi, on its own branch or on a line it shares with others. A turn ends when the worker reports or reaches the task's time allowance. |
 | **Sharing** | A note reaches a named worker, or else the sender's group (the whole team when the sender is in no group). New findings, reports and notes are pushed to a working worker every 30 seconds. Every report enters a shared evidence store that any worker can search and cite. |
 | **Model handoff** | From a sub-task's 10th model call on, a judge reads the worker's trajectory every 10 calls. Once it finds the rest routine, the worker switches in place from GPT-6.1 Sol to GPT-6 Luna and stays there; hard decisions go to the coordinator. |
-| **Versions** | Only the supervisor writes the version history. Without a scorer, the coordinator records a version with `accept`, gated by your check command; with a scorer, it promotes a candidate that beats the current best. |
+| **Versions** | Only the supervisor records versions, and the final audit checks the recorded history. Without a scorer, the coordinator records a version with `accept`, gated by your check command; with a scorer, it promotes a candidate that beats the current best. |
 | **Model gateway** | A run-local gateway holds the provider keys, gives each agent turn a short-lived token, forwards its requests and records token usage and cost. |
 
 The swarm follows four rules:
@@ -88,7 +88,7 @@ cd SoL-Pi/v2/swarm
 
 The installer:
 
-1. puts the `sol-pi-swarm` command in `~/.local/bin`; it runs the code from this checkout, so keep the checkout in place;
+1. puts the `sol-pi-swarm` command in `~/.local/bin` (and tells you if that directory is not on your `PATH`); it runs the code from this checkout, so keep the checkout in place;
 2. installs Pi 1.3.0 under `~/.local/share/sol-pi-swarm`; the workers load SoL-Pi from this checkout;
 3. stores each API key only in its key file, mode 600 (by default `~/.config/sol-pi-swarm/openai.key` and `anthropic.key`);
 4. writes `~/.config/sol-pi-swarm/config.toml`;
@@ -148,7 +148,7 @@ Most real tasks have no automatic grader; `check` then gates every recorded vers
 
 ## Configuration
 
-Built-in defaults live in [sol_pi_swarm/defaults/config.toml](sol_pi_swarm/defaults/config.toml). `~/.config/sol-pi-swarm/config.toml` overrides them, a project's `swarm.toml` overrides both, and command-line flags override everything.
+Built-in defaults live in [sol_pi_swarm/defaults/config.toml](sol_pi_swarm/defaults/config.toml). `~/.config/sol-pi-swarm/config.toml` overrides them, a project's `swarm.toml` overrides both, and command-line flags override everything. `swarm.toml` cannot set `[providers]`, `[runtime]` or `[isolation]`, so a cloned repository cannot redirect your keys or choose the agent programs.
 
 - **Models and providers.** Each model names its provider, model ID, API (`openai-responses` or `anthropic-messages`), context window, output limit, thinking levels and prices. Each provider has a base URL, a key file and an auth style.
 - **Model handoff** is on by default. `worker.model_handoff.enabled = false` keeps every sub-task on the worker model; the judge can be any configured model on either API.
@@ -165,7 +165,7 @@ Built-in defaults live in [sol_pi_swarm/defaults/config.toml](sol_pi_swarm/defau
 | `sol-pi-swarm run [DIR]` | Prepare, check readiness, run, audit and export |
 | `sol-pi-swarm status [RUN]` | Show progress, recent events and the dashboard URL (latest run by default) |
 | `sol-pi-swarm stop [RUN]` | Stop a run; recorded versions are kept and exported |
-| `sol-pi-swarm resume RUN` | Restart a run's supervisor before its deadline |
+| `sol-pi-swarm resume RUN` | Restart the supervisor of an interrupted run before its deadline; after the deadline, audit and export what it recorded |
 | `sol-pi-swarm dashboard [RUN]` | Serve the dashboard of any run, including finished ones |
 | `sol-pi-swarm doctor [DIR]` | Check tools, keys and every model a run will use |
 | `sol-pi-swarm list` | List runs |

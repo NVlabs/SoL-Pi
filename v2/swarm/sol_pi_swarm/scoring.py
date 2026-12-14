@@ -27,7 +27,7 @@ import threading
 import time
 from pathlib import Path
 
-from .util import socket_dir
+from .util import is_secret_name, socket_dir
 
 SOCKET = 'score.sock'
 OUTPUT_LIMIT = 4 * 1024 * 1024
@@ -99,10 +99,14 @@ def materialize(lines_repo, tree, target, template=None):
     """Write a tree into an empty directory, plus untracked inputs (dependencies) from the template."""
     target = Path(target)
     target.mkdir(parents=True, exist_ok=True)
-    archive = subprocess.run(['git', 'archive', '--format=tar', tree], cwd=lines_repo, capture_output=True, timeout=600)
-    if archive.returncode:
-        raise RuntimeError('git archive failed: ' + archive.stderr.decode(errors='replace')[:300])
-    subprocess.run(['tar', '-x', '-C', str(target)], input=archive.stdout, check=True, capture_output=True, timeout=600)
+    # A private index and checkout-index write every file of the tree. `git archive` would honour
+    # export-ignore / export-subst in .gitattributes and silently drop or rewrite files (often tests/).
+    with tempfile.TemporaryDirectory(prefix='swarm-index-') as scratch:
+        env = {**os.environ, 'GIT_INDEX_FILE': os.path.join(scratch, 'index')}
+        for args in (['read-tree', tree], ['checkout-index', '--all', '--force', f'--prefix={target.resolve()}/']):
+            done = subprocess.run(['git', *args], cwd=lines_repo, env=env, capture_output=True, timeout=600)
+            if done.returncode:
+                raise RuntimeError(f'git {args[0]} failed: ' + done.stderr.decode(errors='replace')[:300])
     if template is not None:
         from .lines import seed_untracked
         seed_untracked(template, target, tracked=set())
@@ -141,6 +145,12 @@ def run_command(command, cwd, timeout, log_path, env=None):
                     break
                 except subprocess.TimeoutExpired:
                     continue
+        if not timed_out:
+            # The command has exited; background processes it left in its group would outlive the run.
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
         reader.join(timeout=10)
         process.stdout.close()
     return {'returncode': process.returncode, 'timed_out': timed_out, 'seconds': round(time.time() - started, 1),
@@ -149,8 +159,7 @@ def run_command(command, cwd, timeout, log_path, env=None):
 
 def command_env(root):
     """A plain environment for user commands: no model credentials, no swarm identity."""
-    env = {k: v for k, v in os.environ.items()
-           if not k.startswith('SWARM_') and not any(x in k.upper() for x in ('API_KEY', 'AUTH_TOKEN', 'SECRET'))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith('SWARM_') and not is_secret_name(k)}
     env['SOL_PI_SWARM_RUN'] = str(root)
     return env
 

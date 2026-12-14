@@ -23,7 +23,7 @@ TRUNK = 'trunk'
 NAME = re.compile(r'^[a-z][a-z0-9_-]{0,39}$')
 # Harness commits must not depend on the user's global git setup (signing, hooks).
 IDENTITY = ['-c', 'user.name=SoL-Pi Swarm', '-c', 'user.email=sol-pi-swarm@localhost', '-c', 'commit.gpgsign=false',
-            '-c', 'core.hooksPath=/dev/null']
+            '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false']
 # Never seeded into a line from the project template: git metadata and runtime project settings.
 SKIP_SEED = {'.git', '.pi'}
 SEEDING = 'seeding'
@@ -151,6 +151,11 @@ class Lines:
                     subprocess.run(['git', 'clone', '-q', '--no-hardlinks', str(self.root / 'main'), str(target)],
                                    check=True, capture_output=True, text=True, timeout=600)
                     git(target, 'checkout', '-q', '-B', TRUNK)
+                    # main/ carries the project repository's own ignore rules; branches share trunk's.
+                    rules = self.root / 'main' / '.git' / 'info' / 'exclude'
+                    if rules.is_file():
+                        (target / '.git' / 'info').mkdir(parents=True, exist_ok=True)
+                        (target / '.git' / 'info' / 'exclude').write_text(rules.read_text())
                 data['lines'][TRUNK] = {'name': TRUNK, 'parent': None, 'created': time.time(), 'head': self._head(target), 'state': SEEDING}
                 self._save(data)
         if fresh:
@@ -267,8 +272,8 @@ class Lines:
 
     def leave(self, actor):
         with self.locked() as data:
-            data['members'].pop(actor, None)
-            self._save(data)
+            if data['members'].pop(actor, None) is not None:
+                self._save(data)
 
     # ---- commits, merge, snapshots -----------------------------------------------------------
 

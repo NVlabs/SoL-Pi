@@ -25,9 +25,7 @@ from .lines import TRUNK, git
 from .run import Run
 from .runtime import TOKEN_ENV, get as get_runtime
 from .sqlite_store import transient
-from .util import now, read_json, write_json
-
-SECRET_MARKERS = ('API_KEY', 'TOKEN', 'SECRET', 'PASSWORD', 'CREDENTIAL')
+from .util import is_secret_name, now, read_json, write_json
 LIFECYCLE_REJECTION = re.compile(r'gateway_(invocation|run)_inactive')
 LOCAL = 'localhost,127.0.0.1,::1'
 
@@ -69,6 +67,7 @@ class Supervisor:
         self.relay = None
         self.model_handoff = None
         self.gateway_info = {}
+        self.finalized = False
 
     # ---- helpers -------------------------------------------------------------------------------
 
@@ -88,7 +87,7 @@ class Supervisor:
                 time.sleep(min(30, 2 * (attempt + 1)))
 
     def base_env(self):
-        env = {k: v for k, v in os.environ.items() if not any(m in k.upper() for m in SECRET_MARKERS)}
+        env = {k: v for k, v in os.environ.items() if not is_secret_name(k)}
         env.update(SWARM_ROOT=str(self.root), PYTHONDONTWRITEBYTECODE='1')
         # Actors reach the gateway on loopback; never through a proxy.
         for key in ('NO_PROXY', 'no_proxy'):
@@ -485,6 +484,8 @@ class Supervisor:
                 self.gateway.close()
                 write_json(self.root / 'control' / 'usage-status.json', self.gateway.ledger.snapshot())
                 (self.root / 'control' / 'gateway.json').unlink(missing_ok=True)
+                (self.root / 'control' / 'dashboard.json').unlink(missing_ok=True)   # its port may serve another run next
+                write_json(self.root / 'health.json', {'time': now(), 'elapsed_seconds': self.run.elapsed(), 'live': {}, 'count': 0})
                 self.finalize()
 
     def final_checkpoint(self, lines, name):
@@ -526,3 +527,4 @@ class Supervisor:
         if not self.run.single:
             write_json(self.root / 'research_metrics.json', self.run.store().metrics())
         self.run.event('run_end', status=s['status'], best=self.run.best().get('version'))
+        self.finalized = True

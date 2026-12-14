@@ -104,7 +104,14 @@ class Team:
                 result = {'worker': worker, 'group': updated['gid'], 'state': updated['state']}
             self.store._event(c, 'team_' + action, request_id=request_id, **result)
             c.execute('INSERT INTO team_requests VALUES(?,?,?)', (request_id, request, packed(result)))
-            return result
+        if action == 'release' and result.get('state') == 'released':
+            self.leave_lines(result['worker'])
+        return result
+
+    def leave_lines(self, worker):
+        """A released worker no longer counts toward a line's shared limit and does not keep the line open."""
+        from .lines import Lines
+        Lines(self.store.root, self.config).leave(worker)
 
     def claim(self, c, worker, generation):
         row = self.row(c, worker)
@@ -124,7 +131,9 @@ class Team:
             state = {'draining': 'stopped', 'stopping': 'stopped', 'releasing': 'released'}.get(row['state'], row['state'])
             c.execute('UPDATE team_workers SET generation=NULL,state=? WHERE id=?', (state, worker))
             self.store._event(c, 'invocation_released', worker=worker, generation=generation, state=state)
-            return True
+        if state == 'released':
+            self.leave_lines(worker)
+        return True
 
     def snapshot(self):
         with self.store.db() as c:

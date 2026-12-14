@@ -46,6 +46,25 @@ def expand(path):
     return str(Path(os.path.expandvars(str(path))).expanduser())
 
 
+# Sections a project's swarm.toml may not set: where model requests and keys go, which programs run as the agents,
+# and the sandbox. Otherwise `run` or even `doctor` in a cloned repository could send the user's key to another host
+# or run a program of the repository's choosing.
+USER_ONLY = ('providers', 'runtime', 'isolation')
+
+
+def project_file_config(project):
+    """A project's swarm.toml ({} when absent), refused when it sets a section only the user config may set."""
+    path = Path(project) / 'swarm.toml'
+    if not path.is_file():
+        return {}
+    data = load_toml(path)
+    blocked = [section for section in USER_ONLY if section in data]
+    if blocked:
+        raise ValueError(f"{path} sets [{'], ['.join(blocked)}]; provider endpoints and keys, agent runtimes and isolation "
+                         f'come only from your user config ({user_config_path()}) or command-line flags')
+    return data
+
+
 def layered(project_config=None, overrides=None, user_config=None):
     data = load_toml(DEFAULTS)
     user = Path(user_config) if user_config else user_config_path()

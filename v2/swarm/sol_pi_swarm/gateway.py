@@ -29,6 +29,13 @@ SOCKET = 'model-gateway.sock'
 MAX_BODY = 32 * 1024 * 1024
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A provider's 3xx becomes an HTTP error instead of a second request that carries the key elsewhere."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def charge(tokens, rate):
     return int((Decimal(tokens) * Decimal(str(rate)) * 1000).to_integral_value(rounding=ROUND_CEILING))
 
@@ -353,8 +360,9 @@ class Gateway:
                     if model['provider'] not in keys:
                         raise RuntimeError('No key file for provider ' + model['provider'])
                     req = upstream_request(config, keys, model, operation, body, self.headers.get('anthropic-beta'))
-                    # Never forward untrusted request headers, credentials or query strings; ignore proxy settings.
-                    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+                    # Never forward untrusted request headers, credentials or query strings. Redirects are refused:
+                    # urllib would resend the provider key to the new location. Proxy settings (HTTPS_PROXY) apply.
+                    opener = urllib.request.build_opener(NoRedirect)
                     with open_upstream(opener, req) as response:
                         started = True
                         self.send_response(response.status)

@@ -9,6 +9,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
+# Environment variables whose names contain one of these are never passed to agents, checks or probes.
+SECRET_MARKERS = ('API_KEY', 'TOKEN', 'SECRET', 'PASSWORD', 'CREDENTIAL')
+
+
+def is_secret_name(name):
+    return any(marker in name.upper() for marker in SECRET_MARKERS)
+
+
 def now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -27,6 +35,20 @@ def write_json(path, value):
     temporary = path.with_name(f'{path.name}.{os.getpid()}.{threading.get_ident()}.tmp')
     temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
     os.replace(temporary, path)
+
+
+def lock_held(path):
+    """True when another open file holds file_lock(path), e.g. a live supervisor; never waits."""
+    path = Path(path)
+    if not path.exists():
+        return False
+    with path.open('a') as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(handle, fcntl.LOCK_UN)
+        return False
 
 
 @contextlib.contextmanager

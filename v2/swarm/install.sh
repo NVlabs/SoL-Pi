@@ -139,6 +139,9 @@ prompt_value OPENAI_KEY_FILE "File that holds your OpenAI API key" "$CONFIG_DIR/
 prompt_value ANTHROPIC_KEY_FILE "File that holds your Anthropic API key" "$CONFIG_DIR/anthropic.key"
 OPENAI_KEY_FILE="${OPENAI_KEY_FILE/#\~/$HOME}"
 ANTHROPIC_KEY_FILE="${ANTHROPIC_KEY_FILE/#\~/$HOME}"
+# The config is read from other directories later: store absolute key paths.
+case "$OPENAI_KEY_FILE" in /*) ;; *) OPENAI_KEY_FILE="$PWD/$OPENAI_KEY_FILE" ;; esac
+case "$ANTHROPIC_KEY_FILE" in /*) ;; *) ANTHROPIC_KEY_FILE="$PWD/$ANTHROPIC_KEY_FILE" ;; esac
 
 say "Installing the sol-pi-swarm command"
 # The package uses only the standard library: a launcher that runs it from this checkout is enough.
@@ -200,6 +203,7 @@ read_key() {
   if [ -n "$key" ]; then
     mkdir -p "$(dirname "$file")"
     ( umask 077; printf '%s\n' "$key" > "$file" )
+    chmod 600 "$file"      # umask only applies to a new file; an existing empty one keeps its mode otherwise
     echo "Saved to $file (mode 600)"
   fi
 }

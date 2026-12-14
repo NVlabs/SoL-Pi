@@ -17,7 +17,7 @@ from .model_handoff import call_judge, parse_decision
 from .runtime import TOKEN_ENV, records
 from .runtime.codex import Codex
 from .runtime.pi import Pi
-from .util import write_json
+from .util import is_secret_name, write_json
 
 MARKER = 'SWARM_READY'
 NODE_MINIMUM = (22, 19)   # Pi 1.3.0 declares node >= 22.19.0
@@ -132,7 +132,7 @@ def probe_models(root, config, timeout=180):
     results = []
     try:
         token = gateway.ledger.identity('probe', 'probe')
-        env = {k: v for k, v in os.environ.items() if not any(m in k.upper() for m in ('API_KEY', 'TOKEN', 'SECRET'))}
+        env = {k: v for k, v in os.environ.items() if not is_secret_name(k)}
         env.update(PI_CODING_AGENT_DIR=str(root / 'pi-agent'), PI_TELEMETRY='0', SWARM_ROOT=str(root), **{TOKEN_ENV: token})
         env['NO_PROXY'] = env['no_proxy'] = 'localhost,127.0.0.1,::1'
         prompt = f'Connectivity check only. Do not use tools. Reply exactly {MARKER}.'

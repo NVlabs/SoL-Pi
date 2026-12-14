@@ -54,17 +54,65 @@ def _listed(source, *args):
     return [p for p in output.decode(errors='surrogateescape').split('\0') if p]
 
 
+def _remove(path):
+    if path.is_dir() and not path.is_symlink():
+        shutil.rmtree(path)
+    elif os.path.lexists(path):
+        path.unlink()
+
+
+def _special_files(directory, names):
+    """copytree ignore: sockets, FIFOs and devices (copying one fails or blocks)."""
+    skipped = []
+    for name in names:
+        mode = os.lstat(os.path.join(directory, name)).st_mode
+        if not (stat.S_ISREG(mode) or stat.S_ISDIR(mode) or stat.S_ISLNK(mode)):
+            skipped.append(name)
+    return skipped
+
+
 def _copy_entry(source, target, relative):
+    """Copy one working-tree entry into target. Nothing is written through a symlink: a parent or destination
+    that is a link (or has the wrong type, e.g. a link checked out from HEAD that the user replaced with a file)
+    is replaced first, so every write stays inside target."""
     origin, destination = source / relative, target / relative
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    if origin.is_symlink():
-        if destination.exists() or destination.is_symlink():
-            destination.unlink()
+    if not os.path.lexists(origin):
+        return
+    parent = target
+    for part in Path(relative).parts[:-1]:
+        parent = parent / part
+        if parent.is_symlink() or (os.path.lexists(parent) and not parent.is_dir()):
+            _remove(parent)
+        parent.mkdir(exist_ok=True)
+    mode = origin.lstat().st_mode
+    if stat.S_ISLNK(mode):
+        _remove(destination)
         destination.symlink_to(os.readlink(origin))
-    elif origin.is_dir():
-        shutil.copytree(origin, destination, symlinks=True, dirs_exist_ok=True)
-    elif origin.exists():
+    elif stat.S_ISDIR(mode):
+        if destination.is_symlink() or (os.path.lexists(destination) and not destination.is_dir()):
+            _remove(destination)
+        shutil.copytree(origin, destination, symlinks=True, dirs_exist_ok=True, ignore=_special_files)
+    elif stat.S_ISREG(mode):
+        if destination.is_symlink() or (os.path.lexists(destination) and not destination.is_file()):
+            _remove(destination)
         shutil.copy2(origin, destination)
+    # sockets, FIFOs and devices are skipped
+
+
+def _copy_excludes(source, main):
+    """The source repository's own ignore rules (.git/info/exclude) are not part of a clone. Without them a file
+    ignored only there (often .env) would be seeded into the work lines and committed by the next checkpoint."""
+    found = subprocess.run(['git', 'rev-parse', '--git-path', 'info/exclude'], cwd=source, capture_output=True, text=True)
+    path = Path(source) / found.stdout.strip() if found.returncode == 0 and found.stdout.strip() else None
+    if not path or not path.is_file():
+        return
+    rules = path.read_text(errors='replace')
+    target = main / '.git' / 'info' / 'exclude'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    existing = target.read_text() if target.exists() else ''
+    target.write_text(existing + ('' if not existing or existing.endswith('\n') else '\n')
+                      + '# from the project repository (.git/info/exclude)\n' + rules
+                      + ('' if rules.endswith('\n') else '\n'))
 
 
 def share_inputs(template):
@@ -79,18 +127,25 @@ def import_project(source, root, branch, copy_ignored=True):
     source, main, template = Path(source).resolve(), root / 'main', root / 'worker-template'
     template.mkdir()
     if is_git(source):
-        head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=source, capture_output=True, text=True).stdout.strip() or None
+        # In a repository without commits `git rev-parse HEAD` fails but still prints "HEAD"; --verify prints nothing.
+        found = subprocess.run(['git', 'rev-parse', '--verify', '-q', 'HEAD^{commit}'], cwd=source, capture_output=True, text=True)
+        head = found.stdout.strip() if found.returncode == 0 else None
         if head:
             subprocess.run(['git', 'clone', '-q', '--no-hardlinks', '--no-checkout', str(source), str(main)], check=True, capture_output=True, timeout=1800)
             git(main, 'checkout', '-q', '-b', branch, head)
         else:
             main.mkdir()
             git(main, 'init', '-q', '-b', branch)
-        # Overlay the working tree: tracked and untracked (not ignored) files, deletions included.
-        for relative in _listed(source, 'ls-files', '--cached', '--others', '--exclude-standard'):
+        _copy_excludes(source, main)
+        # Overlay the working tree: tracked and untracked (not ignored) files. Every path of HEAD that the working
+        # tree no longer has goes too: deleted files, and files removed or renamed with `git rm` / `git mv`.
+        present = _listed(source, 'ls-files', '--cached', '--others', '--exclude-standard')
+        for relative in present:
             _copy_entry(source, main, relative)
-        for relative in _listed(source, 'ls-files', '--deleted'):
-            (main / relative).unlink(missing_ok=True)
+        kept = {relative for relative in present if os.path.lexists(source / relative)}
+        for relative in _listed(main, 'ls-files', '--cached'):
+            if relative not in kept:
+                _remove(main / relative)
         git(main, 'add', '-A')
         dirty = git(main, 'diff', '--cached', '--quiet', check=False).returncode != 0
         if dirty or not head:
@@ -100,7 +155,8 @@ def import_project(source, root, branch, copy_ignored=True):
                 _copy_entry(source, template, relative.rstrip('/'))
         info = {'git': True, 'head': head, 'uncommitted_changes': dirty}
     else:
-        shutil.copytree(source, main, symlinks=True, ignore=shutil.ignore_patterns('.git'))
+        shutil.copytree(source, main, symlinks=True,
+                        ignore=lambda directory, names: [*shutil.ignore_patterns('.git')(directory, names), *_special_files(directory, names)])
         git(main, 'init', '-q', '-b', branch)
         git(main, 'add', '-A')
         git(main, 'commit', '-q', '--no-verify', '--allow-empty', '-m', f'swarm: import {source.name}')
@@ -156,10 +212,26 @@ def prepare(project, statement_text, project_config=None, overrides=None, runs_d
     if root.is_relative_to(project):
         raise ValueError('Put runs outside the project directory (set SOL_PI_SWARM_RUNS or --runs-dir)')
     root.mkdir(parents=True)
+    root.chmod(0o700)          # sessions, source copies and the ledger's live invocation tokens are private
     for folder in ('control', 'logs', 'sessions', 'candidates', 'evidence', 'tmp', 'preflight'):
         (root / folder).mkdir()
     write_json(root / 'run.json', config)
     (root / 'run.json').chmod(0o444)
+    try:
+        _fill(root, project, config, rid, statement_text, copy_ignored)
+    except BaseException as error:
+        # `list` and `status` show this run as failed instead of preparing forever; it can never start.
+        mark_failed(root, f'preparation failed: {error}')
+        raise
+    return root
+
+
+def mark_failed(root, reason):
+    """Record that a run ended before its supervisor started (preparation or readiness failed)."""
+    write_json(Path(root) / 'state.json', {'status': 'failed', 'failure': str(reason)[:500], 'finished_at': now()})
+
+
+def _fill(root, project, config, rid, statement_text, copy_ignored):
     (root / 'TASK.md').write_text(statement_text.strip() + '\n')
     copy_harness(root)
     project_info = import_project(project, root, 'swarm/' + rid, copy_ignored)
@@ -180,7 +252,6 @@ def prepare(project, statement_text, project_config=None, overrides=None, runs_d
         'python': sys.version.split()[0], 'platform': platform.platform(),
         'models': {role: config['models'][config[role]['model']]['id'] for role in ('coordinator', 'worker', 'reducer')},
         'isolation': config['isolation']['mode']})
-    return root
 
 
 def record_baseline(root):

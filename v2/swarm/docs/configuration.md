@@ -3,6 +3,9 @@
 Layers, later ones win: built-in defaults (`sol_pi_swarm/defaults/config.toml`) → user config
 (`~/.config/sol-pi-swarm/config.toml`, or `$SOL_PI_SWARM_CONFIG`) → the project's `swarm.toml` →
 command-line flags. The resolved result is written to the run directory as `run.json`.
+A project's `swarm.toml` may set every section except `[providers]`, `[runtime]` and `[isolation]`: where model
+requests and keys go, which programs run as the agents, and the sandbox come only from the user config or flags,
+so running `sol-pi-swarm run` or `doctor` in a cloned repository cannot redirect your keys or run its own agent binary.
 Durations accept seconds or text such as `45s`, `30m`, `2h`, `1h30m`.
 
 ## `[task]`

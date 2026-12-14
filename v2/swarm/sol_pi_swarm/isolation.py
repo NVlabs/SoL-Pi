@@ -41,7 +41,10 @@ def _python(config):
 def _tools(config):
     """Real paths of the executables actors run (symlinks resolved; their targets must be mounted)."""
     found = []
-    for name in (config['runtimes']['pi']['executable'], 'node', 'git', _python(config)):
+    names = [config['runtimes']['pi']['executable'], 'node', 'git', _python(config)]
+    if config['coordinator'].get('runtime') == 'codex' and config['runtimes'].get('codex', {}).get('executable'):
+        names.append(config['runtimes']['codex']['executable'])
+    for name in names:
         path = shutil.which(name)
         if path:
             found.append(Path(path).resolve())
@@ -91,9 +94,14 @@ def wrap(command, root, config, env, cwd, gateway):
     if not gateway.get('socket') or sockets == Path('/') or not sockets.name:
         raise RuntimeError('The model gateway socket is missing')
     readonly = []
+    home = Path.home().resolve()
     for path in tool_mounts(config):
         if not path.is_dir() or path == Path('/') or root.is_relative_to(path) or path.is_relative_to(root):
             raise ValueError(f'Read-only mount {path} must be a directory unrelated to the run')
+        if home.is_relative_to(path):
+            # A tool installed directly under ~ (e.g. ~/bin/node) would mount the whole home, key files included.
+            raise ValueError(f'Read-only mount {path} would expose your home directory to the agents; install the tool in its own '
+                             'directory (for example ~/.local/share/<tool>) or list that directory in isolation.runtime_paths')
         readonly.append(path)
     shared_network = config['isolation'].get('share_network', False)
     home = root / 'isolated-home'

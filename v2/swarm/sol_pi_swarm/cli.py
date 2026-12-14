@@ -4,7 +4,7 @@
   sol-pi-swarm run [DIR]           prepare a run, check readiness, run the team, audit, export
   sol-pi-swarm status [RUN]        progress of a run (default: the latest run)
   sol-pi-swarm stop [RUN]          stop a running run; recorded versions are kept and exported
-  sol-pi-swarm resume RUN          restart the supervisor of a run before its deadline
+  sol-pi-swarm resume RUN          restart the supervisor of an interrupted run (after its deadline: audit and export)
   sol-pi-swarm dashboard [RUN]     serve the live dashboard for a run
   sol-pi-swarm doctor              check tools, keys and every configured model
   sol-pi-swarm list                list runs
@@ -20,9 +20,9 @@ import time
 from pathlib import Path
 
 from . import doctor
-from .config import layered, load_toml, resolve, user_config_path
-from .setup import default_runs_dir, prepare, record_baseline
-from .util import read_json
+from .config import layered, project_file_config, resolve, user_config_path
+from .setup import default_runs_dir, mark_failed, prepare, record_baseline
+from .util import lock_held, now, read_json, write_json
 
 SWARM_TOML = '''# SoL-Pi Swarm task configuration. Every key is optional except where noted.
 # Defaults (models, team size, runtime) come from ~/.config/sol-pi-swarm/config.toml.
@@ -30,7 +30,7 @@ SWARM_TOML = '''# SoL-Pi Swarm task configuration. Every key is optional except 
 [task]
 statement = "TASK.md"          # the task description, relative to this directory
 time_limit = "2h"              # e.g. 30m, 2h, 1h30m
-# check = "pytest -q"          # optional: must pass before a version is recorded and after each merge
+# check = "pytest -q"          # optional: must pass before `accept` records a version, and after each merge
 # check_timeout = "10m"
 # guidance = "..."             # optional: how to size the team for this task
 
@@ -42,7 +42,7 @@ time_limit = "2h"              # e.g. 30m, 2h, 1h30m
 # parallel = 4
 
 [team]
-max_workers = 8                # an upper bound; the coordinator decides how many workers to create
+# max_workers = 20             # an upper bound (default 20); the coordinator decides how many workers to create
 '''
 
 TASK_MD = '''# Task
@@ -61,17 +61,25 @@ def find_run(value):
         if (candidate / 'run.json').exists():
             return candidate.resolve()
         raise SystemExit(f'No run at {value}')
-    runs = sorted((p for p in default_runs_dir().glob('*') if (p / 'run.json').exists()), key=lambda p: p.stat().st_mtime)
+    runs = all_runs()
     if not runs:
         raise SystemExit('No runs yet')
     return runs[-1].resolve()
 
 
+def all_runs():
+    """Runs in the default directory, oldest first by creation (run.json is written once and never changes)."""
+    return sorted((p for p in default_runs_dir().glob('*') if (p / 'run.json').exists()), key=lambda p: (p / 'run.json').stat().st_mtime)
+
+
 def read_task(project, data, task_arg):
     if task_arg:
         path = Path(task_arg).expanduser()
-        if path.is_file():
-            return path.read_text()
+        try:
+            if path.is_file():
+                return path.read_text()
+        except OSError:          # e.g. a long statement given as text is not a valid file name
+            pass
         return task_arg
     statement = (data.get('task') or {}).get('statement', 'TASK.md')
     path = project / statement
@@ -88,14 +96,11 @@ def overrides_from(args):
             data.setdefault(section, {})[key] = value
     put('task', 'time_limit', args.time)
     put('task', 'check', args.check)
-    put('team', 'max_workers', args.max_workers)
-    if args.max_workers is not None:
-        put('team', 'max_concurrent', args.max_workers)
+    put('team', 'max_workers', args.max_workers)          # max_concurrent is capped at max_workers when resolved
     if args.single:
         put('team', 'mode', 'single')
-    if args.score_cmd:
-        put('evaluation', 'command', args.score_cmd)
-        put('evaluation', 'direction', args.direction or 'maximize')
+    put('evaluation', 'command', args.score_cmd)
+    put('evaluation', 'direction', args.direction)         # unset: the configured direction (default maximize)
     if args.no_sol_pi:
         data.setdefault('runtime', {}).setdefault('pi', {})['sol_pi'] = False
     put('isolation', 'mode', args.isolation)
@@ -113,8 +118,23 @@ def print_checks(tools, probes):
         print(f"  {'ok  ' if result['passed'] else 'FAIL'} {result['target']}{model}: {detail}")
 
 
+def supervisor_alive(root):
+    """The supervisor holds control/supervisor.lock for as long as it runs; a crashed one releases it."""
+    return lock_held(root / 'control' / 'supervisor.lock')
+
+
+def orphaned(root, state):
+    """state.json says running, but no supervisor runs it (killed, crashed, or the machine restarted)."""
+    return state.get('status') == 'running' and not supervisor_alive(root)
+
+
 def status_line(root):
     state = read_json(root / 'state.json', {}) or {}
+    if state.get('status') == 'failed':
+        return f"[{time.strftime('%H:%M:%S')}] failed before starting: {state.get('failure', 'unknown reason')}"
+    if orphaned(root, state):
+        return (f"[{time.strftime('%H:%M:%S')}] stopped unexpectedly (no supervisor is running); "
+                f"`sol-pi-swarm resume {root.name}` continues it, or audits and exports it after its deadline")
     versions = (read_json(root / 'versions.json', {}) or {}).get('versions', [])
     usage = read_json(root / 'control' / 'usage-status.json', {}) or {}
     health = read_json(root / 'health.json', {}) or {}
@@ -126,14 +146,26 @@ def status_line(root):
 
 
 def finish(root):
+    """Audit, then export. A failing audit is reported but never prevents the export of recorded versions."""
     from .audit import audit
     from .export import export
-    result = audit(root)
+    try:
+        result = audit(root)
+    except Exception as error:
+        reason = f'audit raised {type(error).__name__}: {error}'[:300]
+        write_json(root / 'FINAL_AUDIT.json', {'status': 'error', 'failed_checks': [reason]})
+        result = {'run_status': (read_json(root / 'state.json', {}) or {}).get('status'), 'status': 'error', 'failed_checks': [reason],
+                  'versions_recorded': max(0, len((read_json(root / 'versions.json', {}) or {}).get('versions', [])) - 1), 'cost_usd': None}
     summary = export(root, write_branches=not read_json(root / 'control' / 'no-export', False))
     print(f"\nRun finished: {result['run_status']}. Final audit {result['status']}" + (f" (failed: {', '.join(result['failed_checks'])})" if result['failed_checks'] else '') + '.')
     print(f"Versions recorded: {result['versions_recorded']}. Comparison cost: ${result.get('cost_usd') or 0:.2f}.")
     for kind, name in summary.get('branches', {}).items():
         print(f'Branch in your project ({kind}): {name}')
+    for key in ('branch_error', 'trunk_branch_error', 'patch_error', 'trunk_patch_error'):
+        if summary.get(key):
+            print(f"Export problem ({key.replace('_', ' ')}): {summary[key]}", file=sys.stderr)
+    if summary.get('directory'):
+        print(f"Files of the last recorded version: {summary['directory']}")
     print(f'Details: {root}/RESULT.md')
 
 
@@ -142,8 +174,12 @@ def supervise(root, resume=False):
     supervisor = Supervisor(root)
     signal.signal(signal.SIGTERM, lambda *_: supervisor.stop.set())
     signal.signal(signal.SIGINT, lambda *_: supervisor.stop.set())
-    supervisor.supervise(resume=resume)
-    finish(root)
+    try:
+        supervisor.supervise(resume=resume)
+    finally:
+        # Also after an error inside the run: once the run is finalized, what it recorded is audited and exported.
+        if supervisor.finalized:
+            finish(root)
 
 
 def start(root, detach, resume=False):
@@ -155,7 +191,7 @@ def start(root, detach, resume=False):
         with log.open('ab') as out:
             subprocess.Popen([sys.executable, '-m', 'sol_pi_swarm.cli', '_supervise', str(root), *(['--resume'] if resume else [])],
                              stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, cwd=root, env=env)
-        print(f'Running in the background. Progress: sol-pi-swarm status {root.name}   Stop: sol-pi-swarm stop {root.name}')
+        print(f'Running in the background. Progress: sol-pi-swarm status {root}   Stop: sol-pi-swarm stop {root}')
         return
     stop_printer = threading.Event()
 
@@ -183,7 +219,7 @@ def cmd_init(args):
 
 def cmd_run(args):
     project = Path(args.dir or '.').resolve()
-    data = load_toml(project / 'swarm.toml') if (project / 'swarm.toml').is_file() else {}
+    data = project_file_config(project)
     statement = read_task(project, data, args.task)
     print(f'Preparing a run for {project} ...')
     root = prepare(project, statement, data, overrides_from(args), args.runs_dir, args.label, copy_ignored=not args.no_ignored)
@@ -196,6 +232,7 @@ def cmd_run(args):
     print('Readiness:')
     print_checks(tools, probes)
     if not all(ok for _, ok, _ in tools) or not all(r['passed'] for r in probes):
+        mark_failed(root, 'readiness check failed (details under preflight/)')
         raise SystemExit('Readiness failed; fix the items marked FAIL (details under preflight/ in the run directory).')
     if config.get('evaluation'):
         print('Scoring the project as imported (version 0) ...')
@@ -210,6 +247,25 @@ def cmd_run(args):
 
 def cmd_resume(args):
     root = find_run(args.run)
+    state = read_json(root / 'state.json', {}) or {}
+    if state.get('status') != 'running':
+        raise SystemExit(f"Run is {state.get('status', 'not started')}; only an interrupted run can be resumed")
+    if supervisor_alive(root):
+        raise SystemExit('The run is still running; `sol-pi-swarm status` shows its progress')
+    if time.time() >= state.get('deadline_epoch', 0):
+        # Too late to continue: record the interruption, commit the work lines, audit and export what was recorded.
+        from .supervisor import Supervisor
+        supervisor = Supervisor(root)
+        with supervisor.run.lock('supervisor'):     # one recovery at a time
+            state = read_json(root / 'state.json', {}) or {}
+            if state.get('status') != 'running':
+                raise SystemExit(f"Run is {state.get('status', 'not started')}")
+            state.update(status='interrupted', interruption_reason='supervisor_exited_unexpectedly', recovered_at=now())
+            write_json(root / 'state.json', state)
+            print('The deadline has passed; auditing and exporting what the run recorded.')
+            supervisor.finalize()
+        finish(root)
+        return
     start(root, args.detach, resume=True)
 
 
@@ -220,7 +276,7 @@ def cmd_status(args):
     dashboard = read_json(root / 'control' / 'dashboard.json', {}) or {}
     if dashboard.get('url'):
         print(f"Dashboard: {dashboard['url']}")
-    events = (root / 'events.jsonl').read_text().splitlines()[-args.events:] if (root / 'events.jsonl').exists() else []
+    events = (root / 'events.jsonl').read_text().splitlines()[-args.events:] if args.events > 0 and (root / 'events.jsonl').exists() else []
     for line in events:
         event = json.loads(line)
         details = ', '.join(f'{k}={v}' for k, v in event.items() if k not in ('time', 'type') and v is not None)[:160]
@@ -234,6 +290,10 @@ def cmd_stop(args):
     state = read_json(root / 'state.json', {}) or {}
     if state.get('status') != 'running':
         raise SystemExit(f"Run is {state.get('status', 'not started')}")
+    if not supervisor_alive(root):
+        # Never signal the recorded pid: after a crash or a restart it can belong to another process.
+        raise SystemExit(f'No supervisor is running this run (it stopped unexpectedly). `sol-pi-swarm resume {root.name}` '
+                         'continues it, or audits and exports it after its deadline.')
     os.kill(state['pid'], signal.SIGTERM)
     print('Stop requested; the supervisor stops all agents, then audits and exports.')
 
@@ -252,7 +312,7 @@ def cmd_dashboard(args):
 
 def cmd_doctor(args):
     project = Path(args.dir or '.').resolve()
-    data = load_toml(project / 'swarm.toml') if (project / 'swarm.toml').is_file() else {}
+    data = project_file_config(project)
     config = resolve(layered(data), project, 'TASK.md', 'doctor')
     print(f'User config: {user_config_path()}' + ('' if user_config_path().is_file() else ' (not found; using built-in defaults)'))
     tools, probes = doctor.standalone(config, models=not args.no_models)
@@ -264,7 +324,7 @@ def cmd_doctor(args):
 
 
 def cmd_list(args):
-    for root in sorted((p for p in default_runs_dir().glob('*') if (p / 'run.json').exists()), key=lambda p: p.stat().st_mtime):
+    for root in all_runs():
         print(f'{root.name:60} {status_line(root)}')
 
 
@@ -279,7 +339,7 @@ def main(argv=None):
     p.add_argument('dir', nargs='?', help='project directory (default: current directory)')
     p.add_argument('--task', help='task statement: a file path or the text itself (default: TASK.md)')
     p.add_argument('--time', help='time limit, e.g. 45m or 2h')
-    p.add_argument('--check', help='command that must pass before a version is recorded')
+    p.add_argument('--check', help='command that must pass before `accept` records a version, and after each merge')
     p.add_argument('--score-cmd', help='scoring command (enables submit/promote)')
     p.add_argument('--direction', choices=['maximize', 'minimize'])
     p.add_argument('--max-workers', type=int)

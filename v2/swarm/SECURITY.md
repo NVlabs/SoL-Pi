@@ -12,7 +12,13 @@ SoL-Pi Swarm runs coding agents that edit files and execute shell commands. With
 - **Usage ledger.** `control/usage.sqlite` records models, token counts and costs, and the gateway tokens issued during the run. It holds no prompt, response content or provider key.
 - **Data sent to providers.** The task statement, your code, the agents' tool output and the shared evidence are sent to the configured model providers.
 - **Run directories.** A run directory holds a copy of your project, including git-ignored files, plus the agents' full sessions and logs. Treat it as being as sensitive as your code. Runs are not deleted automatically.
-- **Project configuration.** A project's `swarm.toml` sets the check and scoring commands, which the swarm runs. Run only projects whose configuration you trust.
+- **Project configuration.** A project's `swarm.toml` sets the check and scoring commands, which the swarm runs. Run only projects whose configuration you trust. A project file cannot set `[providers]`, `[runtime]` or `[isolation]`; those come only from your user configuration and the command line.
+
+## Known limitations
+
+- **Git commands on the run directory.** The supervisor runs git on your machine in the run directory (to commit lines, record versions and export). Under bubblewrap the agents can write that directory, including the repositories' `.git/config` and `.gitattributes`. The supervisor turns off hooks and the file-system monitor for its own git commands, but a configured filter driver would still run on your machine. When the task has a check command or a scorer this adds nothing, because those already run the agents' code on your machine; without either, it is the main way out of the sandbox.
+- **Gateway tokens on the command line.** With bubblewrap, each agent's gateway token is passed with `bwrap --setenv`, so it appears in that process's command line, which other users of a shared machine can read. The token is valid only during the agent's turn and only for the run-local gateway.
+- **Resume after a crash.** `resume` restarts the supervisor but does not stop agent processes that outlived the old supervisor, release lines left mid-seed, or remove stale git lock files. Check `sol-pi-swarm status` and the work lines after resuming a run whose supervisor was killed.
 
 ## Reporting a vulnerability
 

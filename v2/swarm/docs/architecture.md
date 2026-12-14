@@ -84,8 +84,9 @@ file has changed and then stayed unchanged for 30 s.
   fresh copy (at most `parallel` at a time) and writes the candidate record itself.
   `promote {"candidate": …}` records a candidate whose score beats the current best.
 
-Both requests are performed by the supervisor's version service, so agents cannot write the
-version history directly. At the end the audit checks the history and the run's limits, and the
+Both requests are performed by the supervisor's version service, which is the only component
+that records versions. Under bubblewrap the agents can still write the run directory, so this rule
+prevents mistakes and does not stop a hostile agent (see `SECURITY.md`). At the end the audit checks the history and the run's limits, and the
 export fetches `main/`'s last version and the final trunk into the project as new branches.
 
 ## How the coordinator organizes work
