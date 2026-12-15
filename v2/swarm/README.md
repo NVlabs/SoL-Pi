@@ -38,7 +38,7 @@ You point it at a project directory and describe the task. The result comes back
 
 All 51 EdgeBench tasks, one run per task. Codex and the swarm ran at the same time on the same cluster; their score difference, +1.03, is within run-to-run noise (p = 0.88), and the swarm cost less on 39 of the 51 tasks. Claude Code ran the same tasks later on the same cluster; the swarm cost less on 50 of the 51. Costs apply the official API list prices of Anthropic and OpenAI to the token counts recorded for each request; they are not invoices.
 
-The swarm also works when no frontier model writes the code. With Claude Opus 5.5 coordinating and every worker on DeepSeek V4.1 Flash, it cut the live-caption lag of a macOS dictation app 4–5 times and its clean-up time 5.5–7.9 times without changing the output. Setup, ablations and both case studies are in the [blog post](https://nvlabs.github.io/SoL-Pi/v2/#agent-swarm-against-codex-at-ultra).
+The swarm also works when no frontier model writes the code. With Claude Opus 5.5 coordinating and every worker on DeepSeek V4.1 Flash, it cut the live-caption lag of a macOS dictation app 4–5 times and its clean-up time 5.5–7.9 times without changing the output; the app, Voxt Fast, and its source are in [examples/voxt-fast](examples/voxt-fast/). Setup, ablations and both case studies are in the [blog post](https://nvlabs.github.io/SoL-Pi/v2/#agent-swarm-against-codex-at-ultra).
 
 ## How It Works
 
