@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-label="Placeholder for the SoL-Pi v2 teaser figure">
+  <rect width="1440" height="960" fill="#ffffff"/>
+  <rect x="640" y="140" width="700" height="680" rx="8" fill="#f4f5f2" stroke="#dedfdc" stroke-width="2" stroke-dasharray="14 12"/>
+  <g font-family="Geist, Arial, sans-serif" text-anchor="middle">
+    <text x="990" y="466" font-size="40" font-weight="600" fill="#5a8f00">Teaser figure</text>
+    <text x="990" y="512" font-size="20" fill="#858a90">placeholder: replace</text>
+    <text x="990" y="540" font-size="20" fill="#858a90">static/assets/figures/teaser-placeholder.svg</text>
+  </g>
+</svg>

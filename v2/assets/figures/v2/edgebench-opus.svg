@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="475.2pt" height="222.0pt" viewBox="0 0 475.2 222.0" version="1.1">
+ <title>EdgeBench, 51 tasks: Claude Opus 5.5</title>
+ <rect x="0" y="0" width="475.2" height="222.0" fill="#ffffff"/>
+ <text x="9.5" y="15.0" style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: start; fill: #1f2328">EdgeBench, 51 tasks · Claude Opus 5.5</text>
+ <line x1="40.00" y1="178.00" x2="224.00" y2="178.00" style="stroke: #c9ccc6; stroke-width: 0.8"/>
+ <text x="36.00" y="181.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">0</text>
+ <line x1="40.00" y1="104.00" x2="224.00" y2="104.00" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="36.00" y="107.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">40</text>
+ <line x1="40.00" y1="30.00" x2="224.00" y2="30.00" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="36.00" y="33.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">80</text>
+ <text x="16.00" y="104.00" transform="rotate(-90 16.00 104.00)" style="font-size: 8.6px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">mean score (0–100)</text>
+ <rect x="53.25" y="61.02" width="29.50" height="116.98" fill="#9fa49b"/>
+ <text x="68.00" y="56.52" style="font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">63.2</text>
+ <text x="68.00" y="190.20" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Baseline</text>
+ <rect x="89.25" y="69.20" width="29.50" height="108.80" fill="#76b900"/>
+ <text x="104.00" y="64.70" style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">58.8</text>
+ <text x="104.00" y="190.20" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">+ MS</text>
+ <text x="86.00" y="206.50" style="font-weight: 700; font-size: 9.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Claude Code</text>
+ <rect x="145.25" y="91.83" width="29.50" height="86.17" fill="#9fa49b"/>
+ <text x="160.00" y="87.33" style="font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">46.6</text>
+ <text x="160.00" y="190.20" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Baseline</text>
+ <rect x="181.25" y="93.19" width="29.50" height="84.81" fill="#76b900"/>
+ <text x="196.00" y="88.69" style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">45.8</text>
+ <text x="196.00" y="190.20" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">+ MS</text>
+ <text x="178.00" y="206.50" style="font-weight: 700; font-size: 9.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Pi</text>
+ <line x1="282.00" y1="178.00" x2="468.00" y2="178.00" style="stroke: #c9ccc6; stroke-width: 0.8"/>
+ <text x="278.00" y="181.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">$0</text>
+ <line x1="282.00" y1="130.26" x2="468.00" y2="130.26" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="278.00" y="133.26" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">$10</text>
+ <line x1="282.00" y1="82.52" x2="468.00" y2="82.52" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="278.00" y="85.52" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">$20</text>
+ <text x="256.00" y="104.00" transform="rotate(-90 256.00 104.00)" style="font-size: 8.6px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">cost per task (USD)</text>
+ <rect x="296.25" y="67.21" width="29.50" height="110.79" fill="#9fa49b"/>
+ <text x="311.00" y="62.71" style="font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">$23.21</text>
+ <text x="311.00" y="190.20" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Baseline</text>
+ <rect x="332.25" y="98.16" width="29.50" height="79.84" fill="#76b900"/>
+ <text x="347.00" y="93.66" style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">$16.72</text>
+ <text x="347.00" y="190.20" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">+ MS</text>
+ <text x="329.00" y="206.50" style="font-weight: 700; font-size: 9.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Claude Code</text>
+ <path d="M 311.00 52.51 L 311.00 48.71 L 347.00 48.71 L 347.00 78.96" style="fill: none; stroke: #a31f34; stroke-width: 1.0"/>
+ <polygon points="347.00,82.66 344.70,78.46 349.30,78.46" fill="#a31f34"/>
+ <text x="329.00" y="45.11" style="font-weight: 700; font-size: 9.0px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34">1.39×</text>
+ <rect x="388.25" y="113.93" width="29.50" height="64.07" fill="#9fa49b"/>
+ <text x="403.00" y="109.43" style="font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">$13.42</text>
+ <text x="403.00" y="190.20" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Baseline</text>
+ <rect x="424.25" y="136.83" width="29.50" height="41.17" fill="#76b900"/>
+ <text x="439.00" y="132.33" style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">$8.62</text>
+ <text x="439.00" y="190.20" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">+ MS</text>
+ <text x="421.00" y="206.50" style="font-weight: 700; font-size: 9.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Pi</text>
+ <path d="M 403.00 99.23 L 403.00 95.43 L 439.00 95.43 L 439.00 117.63" style="fill: none; stroke: #a31f34; stroke-width: 1.0"/>
+ <polygon points="439.00,121.33 436.70,117.13 441.30,117.13" fill="#a31f34"/>
+ <text x="421.00" y="91.83" style="font-weight: 700; font-size: 9.0px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34">1.56×</text>
+</svg>

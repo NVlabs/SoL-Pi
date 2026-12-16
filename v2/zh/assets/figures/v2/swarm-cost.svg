@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="475.2pt" height="216.0pt" viewBox="0 0 475.2 216.0" version="1.1">
+ <title>EdgeBench 51 道题：Agent Swarm 对比 Codex ultra 与 Claude Code ultracode 的每题成本</title>
+ <rect x="0" y="0" width="475.2" height="216.0" fill="#ffffff"/>
+ <text x="9.5" y="15.0" style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328">EdgeBench 51 道题 · 每题成本（美元）</text>
+ <line x1="92.00" y1="178.00" x2="396.00" y2="178.00" style="stroke: #c9ccc6; stroke-width: 0.8"/>
+ <text x="87.00" y="181.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077">$0</text>
+ <line x1="92.00" y1="149.92" x2="396.00" y2="149.92" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="87.00" y="152.92" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077">$20</text>
+ <line x1="92.00" y1="121.85" x2="396.00" y2="121.85" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="87.00" y="124.85" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077">$40</text>
+ <line x1="92.00" y1="93.77" x2="396.00" y2="93.77" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="87.00" y="96.77" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077">$60</text>
+ <line x1="92.00" y1="65.69" x2="396.00" y2="65.69" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="87.00" y="68.69" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077">$80</text>
+ <line x1="92.00" y1="140.42" x2="396.00" y2="140.42" style="stroke: #76b900; stroke-width: 0.85; stroke-dasharray: 3.5,2.5; opacity: 0.65"/>
+ <rect x="130.75" y="63.35" width="30.50" height="114.65" fill="#d3d6d0"/>
+ <text x="146.00" y="58.55" style="font-size: 9.0px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">$81.67</text>
+ <text x="146.00" y="46.85" style="font-weight: 700; font-size: 9.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #a31f34">3.05×</text>
+ <text x="146.00" y="191.00" style="font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328">Claude Code</text>
+ <text x="146.00" y="201.00" style="font-size: 8.1px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">ultracode · Opus 5.5</text>
+ <rect x="228.75" y="137.75" width="30.50" height="40.25" fill="#9fa49b"/>
+ <text x="244.00" y="132.95" style="font-size: 9.0px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">$28.67</text>
+ <text x="244.00" y="121.25" style="font-weight: 700; font-size: 9.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #a31f34">1.07×</text>
+ <text x="244.00" y="191.00" style="font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328">Codex CLI</text>
+ <text x="244.00" y="201.00" style="font-size: 8.1px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">ultra · GPT-6.1 Sol</text>
+ <rect x="326.75" y="140.42" width="30.50" height="37.58" fill="#76b900"/>
+ <text x="342.00" y="135.62" style="font-weight: 700; font-size: 9.0px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328">$26.77</text>
+ <text x="342.00" y="191.00" style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328">Agent Swarm</text>
+ <text x="342.00" y="201.00" style="font-size: 8.1px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">Opus + Sol → Luna</text>
+</svg>
