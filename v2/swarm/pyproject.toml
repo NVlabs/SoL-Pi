@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sol-pi-swarm"
+version = "0.1.0"
+description = "A coordinator-led agent team for long software tasks: one coordinator, dynamic workers, shared git work lines."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+sol-pi-swarm = "sol_pi_swarm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sol_pi_swarm*"]
+
+[tool.setuptools.package-data]
+sol_pi_swarm = ["prompts/*.md", "runtime/pi_extensions/*", "dashboard.html", "defaults/*.toml"]

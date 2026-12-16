@@ -35,3 +35,8 @@ jobs:
       - name: Claude Code proxy
         working-directory: v2/claude-code
         run: python3 test_ccsave.py
+      - name: SoL-Pi Swarm
+        working-directory: v2/swarm
+        run: |
+          python3 -m unittest discover -s tests
+          node --test tests/*.mjs
