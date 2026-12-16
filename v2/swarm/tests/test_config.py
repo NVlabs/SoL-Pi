@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """config.layered / config.resolve: layering, validation and feature gating of the run configuration."""
 import json
 import tempfile

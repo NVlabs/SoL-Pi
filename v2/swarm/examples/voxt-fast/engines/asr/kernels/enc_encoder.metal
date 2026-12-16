@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Audio encoder kernels (owner: encoder worker).
 // GEMM (float32 activations x bfloat16 weights, float32 accumulate), implicit-im2col conv2d,
 // gelu, layer norm (MLX's kernel, instantiated in enc_mlx.metal), attention, packing.

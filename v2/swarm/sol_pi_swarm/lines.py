@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Shared and branched work lines with explicit merge (team protocol v6).
 
 A work line is one git working directory under lines/. The run starts with a single line, `trunk`,

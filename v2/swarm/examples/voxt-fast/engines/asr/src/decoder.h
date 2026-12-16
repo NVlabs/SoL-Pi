@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Qwen3 text decoder (6-bit affine) for the ASR engine.
 // Numerics follow MLX 0.32.3 exactly : bf16 activations,
 // quantized_matmul(transpose=true), fast::rms_norm, fast::rope (non-traditional),

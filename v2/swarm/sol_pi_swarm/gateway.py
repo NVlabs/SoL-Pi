@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Run-local model gateway: per-invocation tokens, usage accounting and provider routing.
 
 Agents never see a provider key. Each actor invocation gets a fresh token that is valid only while

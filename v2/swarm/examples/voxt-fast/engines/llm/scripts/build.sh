@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
 # Builds build/bin/voxt-llm-engine and, next to it, mlx-swift_Cmlx.bundle (MLX's Metal library).
 #
 # vendor/ holds mlx-swift and mlx-swift-lm at the revisions Voxt uses with patches/*.patch

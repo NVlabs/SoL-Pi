@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Audio front end: Whisper-style log-mel of Qwen3-ASR's Voxt/Swift layout (owner: encoder worker).
 //
 // Reference: qwen3_asr/qwen3_audio.cpp LogMel(samples, AudioLayout::kVoxtSwift) with

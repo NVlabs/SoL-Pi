@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Audio front end kernels (owner: encoder worker).
 // Reflect pad + window + power/mel/log10 + dynamic range, matching qwen3_audio.cpp LogMel
 // (voxt_swift layout) and common/audio.cpp.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // voxt-llm-engine: Voxt's local LLM cleanup request as a JSON-lines service.
 //
 // stdin, one JSON object per line, one request at a time:

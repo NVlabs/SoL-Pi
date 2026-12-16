@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """The run's shared database: tasks, team, findings, deliveries, events and evidence.
 
 SQLite transactions coordinate the supervisor and every actor process. This is a cooperative

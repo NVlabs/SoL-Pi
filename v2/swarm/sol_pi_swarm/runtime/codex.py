@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Codex CLI runtime adapter (optional coordinator runtime, feature `codex_coordinator`).
 
 Codex runs one `codex exec` per coordinator turn and resumes the same thread by ID. Its model

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) Apple Inc.
+// SPDX-License-Identifier: Apache-2.0 AND MIT
 // Quantized (6-bit affine, group 64) matmul kernels for the Qwen3 text decoder.
 // Ported verbatim from MLX 0.32.3 (kernels/quantized.h) and instantiated with the same
 // names/parameters the MLX dispatcher picks for this model's shapes:

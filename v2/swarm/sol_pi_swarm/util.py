@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Small helpers shared by every module: JSON files, locks, time and text bounds."""
 import contextlib
 import fcntl

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Shared fixtures: git projects, run directories, stores, workers and fake scored candidates.
 
 Nothing here calls a model or the network. A run directory follows the layout the supervisor

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) the SGLang-Omni authors
+// SPDX-License-Identifier: Apache-2.0
 // Qwen3-ASR prompt layout (voxt_swift) and audio-token counts, ported from
 // SGLang-Omni qwen3_asr/qwen3_asr_transcriber.cpp and qwen3_asr/qwen3_audio.cpp
 // (Apache-2.0).

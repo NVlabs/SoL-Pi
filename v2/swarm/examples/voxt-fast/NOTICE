@@ -1,5 +1,5 @@
 Voxt Fast
-Copyright 2026 the Voxt Fast authors
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 
 This repository contains:
 
@@ -14,4 +14,8 @@ This repository contains:
   engines/llm/Sources/VoxtLLMEngine/VoxtReplica are copied from Voxt (Apache-2.0).
 - adapter/: an implementation of the interface of SGLang-Omni's qwen3_asr_server (Apache-2.0).
 
-The release build bundles SGLang-Omni's native runtime (Apache-2.0) and the MLX library (MIT).
+The built app also contains SGLang-Omni's native runtime (Apache-2.0) with nlohmann/json and civetweb (MIT)
+and PCRE2 (BSD-3-Clause), the MLX library (MIT), OmniVAD-Kit (Apache-2.0) and the Swift packages Voxt and
+engines/llm are built with. scripts/build-app.sh copies their license texts into
+Voxt Fast.app/Contents/Resources/Licenses; THIRD_PARTY_NOTICES.md at the root of the SoL-Pi
+repository lists them.

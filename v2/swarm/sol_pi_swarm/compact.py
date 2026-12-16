@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Compact controller output for the coordinator (observe) and for workers (work).
 
 Every controller response stays in the agent's context and is re-read from the prompt cache on

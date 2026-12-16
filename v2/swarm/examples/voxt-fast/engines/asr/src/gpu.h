@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Minimal Metal runtime shared by all modules (owner: coordinator; extend via small, additive changes).
 #pragma once
 #import <Foundation/Foundation.h>

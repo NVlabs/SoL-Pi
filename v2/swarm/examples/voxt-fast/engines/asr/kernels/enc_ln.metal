@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) Apple Inc.
+// SPDX-License-Identifier: Apache-2.0 AND MIT
 // LayerNorm for the audio encoder, ported verbatim from MLX 0.32.3
 // mlx/backend/metal/kernels/layer_norm.metal (layer_norm_single_row), so the reduction
 // order matches what the reference (mx::fast::layer_norm, axis_size 1024, n_reads 8,

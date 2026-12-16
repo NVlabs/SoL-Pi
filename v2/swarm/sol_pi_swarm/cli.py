@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """sol-pi-swarm: run a coordinator-led agent team on a project directory.
 
   sol-pi-swarm init [DIR]          write swarm.toml and TASK.md templates into a project

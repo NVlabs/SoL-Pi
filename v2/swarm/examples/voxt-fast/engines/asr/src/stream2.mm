@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Streaming session: incremental log-mel, encoder-window cache, decoder KV reuse and a
 // margin-gated monotone display.
 #include "stream2.h"

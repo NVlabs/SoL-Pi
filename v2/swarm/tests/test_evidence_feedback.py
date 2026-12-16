@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Shared evidence (evidence.py) and report feedback v6 (feedback.py), including the coordinator CLI delivery receipts."""
 import concurrent.futures
 import io

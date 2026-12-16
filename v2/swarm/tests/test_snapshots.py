@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Report snapshots: every report points to the reporter's committed work line, previews show its summary and snapshot,
 and teammates can read (source --evidence) or adopt (adopt --evidence) it without coordinator publication."""
 import subprocess

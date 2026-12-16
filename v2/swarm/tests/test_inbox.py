@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Team-wide sharing (store.note, store._visible with team.knowledge_scope) and team updates pushed to working
 workers (inbox.py)."""
 import json

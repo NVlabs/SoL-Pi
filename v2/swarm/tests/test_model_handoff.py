@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """worker.model_handoff: configuration, the judge's view of a task, and the supervisor-side controller.
 
 The judge is a stand-in function and the gateway ledger is real (requests are inserted directly), so no

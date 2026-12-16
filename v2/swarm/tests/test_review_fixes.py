@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Regression tests for review findings: importing a project, writing a tree, exporting results, the limits of a
 project's swarm.toml, provider redirects, command overrides, cleanup after check commands, and released workers."""
 import argparse

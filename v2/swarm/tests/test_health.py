@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Stream health (health.py) and the runtime adapters' event-stream readers (runtime/pi.py, runtime/codex.py)."""
 import json
 import tempfile

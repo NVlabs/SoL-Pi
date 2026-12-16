@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Pi runtime adapter, through Pi's public CLI, settings files and extension API only.
 
 Pi itself is never patched. The coordinator runs with two small extensions shipped here

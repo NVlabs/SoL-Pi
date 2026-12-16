@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Audio front end: log-mel of Qwen3-ASR's Voxt/Swift layout (owner: encoder worker).
 #include "frontend.h"
 

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """A stand-in for the `pi` CLI used by the end-to-end tests. No real model is involved.
 
 It accepts Pi's command line, makes one request through the run's gateway (so admission and

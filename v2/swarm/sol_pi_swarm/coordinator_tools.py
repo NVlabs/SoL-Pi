@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Fixed-schema coordinator operations, called through coordinator_cli.py from the coordinator's shell.
 
 No MCP server, broker or extra agents. Every response carries the feedback packet (new reports

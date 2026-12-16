@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
+ */
+
 // Team updates for a working worker through the public Pi extension API (team.push_updates).
 // The supervisor appends teammates' notes, findings, scored candidates, reports, a new team best and a new
 // coordinator summary to the worker's inbox file (sol_pi_swarm/inbox.py). When one of the worker's tool calls

@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
 # Builds build/bin/asr_engine and build/bin/asr.metallib (loaded from the binary's directory).
 # Every kernels/*.metal is compiled with MLX's flags (-fno-fast-math) into one metallib; the host
 # code is src/*.mm and src/*.cpp. Fails on any compile error. The first build downloads MLX's Metal

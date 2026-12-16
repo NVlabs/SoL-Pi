@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Per-row accept statistics for one speculative verify round.
 //
 // The verify forward produces logits for `pending + draft`; row `base + i` predicts the

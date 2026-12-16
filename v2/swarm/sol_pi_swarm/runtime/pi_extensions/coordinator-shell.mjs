@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
+ */
+
 // Bound one shell invocation without prescribing a research or replanning workflow.
 export function coordinatorShell(base, limit = 60, audit = () => {}, observeLimit = 0) {
   // observeLimit > 0 (coordinator_long_wait): a bare controller observe may block up to that long.

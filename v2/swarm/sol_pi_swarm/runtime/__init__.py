@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Agent runtimes: the CLIs that run one coordinator or worker turn."""
 from .base import TOKEN_ENV, Runtime, records
 from .codex import Codex

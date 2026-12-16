@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Coordinator and worker prompts.
 
 The texts follow the prompts used in the EdgeBench runs (team protocol with compact output and

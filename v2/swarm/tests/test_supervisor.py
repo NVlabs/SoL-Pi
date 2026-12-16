@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Supervisor pieces that need no model: work-line placement, the worker actor loop with a stand-in process,
 lifecycle stops, the version request service, health interruption, resume guards and finalization."""
 import json

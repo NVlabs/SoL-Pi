@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """The run context (run.py) with the optional scorer (scoring.py): baseline, submissions through the
 scoring relay, promotion, acceptance with the task's check, and board views. No model calls."""
 import json

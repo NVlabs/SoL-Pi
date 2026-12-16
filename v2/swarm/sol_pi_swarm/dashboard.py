@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Read-only live dashboard on 127.0.0.1. Observing never acknowledges feedback or changes state."""
 import json
 import sqlite3

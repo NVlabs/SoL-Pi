@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """The run context shared by the supervisor, the worker controller and the coordinator tools.
 
 A run directory holds everything of one run: run.json (the resolved configuration), the task

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) Apple Inc.
+// SPDX-License-Identifier: Apache-2.0 AND MIT
 // Decoder kernels for the Qwen3 text decoder, ported verbatim from MLX 0.32.3
 // (kernels/rms_norm.metal, kernels/rope.metal, kernels/sdpa_vector.h) with unique
 // kernel names so they can share one metallib with the other modules.

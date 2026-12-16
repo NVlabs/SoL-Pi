@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Coordinator tools: tool sets and dispatch fields per mode, the Adapter over a Run, long-wait observe,
 merge/lines tools, accept/promote through the supervisor's version service, and the coordinator shell bound."""
 import io

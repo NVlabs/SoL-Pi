@@ -1,4 +1,6 @@
 // swift-tools-version: 6.2
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 //
 // Voxt's local LLM cleanup request (mlx-community/Qwen3.5-4B-OptiQ-4bit) as a JSON-lines
 // service, with a prefix cache and exact speculative decoding.

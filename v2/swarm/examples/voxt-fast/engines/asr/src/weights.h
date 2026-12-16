@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Safetensors weights, memory-mapped and wrapped zero-copy in one MTLBuffer per file.
 #pragma once
 #include <map>

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) the Voxt authors
+// SPDX-License-Identifier: Apache-2.0
 // MemoryEfficientModelContainerLoader.swift
 // Mirrors the pinned MLXLM factory flow while loading prequantized layers without throwaway graphs.
 // Copied verbatim from Voxt/Core/Models/MemoryEfficientModelContainerLoader.swift; the only change

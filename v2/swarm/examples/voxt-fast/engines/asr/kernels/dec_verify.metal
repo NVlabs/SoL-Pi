@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Streaming-verification kernels: per-row top1/top2 over bf16 logits (argmax +
 // top1-top2 margin) and an f32 -> bf16 embedding splice (MLX astype semantics).
 #include <metal_math>

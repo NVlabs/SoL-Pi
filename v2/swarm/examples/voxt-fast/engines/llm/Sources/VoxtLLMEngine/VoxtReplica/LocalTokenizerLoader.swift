@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) the Voxt authors
+// SPDX-License-Identifier: Apache-2.0
 // Copied verbatim from Voxt/Core/Models/LocalTokenizerLoader.swift.
 import Foundation
 import MLXLMCommon

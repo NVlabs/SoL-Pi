@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
+ */
+
 // Worker model handoff through the public Pi extension API (worker.model_handoff).
 // The supervisor writes an order file once its judge approves a handoff (or, with upgrade_to, once the
 // trajectory shows the worker is stuck); at the next turn end this extension switches the session's model

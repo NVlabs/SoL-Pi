@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Regression tests for the PR #136 review: importing a directory replaced by a symlink, Pi configuration kept out
 of work lines, and protected files for the check and the scorer."""
 import json

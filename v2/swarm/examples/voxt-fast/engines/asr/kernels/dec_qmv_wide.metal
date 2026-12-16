@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) Apple Inc.
+// SPDX-License-Identifier: Apache-2.0 AND MIT
 // Small-M (2..12) quantized matmul: MLX 0.32.3 affine_qmv_wide, the kernel MLX
 // dispatches for M < get_qmv_batch_limit (13 on this device) and M >= 2.
 // Ported verbatim; verified against an MLX 0.32.3 reference dump.

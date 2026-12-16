@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Work lines: shared/branch placement, merge with conflict and check rollback, dependency seeding and the shared-line limit."""
 import json
 import os

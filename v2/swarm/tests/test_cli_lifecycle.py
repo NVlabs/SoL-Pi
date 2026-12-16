@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Run lifecycle outside the supervisor: importing a project without commits, runs that failed before they
 started, and `status`, `stop` and `resume` for a run whose supervisor is gone."""
 import json

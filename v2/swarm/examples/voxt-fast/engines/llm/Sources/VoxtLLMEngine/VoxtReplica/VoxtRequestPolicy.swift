@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) the Voxt authors
+// SPDX-License-Identifier: Apache-2.0
 // Request policy for a Voxt local-LLM enhancement ("transcript cleanup") request.
 //
 // Every value here is transcribed from the Voxt sources (read-only reference):

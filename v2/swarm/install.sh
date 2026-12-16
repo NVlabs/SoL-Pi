@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 # Install SoL-Pi Swarm for the current user: the Python package, Pi, SoL-Pi (default) and a user config.
 # Interactive by default; every question also has a flag (see --help), and --yes accepts the defaults.
 set -euo pipefail

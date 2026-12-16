@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Hand the result back: new branches in the user's repository, patches and a short RESULT.md.
 
 The user's current branch and working tree are never touched. For a git project two branches

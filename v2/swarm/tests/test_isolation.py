@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Actor boundary (isolation.py): mode "none", the bubblewrap command line, and the model-only network bridge.
 
 The bubblewrap command line is checked with bwrap mocked; the real boundary test needs Linux with bwrap and

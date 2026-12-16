@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Actor boundary. Mode "none" runs actors as plain subprocesses; "bubblewrap" (Linux) runs each
 actor in fresh namespaces with explicit mounts and a model-only network bridge.
 

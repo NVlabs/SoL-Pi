@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) the SGLang-Omni authors
+// SPDX-License-Identifier: Apache-2.0
 // Model-independent text helpers, ported from SGLang-Omni common/text.cpp and
 // qwen3_asr/qwen3_asr_transcriber.cpp (Apache-2.0). Behaviour is kept
 // statement-for-statement.

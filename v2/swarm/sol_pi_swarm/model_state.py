@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Which model each worker task runs on, for the coordinator's view (control/task-models.json).
 
 Written by the supervisor: the model a task starts on (the worker default or the coordinator's per-task choice)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Cross-request prefix cache and the generation loop.
 //
 // Voxt runs every request through ChatSession with a fresh cache, so its ~950-token system

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """The shipped defaults against local servers that check the official OpenAI and Anthropic request formats.
 
 tests/official_api.py stands in for api.openai.com and api.anthropic.com. The run uses the shipped

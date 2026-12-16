@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """sqlite_store: serialized writers across processes, rollback without replay, bounded lock retries."""
 import multiprocessing
 import sqlite3

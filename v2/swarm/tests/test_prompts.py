@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Coordinator and worker prompts: high-level dynamic-team policy, work-line protocol and per-mode variants."""
 import json
 import tempfile

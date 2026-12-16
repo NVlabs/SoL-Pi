@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Optional per-task choice of model, tools and context (the sub-agent tuple <I, C, T, M>).
 
 Enabled when team.task_models lists more than the default worker model. Then every dispatch entry

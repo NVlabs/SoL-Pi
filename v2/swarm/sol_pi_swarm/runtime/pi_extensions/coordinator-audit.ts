@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
+ */
+
 // Coordinator request evidence and bounded shell via the public Pi extension API.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";

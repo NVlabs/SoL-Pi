@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Task-independent, provenance-checked shared evidence. No semantic truth claims.
 
 Every task report enters this store as it is reported, before the coordinator reviews it.

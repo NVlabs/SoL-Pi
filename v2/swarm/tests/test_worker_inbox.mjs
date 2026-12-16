@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
+ */
+
 // node --test tests/test_worker_inbox.mjs
 // The worker's team-updates extension, tested with a stand-in for Pi's extension API (no Pi needed).
 import assert from 'node:assert/strict';

@@ -213,4 +213,4 @@ SoL-Pi Swarm runs its agents in [Pi](https://github.com/earendil-works/pi) and b
 
 ## License
 
-SoL-Pi Swarm is released under the [MIT License](../../LICENSE).
+SoL-Pi Swarm is released under the [MIT License](../../LICENSE). The example in `examples/voxt-fast` is released under the [Apache License 2.0](examples/voxt-fast/LICENSE) because it modifies Voxt; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Read the layered TOML configuration and resolve it into one run configuration.
 
 Layers, later ones win: built-in defaults < user config (~/.config/sol-pi-swarm/config.toml)

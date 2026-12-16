@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) Apple Inc.
+// SPDX-License-Identifier: Apache-2.0 AND MIT
 // Fused decode kernels for the Qwen3 text decoder. The dot-product arithmetic is
 // byte-for-byte the MLX 0.32.3 qmv_fast body (same lane->k mapping, same block
 // order, same simd_sum); only the scheduling (which matrix a threadgroup reads)

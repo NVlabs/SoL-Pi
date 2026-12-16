@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Health from the actual model streams. No homepage probe and no global restart loop.
 
 StreamHealth follows every actor's turn log and counts consecutive model failures and successes.

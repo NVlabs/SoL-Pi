@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) the SGLang-Omni authors
+// SPDX-License-Identifier: Apache-2.0
 // Qwen2 byte-level BPE tokenizer (vocab.json + merges.txt + tokenizer_config.json
 // added tokens), ported from SGLang-Omni common/tokenizer.cpp (Apache-2.0).
 // No PCRE2 at run time: the Qwen2 pre-tokenizer split uses NSRegularExpression

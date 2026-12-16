@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Prepare a run directory. No model calls happen here.
 
 The user's project is never modified: it is imported into main/ (a git repository whose branch

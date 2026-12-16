@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Worker controller: `python3 RUN/harness/swarm.py COMMAND ...`.
 
 Task lifecycle for workers is work / report. Shared evidence, notes and (with a scorer) submit,

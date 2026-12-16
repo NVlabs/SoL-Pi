@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Optional scorer: run the user's scoring command on a snapshot of a work line.
 
 A candidate is the committed tree of a work line. Its ID is derived from the git tree hash, so the

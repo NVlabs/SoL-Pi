@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Team updates pushed to a working worker between its model calls (team.push_updates).
 
 Without this, a worker sees what its teammates learned only when it claims its next task: reports enter shared

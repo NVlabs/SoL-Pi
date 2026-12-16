@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) the Voxt authors
+// SPDX-License-Identifier: Apache-2.0
 // Copied verbatim from Voxt/Core/Models/PrequantizedModelLoading.swift.
 // PrequantizedModelLoading.swift
 // Installs checkpoint quantization tensors directly instead of quantizing throwaway weights.

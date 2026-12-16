@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Audio encoder for Qwen3-ASR (owner: encoder worker).
 //
 // Reference: qwen3_asr/qwen3_asr_model.cpp EncodeAudio / AudioEncoderLayer.

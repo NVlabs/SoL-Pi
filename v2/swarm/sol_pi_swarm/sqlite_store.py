@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Rollback-journal transactions with serialized writers and bounded lock retries."""
 from contextlib import contextmanager
 import fcntl

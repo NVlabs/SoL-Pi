@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """End to end without real models: setup, readiness probes, supervisor, gateway, scoring, audit, export.
 
 tests/fake_pi.py stands in for Pi and runs scripted controller commands; a local HTTP server stands

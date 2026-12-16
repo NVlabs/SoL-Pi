@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
 # Builds dist/Voxt Fast.app, dist/Voxt-Fast.zip and dist/Voxt-Fast.dmg:
 #   1. engines/asr        -> asr_engine + asr.metallib
 #   2. engines/llm        -> voxt-llm-engine + mlx-swift_Cmlx.bundle
@@ -6,7 +8,8 @@
 #   4. SGLang-Omni's native runtime (Silero VAD, Sortformer and Voxt's other local ASR models),
 #      built from sgl-project/sglang-omni at the commit Voxt/ was taken from
 #   5. Voxt from the same commit with voxt/voxt.patch and voxt/overlay applied, built as Release
-#      with Config/Fast.xcconfig, then everything above copied into its Resources
+#      with Config/Fast.xcconfig, then everything above copied into its Resources (without the
+#      runtime executables Voxt never starts), the license texts collected in Resources/Licenses
 #      and the bundle signed ad hoc.
 # Requirements: Apple Silicon, Xcode with the Metal toolchain, git, uv (for step 4), network access
 # on the first build. Options (environment):
@@ -90,6 +93,58 @@ mv "$bin/qwen3_asr_server" "$bin/qwen3_asr_server.sglang"
 cp "$build/qwen3_asr_server" engines/asr/build/bin/asr_engine engines/asr/build/bin/asr.metallib "$bin/"
 cp engines/llm/build/bin/voxt-llm-engine "$resources/FastLLM/"
 ditto engines/llm/build/bin/mlx-swift_Cmlx.bundle "$resources/FastLLM/mlx-swift_Cmlx.bundle"
+# Runtime executables Voxt never starts: the command-line transcribers, the speech and music
+# synthesis servers and the VAD / diarization probes.
+for exe in cohere_transcribe moss_transcribe nemotron_transcribe parakeet_transcribe \
+        qwen3_asr_transcribe sensevoice_transcribe whisper_transcribe \
+        music3_server music3_synthesize voxtral_tts_server voxtral_tts_synthesize \
+        silero_vad_probe sortformer_probe; do
+    rm -f "$bin/$exe"
+done
+
+# License texts of the code in the app, in Contents/Resources/Licenses.
+license_of() {
+    local pattern f
+    for pattern in 'LICENSE*' 'LICENCE*' 'COPYING*'; do
+        f="$(find "$1" -maxdepth 1 -type f -iname "$pattern" | sort | head -n 1)"
+        if [ -n "$f" ]; then
+            echo "$f"
+            return
+        fi
+    done
+}
+licenses="$resources/Licenses"
+mkdir -p "$licenses"
+cp LICENSE "$licenses/Voxt-Fast-LICENSE.txt"
+cp NOTICE "$licenses/Voxt-Fast-NOTICE.txt"
+cp engines/asr/NOTICE "$licenses/Voxt-Fast-asr-engine-NOTICE.txt"
+cp engines/llm/NOTICE "$licenses/Voxt-Fast-llm-engine-NOTICE.txt"
+cp "$src/LICENSE" "$licenses/SGLang-Omni-LICENSE.txt"
+cp "$src/Voxt/LICENSE" "$licenses/Voxt-LICENSE.txt"
+cp engines/asr/kernels/third_party/mlx/LICENSE "$licenses/MLX-LICENSE.txt"
+cp engines/llm/vendor/mlx-swift/LICENSE "$licenses/mlx-swift-LICENSE.txt"
+cp engines/llm/vendor/mlx-swift-lm/LICENSE "$licenses/mlx-swift-lm-LICENSE.txt"
+if [ -d "$runtime/licenses" ]; then
+    ditto "$runtime/licenses" "$licenses/OmniRuntime"
+fi
+find "$resources" -name 'LICENSE-OmniVAD-Kit.txt' -not -path "$licenses/*" -exec cp {} "$licenses/OmniVAD-Kit-LICENSE.txt" \;
+# The runtime's CMake dependencies (nlohmann/json, PCRE2, civetweb) and the Swift packages of
+# the app and of the clean-up engine.
+for dir in "$runtime/.build/cmake/_deps"/*-src \
+        "$build/app/SourcePackages/checkouts"/* "$build/app-packages/checkouts"/* \
+        engines/llm/build/xcode/SourcePackages/checkouts/* engines/llm/build/SourcePackages/checkouts/*; do
+    if [ ! -d "$dir" ]; then
+        continue
+    fi
+    name="$(basename "$dir")"
+    name="${name%-src}"
+    file="$(license_of "$dir")"
+    if [ -n "$file" ]; then
+        cp "$file" "$licenses/$name-LICENSE.txt"
+    else
+        echo "warning: no license file in $dir" >&2
+    fi
+done
 
 # The added executables need their own (ad hoc) signatures, and the added resources invalidate
 # the app's resource seal: sign the helpers, then the app with its entitlements. The app is not

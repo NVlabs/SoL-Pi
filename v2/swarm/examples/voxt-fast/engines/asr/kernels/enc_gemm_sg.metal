@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // f32 simdgroup_matrix GEMM for the encoder linears (same math as enc_gemm_splitk:
 // C = A[M,K] (f32) x B[N,K]^T (bf16 weights) + bias, ascending-k accumulation,
 // split-K partitions over k in [z*psize, (z+1)*psize)).

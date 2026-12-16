@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Per-task model, tools and context (task_models.py, the sub-agent tuple <I, C, T, M>)."""
 import json
 import tempfile

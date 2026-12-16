@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Worker controller (worker_cli.py): work / report / evidence / note, scorer-only commands, role checks."""
 import io
 import json

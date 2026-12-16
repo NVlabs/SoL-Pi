@@ -52,8 +52,8 @@ to talk.
 
 - With a Bluetooth headset selected and the lid open, dictation records from the built-in microphone, because opening
   a Bluetooth microphone switches the headset to call mode and loses the first 0.3–2 s of speech. To use the headset
-  microphone anyway: `defaults write com.voxt.Voxt.fast VoxtFastUseBluetoothMicForDictation -bool true`.
-- To go back to Voxt's original clean-up path: `defaults write com.voxt.Voxt.fast VoxtFastLLMDisabled -bool true`.
+  microphone anyway: `defaults write com.nvidia.sol-pi.voxt.fast VoxtFastUseBluetoothMicForDictation -bool true`.
+- To go back to Voxt's original clean-up path: `defaults write com.nvidia.sol-pi.voxt.fast VoxtFastLLMDisabled -bool true`.
   The clean-up engine logs to `~/Library/Logs/Voxt Fast/llm-engine.log`.
 
 ## How it works
@@ -92,14 +92,15 @@ engines/llm/scripts/build.sh    # clean-up engine only -> engines/llm/build/bin/
 | `engines/asr/` | Streaming Qwen3-ASR engine |
 | `engines/llm/` | Qwen3.5 clean-up engine, with patches for mlx-swift and mlx-swift-lm |
 | `adapter/` | Voxt's local recognition-service interface, backed by `asr_engine` |
-| `scripts/build-app.sh` | Downloads sglang-omni at that commit, applies `voxt/`, builds the engines, the adapter, SGLang-Omni's runtime and the app, then signs it |
+| `scripts/build-app.sh` | Downloads sglang-omni at that commit, applies `voxt/`, builds the engines, the adapter, SGLang-Omni's runtime and the app, collects the license texts, then signs it |
 
 Changes to Voxt, all in `voxt/`:
 
 - `Core/Models/FastLLMEngine.swift` (new) and `CustomLLMModelManager.swift` send eligible clean-up requests to the
   fast engine.
-- `Config/Fast.xcconfig` (new): app name *Voxt Fast*, bundle id `com.voxt.Voxt.fast`, no sandbox;
-  `AppUpdateManager.swift` turns off Sparkle updates for this build.
+- `Config/Fast.xcconfig` (new): app name *Voxt Fast*, bundle id `com.nvidia.sol-pi.voxt.fast`, version 0.3.0, no
+  sandbox; `AppUpdateManager.swift` turns off Sparkle updates for this build and `Info.plist` drops Voxt's update feed.
+- The GitHub and Feedback links point to SoL-Pi.
 - Only the accelerated models are listed; a Light Cleanup preset, on by default for new installs.
 - A new main window in `MainWindow/` (Home, History, Dictionary, Settings); the original settings window is kept.
 - A new app icon.
@@ -112,5 +113,7 @@ Changes to Voxt, all in `voxt/`:
 
 ## License
 
-Apache-2.0. Third-party code: Voxt and SGLang-Omni (Apache-2.0); MLX, mlx-swift and mlx-swift-lm (MIT). See `LICENSE`,
-`NOTICE` and the `NOTICE` files in each directory.
+Apache-2.0, Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. The rest of SoL-Pi Swarm is MIT; this example is
+Apache-2.0 because it is a modified Voxt. Third-party code: Voxt and SGLang-Omni (Apache-2.0); MLX, mlx-swift and
+mlx-swift-lm (MIT). See `LICENSE`, `NOTICE`, the `NOTICE` files in each directory and
+[THIRD_PARTY_NOTICES.md](../../../../THIRD_PARTY_NOTICES.md), which also lists what the built app contains.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // qwen3_asr_server: Voxt's local Qwen3-ASR server interface in front of asr_engine.
 //
 // Voxt starts `qwen3_asr_server --supervised --model-kind K --model-directory D ...` from its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // More fused decode kernels: q/k rmsnorm in one dispatch, q/k rope with the k
 // result written straight into the KV cache, and a device argmax (first max wins).
 #include <metal_math>

@@ -1,19 +1,23 @@
 diff --git a/Voxt/Config/Fast.xcconfig b/Voxt/Config/Fast.xcconfig
 new file mode 100644
-index 0000000000000000000000000000000000000000..48b4616c65b032fc97fc5def79f1a3a4880d26d6
+index 0000000000000000000000000000000000000000..58a434b8f157c7086ffe0e4828698ac0bec1fa62
 --- /dev/null
 +++ b/Voxt/Config/Fast.xcconfig
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,22 @@
 +// Voxt Fast: Voxt with the bundled fast Qwen3-ASR and Qwen3.5-4B engines (see ../README.md).
 +// Applied on top of the Release configuration with `xcodebuild -xcconfig`.
 +//
 +// xcodebuild applies this file to every target, Swift packages included, so the
 +// target-specific settings are keyed on the app target and fall back to each other
 +// target's own value.
-+VOXT_FAST_BUNDLE_IDENTIFIER_Voxt = com.voxt.Voxt.fast
++VOXT_FAST_BUNDLE_IDENTIFIER_Voxt = com.nvidia.sol-pi.voxt.fast
 +VOXT_FAST_PRODUCT_NAME_Voxt = Voxt Fast
++VOXT_FAST_MARKETING_VERSION_Voxt = 0.3.0
++VOXT_FAST_CURRENT_PROJECT_VERSION_Voxt = 0.3.0
 +PRODUCT_BUNDLE_IDENTIFIER = $(VOXT_FAST_BUNDLE_IDENTIFIER_$(TARGET_NAME:c99extidentifier):default=$(inherited))
 +PRODUCT_NAME = $(VOXT_FAST_PRODUCT_NAME_$(TARGET_NAME:c99extidentifier):default=$(inherited))
++MARKETING_VERSION = $(VOXT_FAST_MARKETING_VERSION_$(TARGET_NAME:c99extidentifier):default=$(inherited))
++CURRENT_PROJECT_VERSION = $(VOXT_FAST_CURRENT_PROJECT_VERSION_$(TARGET_NAME:c99extidentifier):default=$(inherited))
 +// The app starts the engine processes, which the App Sandbox forbids.
 +VOXT_FAST_ENABLE_APP_SANDBOX_Voxt = NO
 +VOXT_FAST_CODE_SIGN_ENTITLEMENTS_Voxt = Voxt/VoxtOmniDev.entitlements
@@ -83,7 +87,7 @@ index e765ef5cfdea90088e3df20fe283a6c6fec37dce..316e062d1bbd1bcbe0694bd1519eac2c
                  provider: provider,
                  stored: remoteLLMConfigurations
 diff --git a/Voxt/Voxt/App/MenuWindowCoordinator.swift b/Voxt/Voxt/App/MenuWindowCoordinator.swift
-index a925cb5e45d3580329049bdd586ac8af897fffcc..1e0fce618e41c95f9cb7e8c6ed84ca33fa9984a5 100644
+index a925cb5e45d3580329049bdd586ac8af897fffcc..a0d82234a7180f52f0bde3eccae07321515204e2 100644
 --- a/Voxt/Voxt/App/MenuWindowCoordinator.swift
 +++ b/Voxt/Voxt/App/MenuWindowCoordinator.swift
 @@ -12,7 +12,7 @@ extension AppDelegate {
@@ -95,6 +99,15 @@ index a925cb5e45d3580329049bdd586ac8af897fffcc..1e0fce618e41c95f9cb7e8c6ed84ca33
      }
  
      private func setMainWindowVisibility(_ isVisible: Bool) {
+@@ -74,7 +74,7 @@ extension AppDelegate {
+     }
+ 
+     private var feedbackURL: URL {
+-        URL(string: "https://github.com/hehehai/voxt/issues/new/choose")!
++        URL(string: "https://github.com/NVlabs/SoL-Pi/issues")!
+     }
+ 
+     func buildMenu() {
 @@ -232,6 +232,19 @@ extension AppDelegate {
              submenu.addItem(item)
          }
@@ -306,7 +319,7 @@ index a925cb5e45d3580329049bdd586ac8af897fffcc..1e0fce618e41c95f9cb7e8c6ed84ca33
          else {
              return
 diff --git a/Voxt/Voxt/App/Recording/RecordingCaptureFlow.swift b/Voxt/Voxt/App/Recording/RecordingCaptureFlow.swift
-index 267f86f1d016329b899b09024d0d9e8904e9b681..93f5f94d89ac1452872930103d5dd078f3148bc5 100644
+index 267f86f1d016329b899b09024d0d9e8904e9b681..8e87fd9ae54508c51210154508ccf1087e5d6ff3 100644
 --- a/Voxt/Voxt/App/Recording/RecordingCaptureFlow.swift
 +++ b/Voxt/Voxt/App/Recording/RecordingCaptureFlow.swift
 @@ -6,6 +6,40 @@ import AVFoundation
@@ -318,7 +331,7 @@ index 267f86f1d016329b899b09024d0d9e8904e9b681..93f5f94d89ac1452872930103d5dd078
 +    /// microphone first switches it into call mode, and the first 0.3-2 s of speech are lost; the
 +    /// headset keeps playing audio. With the lid closed, or on a Mac without a microphone, the
 +    /// selection is kept. Meetings keep using `selectedInputDeviceID`.
-+    /// `defaults write com.voxt.Voxt.fast VoxtFastUseBluetoothMicForDictation -bool true` turns it off.
++    /// `defaults write com.nvidia.sol-pi.voxt.fast VoxtFastUseBluetoothMicForDictation -bool true` turns it off.
 +    static let useBluetoothMicForDictationKey = "VoxtFastUseBluetoothMicForDictation"
 +
 +    var dictationInputDeviceID: AudioDeviceID? {
@@ -547,6 +560,21 @@ index be6320e70ab0b867a77f8aab4b75d5ae82faed98..c448730c8140b19c539455cb53fba461
          SystemNotificationSupport.configure()
          interactionSoundPlayer.prewarm()
  
+diff --git a/Voxt/Voxt/App/VoxtAppCommands.swift b/Voxt/Voxt/App/VoxtAppCommands.swift
+index fcb14dd96ae15f1c0cdc03f1a6f4100366453177..2a2e97de13bbdc05bde9f5860c45cbbeb86c38fd 100644
+--- a/Voxt/Voxt/App/VoxtAppCommands.swift
++++ b/Voxt/Voxt/App/VoxtAppCommands.swift
+@@ -195,8 +195,8 @@ struct MainWindowNavigationCommands: Commands {
+ struct HelpNavigationCommands: Commands {
+     @AppStorage(AppPreferenceKey.interfaceLanguage) private var interfaceLanguageRaw = AppInterfaceLanguage.system.rawValue
+     let appDelegate: AppDelegate
+-    private let projectURL = URL(string: "https://github.com/hehehai/voxt")!
+-    private let feedbackURL = URL(string: "https://github.com/hehehai/voxt/issues/new/choose")!
++    private let projectURL = URL(string: "https://github.com/NVlabs/SoL-Pi")!
++    private let feedbackURL = URL(string: "https://github.com/NVlabs/SoL-Pi/issues")!
+     private let authorURL = URL(string: "https://www.hehehai.cn/")!
+ 
+     var body: some Commands {
 diff --git a/Voxt/Voxt/Core/AudioInputDeviceManager.swift b/Voxt/Voxt/Core/AudioInputDeviceManager.swift
 index b9d98a75f56a1dd8af3f4d22a697d43a5d1ad0a3..4146cf555a426e108de9735c0f4e0ae734c1ddbe 100644
 --- a/Voxt/Voxt/Core/AudioInputDeviceManager.swift
@@ -933,7 +961,7 @@ index b6c80e836efc6d1fabd311b26ce3ad8334551a52..b9af6600126040dc0866b137b781bbf9
          switch canonicalModelRepo(repo) {
 diff --git a/Voxt/Voxt/Core/Models/FastLLMEngine.swift b/Voxt/Voxt/Core/Models/FastLLMEngine.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..2a3db40ecc57057427c1455a1832eb740dad4042
+index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd6a2ab494
 --- /dev/null
 +++ b/Voxt/Voxt/Core/Models/FastLLMEngine.swift
 @@ -0,0 +1,220 @@
@@ -949,7 +977,7 @@ index 0000000000000000000000000000000000000000..2a3db40ecc57057427c1455a1832eb74
 +/// model loaded until `stop()`.
 +actor FastLLMEngine {
 +    nonisolated static let supportedRepo = "mlx-community/Qwen3.5-4B-OptiQ-4bit"
-+    /// Set to true (defaults write com.voxt.Voxt.fast VoxtFastLLMDisabled -bool true) to use
++    /// Set to true (defaults write com.nvidia.sol-pi.voxt.fast VoxtFastLLMDisabled -bool true) to use
 +    /// the in-process MLX path for every request.
 +    nonisolated static let disabledDefaultsKey = "VoxtFastLLMDisabled"
 +
@@ -3048,7 +3076,7 @@ index 0000000000000000000000000000000000000000..cb7c424a1f271a5eacd2a32a54db24c8
 +}
 diff --git a/Voxt/Voxt/MainWindow/Settings/AdvancedSection.swift b/Voxt/Voxt/MainWindow/Settings/AdvancedSection.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..ed52b67d01385f43f3532ff73c42ee482cf837f3
+index 0000000000000000000000000000000000000000..9c76a1fa633cf702e46bcd0be25648a1caa153dd
 --- /dev/null
 +++ b/Voxt/Voxt/MainWindow/Settings/AdvancedSection.swift
 @@ -0,0 +1,47 @@
@@ -3091,7 +3119,7 @@ index 0000000000000000000000000000000000000000..ed52b67d01385f43f3532ff73c42ee48
 +    var body: some View {
 +        HStack(spacing: 4) {
 +            Text(AppLocalization.format("Voxt Fast %@ · Based on Voxt ·", version))
-+            Link(AppLocalization.localizedString("GitHub"), destination: URL(string: "https://github.com/hehehai/voxt")!)
++            Link(AppLocalization.localizedString("GitHub"), destination: URL(string: "https://github.com/NVlabs/SoL-Pi")!)
 +        }
 +        .font(.caption)
 +        .foregroundStyle(.secondary)
@@ -5061,6 +5089,22 @@ index aa1e55c8e04c9cc460013ef27798bf32b0455264..8db2d4ca9cae2d4502cf1dfe6824ca90
      }
  
      nonisolated static func isRealtimeCapableModelRepo(_ repo: String) -> Bool {
+diff --git a/Voxt/Voxt/Voxt/Info.plist b/Voxt/Voxt/Voxt/Info.plist
+index 382d79374a715f6dc287d279516aa98fb82dcb83..79eb6de0d8319752f1266d8b63a442ebae661f69 100644
+--- a/Voxt/Voxt/Voxt/Info.plist
++++ b/Voxt/Voxt/Voxt/Info.plist
+@@ -40,11 +40,5 @@
+ 	<string>Voxt needs reminders access to sync notes into Apple Reminders.</string>
+ 	<key>NSSpeechRecognitionUsageDescription</key>
+ 	<string>Voxt uses speech recognition for direct dictation.</string>
+-    <key>SUEnableInstallerLauncherService</key>
+-    <true/>
+-	<key>SUFeedURL</key>
+-	<string>https://voxt.actnow.dev/updates/stable/appcast.xml</string>
+-    <key>SUPublicEDKey</key>
+-    <string>iMt1voRdgfUUpKxdY7DliGLaOl17gJFB8Jhlo5ox2eE=</string>
+ </dict>
+ </plist>
 diff --git a/Voxt/Voxt/en.lproj/Localizable.strings b/Voxt/Voxt/en.lproj/Localizable.strings
 index 4e66b276125941d8337b9415da9d121b7bbd300e..92a2f19d08d9447a754170acc9e3f9774fcd1485 100644
 --- a/Voxt/Voxt/en.lproj/Localizable.strings
@@ -5563,14 +5607,14 @@ index 868795fa87952f8ba32c0e86b615bcf81fd3ed09..d5c6eb37064b66a177dbe5a31c380dd8
 +"Open Login Items" = "打开登录项";
 +"Approval required. Allow Voxt in Login Items to launch at login." = "需要批准。请在登录项中允许 Voxt，才能开机自动启动。";
 diff --git a/Voxt/VoxtTests/AppUpdateManagerTests.swift b/Voxt/VoxtTests/AppUpdateManagerTests.swift
-index dafa51807f313dc8a4273363486d3f84603e2da8..76b34a40e2a1eb8f3ba4a5eb8055c63bb9259e62 100644
+index dafa51807f313dc8a4273363486d3f84603e2da8..87de0649f4eb764fc16ce40f17a151f3f50d12f5 100644
 --- a/Voxt/VoxtTests/AppUpdateManagerTests.swift
 +++ b/Voxt/VoxtTests/AppUpdateManagerTests.swift
 @@ -113,6 +113,7 @@ final class AppUpdateManagerTests: XCTestCase {
      func testSparkleIsDisabledForDevelopmentAndTestHostBundles() {
          XCTAssertFalse(AppUpdateManager.shouldEnableSparkle(bundleIdentifier: "com.voxt.Voxt.dev"))
          XCTAssertFalse(AppUpdateManager.shouldEnableSparkle(bundleIdentifier: "com.voxt.Voxt.testhost"))
-+        XCTAssertFalse(AppUpdateManager.shouldEnableSparkle(bundleIdentifier: "com.voxt.Voxt.fast"))
++        XCTAssertFalse(AppUpdateManager.shouldEnableSparkle(bundleIdentifier: "com.nvidia.sol-pi.voxt.fast"))
      }
  
      @MainActor
@@ -5799,7 +5843,7 @@ index cb017393c4f309b4974ee8ce40b5d7223deffb69..6a4ef96adb9047500458cdc55d6f0162
          remoteASRConfigurations: [String: RemoteProviderConfiguration] = [:],
 diff --git a/Voxt/VoxtTests/VoxtFastProfileTests.swift b/Voxt/VoxtTests/VoxtFastProfileTests.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..93a8c06f48f76e3c93bed595db146192657016dc
+index 0000000000000000000000000000000000000000..25a2e66b3930fa2a81aaabe214477534c924b840
 --- /dev/null
 +++ b/Voxt/VoxtTests/VoxtFastProfileTests.swift
 @@ -0,0 +1,221 @@
@@ -5832,7 +5876,7 @@ index 0000000000000000000000000000000000000000..93a8c06f48f76e3c93bed595db146192
 +    }
 +
 +    func testOnlyFastBundleIdentifiersActivateTheProfile() {
-+        XCTAssertTrue(VoxtFastProfile.isFastBundleIdentifier("com.voxt.Voxt.fast"))
++        XCTAssertTrue(VoxtFastProfile.isFastBundleIdentifier("com.nvidia.sol-pi.voxt.fast"))
 +        XCTAssertFalse(VoxtFastProfile.isFastBundleIdentifier("com.voxt.Voxt"))
 +        XCTAssertFalse(VoxtFastProfile.isFastBundleIdentifier("com.voxt.Voxt.dev"))
 +        XCTAssertFalse(VoxtFastProfile.isFastBundleIdentifier("com.voxt.Voxt.testhost"))

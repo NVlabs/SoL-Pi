@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Loads the model the way Voxt does and runs one cleanup request the way
 // CustomLLMModelManager.runLocalPromptRequest does, plus a cross-request prefix cache.
 

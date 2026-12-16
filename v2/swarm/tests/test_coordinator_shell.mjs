@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: MIT
+ */
+
 // node --test tests/test_coordinator_shell.mjs
 // The coordinator's bounded shell, tested with a stand-in for Pi's bash tool (no Pi needed).
 import assert from 'node:assert/strict';

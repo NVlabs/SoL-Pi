@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """The interface between the harness and an agent runtime (the CLI that runs one actor turn).
 
 The harness never imports runtime internals. A runtime adapter turns a turn request into a

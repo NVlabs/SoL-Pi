@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Final audit after the supervisor stops: is the recorded result consistent, and did the run
 use the configured models, efforts and limits? Writes FINAL_AUDIT.json and usage.json.
 """

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Readiness checks: tools on this machine, then one real call per model through the gateway.
 
 The model probes use a short-lived 'probe' identity and never touch the research state; their

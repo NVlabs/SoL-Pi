@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """One active and one next task per worker; explicit, bounded result handoff.
 
 Uses the run's transactional store, not another service, queue or agent layer. There is no

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Transactional team lifecycle. Organization is coordinator policy, not code.
 
 Released IDs are never recycled. Process ownership is generation fenced and a stop does not

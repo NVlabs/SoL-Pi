@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Dynamic team lifecycle (team.py) and the one-active/one-next task slots (slots.py)."""
 import json
 import unittest

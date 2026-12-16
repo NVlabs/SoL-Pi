@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) Apple Inc.
+// SPDX-License-Identifier: Apache-2.0 AND MIT
 // Prefill (multi-row) kernels for the Qwen3 text decoder: MLX 0.32.3 rope (general,
 // non-single), steel causal attention, KV row store and the split-K reduction,
 // ported with unique kernel names.

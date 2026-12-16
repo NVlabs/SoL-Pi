@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // Streaming ASR session: incremental log-mel, encoder-window cache, decoder KV reuse and a
 // margin-gated display that rarely retracts words.
 #pragma once

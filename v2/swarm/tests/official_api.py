@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Local stand-ins for the OpenAI and Anthropic APIs that check requests the way the real services do.
 
 No real model or network is used. Each server accepts only what the official API accepts from this

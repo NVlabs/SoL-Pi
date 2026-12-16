@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Model gateway: per-invocation admission, usage-only accounting with configured prices, provider
 routing (Bearer vs x-api-key), Anthropic cache TTL, upstream retries and error metadata.
 

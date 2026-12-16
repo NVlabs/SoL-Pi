@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) the SGLang-Omni authors
+// SPDX-License-Identifier: Apache-2.0
 // Qwen2 byte-level BPE tokenizer, ported from SGLang-Omni common/tokenizer.cpp
 // (Apache-2.0). The pre-tokenizer split uses NSRegularExpression (ICU) with
 // the checkpoint's own pattern; NFC and UTF-8 lossy decoding use CoreFoundation

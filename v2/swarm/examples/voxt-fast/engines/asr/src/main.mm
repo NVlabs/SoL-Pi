@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
 // asr_engine: streaming Qwen3-ASR over a JSON-lines protocol on stdin/stdout.
 //
 // stdin:  {"op":"start","session":N[,"language":L]}   L: the final's hint; "" lets the model detect

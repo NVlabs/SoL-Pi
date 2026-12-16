@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Optional mid-task model handoff for workers (worker.model_handoff).
 
 Every task starts on the worker model. From the task's min_calls-th model call on, a judge model reads the

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """The supervisor: owns the clock, the model gateway, the scoring relay and every actor process.
 
 One thread per actor runs turns back to back: the coordinator continuously, each worker only while

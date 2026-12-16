@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Compact controller output: coordinator observe/feedback (compact.board, compact.packet) and the worker `work` view."""
 import json
 import os

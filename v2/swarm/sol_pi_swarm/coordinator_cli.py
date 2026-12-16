@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Coordinator controller: `python3 RUN/harness/coordinator_cli.py OPERATION [--json OBJ | --file PATH]`.
 
 Fixed-schema operations through the coordinator's existing shell tool. A report counts as
