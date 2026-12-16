@@ -47,7 +47,7 @@ if ! nice -n 10 xcodebuild build \
     -onlyUsePackageVersionsFromResolvedFile \
     -skipMacroValidation \
     -skipPackagePluginValidation \
-    "${offline[@]}" > build/xcodebuild.log 2>&1; then
+    ${offline[@]+"${offline[@]}"} > build/xcodebuild.log 2>&1; then
     tail -60 build/xcodebuild.log
     echo "build failed; full log in $PWD/build/xcodebuild.log" >&2
     exit 1

@@ -74,7 +74,7 @@ if ! nice -n 10 xcodebuild build \
     -derivedDataPath "$build/app" \
     -skipPackagePluginValidation \
     -skipMacroValidation \
-    "${offline[@]}" > "$build/app.log" 2>&1; then
+    ${offline[@]+"${offline[@]}"} > "$build/app.log" 2>&1; then
     grep -E 'error:' "$build/app.log" | head -40
     echo "Voxt build failed; full log in $build/app.log" >&2
     exit 1
@@ -139,8 +139,10 @@ for dir in "$runtime/.build/cmake/_deps"/*-src \
     name="$(basename "$dir")"
     name="${name%-src}"
     file="$(license_of "$dir")"
-    if [ -n "$file" ]; then
-        cp "$file" "$licenses/$name-LICENSE.txt"
+    if [ -e "$licenses/$name-LICENSE.txt" ]; then
+        continue  # the same package, checked out for the app and for the clean-up engine
+    elif [ -n "$file" ]; then
+        install -m 0644 "$file" "$licenses/$name-LICENSE.txt"
     else
         echo "warning: no license file in $dir" >&2
     fi
