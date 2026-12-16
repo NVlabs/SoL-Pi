@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="475.2pt" height="223.2pt" viewBox="0 0 475.2 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Model Switch across hosts, 51 EdgeBench tasks: cost relative to the same host without it, and score change</title>
+ <title>Model Switch across hosts, 51 EdgeBench tasks: cost relative to the same host without it, and score change</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Model Switch across hosts, 51 EdgeBench tasks: cost relative to the same host without it, and score change</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.2 
+L 475.2 223.2 
+L 475.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 28.23875 188.421074 
+L 472.2 188.421074 
+L 472.2 25.32 
+L 28.23875 25.32 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(63.496774 200.005498)">Pi</text>
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(45.71879 208.930205)">Sol → Luna</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(155.035176 200.005498)">Pi</text>
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(132.022004 208.93485)">Opus → Haiku</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(246.573578 200.005498)">Pi</text>
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(223.560406 208.93485)">Opus → Haiku</text>
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(226.055641 217.859557)">Sonnet judge</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(322.38784 200.005498)">Codex CLI</text>
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(320.333996 208.930205)">Sol → Luna</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(409.364351 200.005498)">Claude Code</text>
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(406.63721 208.93485)">Opus → Haiku</text>
+      <text style="font-size: 8.2px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'" transform="translate(412.323398 217.859557)">and Sonnet</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 28.23875 188.421074 
+L 472.2 188.421074 
+" clip-path="url(#p31d4dae126)" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="24.73875" y="191.51519" transform="rotate(-0 24.73875 191.51519)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 28.23875 115.608095 
+L 472.2 115.608095 
+" clip-path="url(#p31d4dae126)" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_7">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="24.73875" y="118.702211" transform="rotate(-0 24.73875 118.702211)">50%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 28.23875 42.795115 
+L 472.2 42.795115 
+" clip-path="url(#p31d4dae126)" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="24.73875" y="45.889231" transform="rotate(-0 24.73875 45.889231)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 44.25797 188.421074 
+L 90.027171 188.421074 
+L 90.027171 82.405376 
+L 44.25797 82.405376 
+z
+" clip-path="url(#p31d4dae126)" style="fill: #76b900"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 135.796372 188.421074 
+L 181.565573 188.421074 
+L 181.565573 94.783583 
+L 135.796372 94.783583 
+z
+" clip-path="url(#p31d4dae126)" style="fill: #76b900"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 227.334774 188.421074 
+L 273.103976 188.421074 
+L 273.103976 79.492857 
+L 227.334774 79.492857 
+z
+" clip-path="url(#p31d4dae126)" style="fill: #76b900"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 318.873177 188.421074 
+L 364.642378 188.421074 
+L 364.642378 95.22046 
+L 318.873177 95.22046 
+z
+" clip-path="url(#p31d4dae126)" style="fill: #76b900"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 410.411579 188.421074 
+L 456.18078 188.421074 
+L 456.18078 83.424758 
+L 410.411579 83.424758 
+z
+" clip-path="url(#p31d4dae126)" style="fill: #76b900"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 28.23875 42.795115 
+L 472.2 42.795115 
+" clip-path="url(#p31d4dae126)" style="fill: none; stroke-dasharray: 4,2; stroke-dashoffset: 0; stroke: #9fa49b"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 28.23875 188.421074 
+L 472.2 188.421074 
+" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34" x="67.142571" y="76.765459" transform="rotate(-0 67.142571 76.765459)">−27.2%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(56.995172 168.399043)">score</text>
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(58.950212 178.136872)">−0.9</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34" x="158.680973" y="89.143666" transform="rotate(-0 158.680973 89.143666)">−35.7%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(148.533575 168.399043)">score</text>
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(150.488614 178.136872)">−0.7</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34" x="250.219375" y="73.85294" transform="rotate(-0 250.219375 73.85294)">−25.2%</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(240.071977 168.399043)">score</text>
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(242.027016 178.136872)">+6.2</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34" x="341.757777" y="89.580544" transform="rotate(-0 341.757777 89.580544)">−36.0%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(331.610379 168.399043)">score</text>
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(333.565418 178.134926)">−3.1</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34" x="433.296179" y="77.784841" transform="rotate(-0 433.296179 77.784841)">−27.9%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(423.148781 168.399043)">score</text>
+    <text style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; fill: #1f2328" transform="translate(425.10382 178.175129)">−4.4</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077" x="472.2" y="38.490254" transform="rotate(-0 472.2 38.490254)">same host without Model Switch = 100%</text>
+   </g>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="9.504" y="15.456287" transform="rotate(-0 9.504 15.456287)">Model Switch across hosts · cost vs. the same host without it</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p31d4dae126">
+   <rect x="28.23875" y="25.32" width="443.96125" height="163.101074"/>
+  </clipPath>
+ </defs>
+</svg>

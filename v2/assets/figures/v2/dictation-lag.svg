@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="475.2pt" height="218.0pt" viewBox="0 0 475.2 218.0" version="1.1">
+ <title>Live-caption lag (ms) · lower is better</title>
+ <rect x="0" y="0" width="475.2" height="218.0" fill="#ffffff"/>
+ <text x="9.5" y="15.0" style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: start; fill: #1f2328">Live-caption lag (ms) · lower is better</text>
+ <line x1="42.00" y1="174.00" x2="462.00" y2="174.00" style="stroke: #c9ccc6; stroke-width: 0.8"/>
+ <text x="37.00" y="177.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">0</text>
+ <line x1="42.00" y1="115.67" x2="462.00" y2="115.67" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="37.00" y="118.67" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">200</text>
+ <line x1="42.00" y1="57.33" x2="462.00" y2="57.33" style="stroke: #e6e8e3; stroke-width: 0.8"/>
+ <text x="37.00" y="60.33" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: end; fill: #6b7077">400</text>
+ <rect x="91.00" y="80.96" width="30.00" height="93.04" fill="#d3d6d0"/>
+ <text x="106.00" y="76.46" style="font-size: 8.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">319</text>
+ <text x="106.00" y="186.50" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Before</text>
+ <rect x="131.00" y="155.33" width="30.00" height="18.67" fill="#76b900"/>
+ <text x="146.00" y="150.83" style="font-weight: 700; font-size: 8.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">64</text>
+ <text x="146.00" y="186.50" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">After</text>
+ <path d="M 106.00 66.76 L 106.00 62.96 L 146.00 62.96 L 146.00 136.63" style="fill: none; stroke: #a31f34; stroke-width: 1.0"/>
+ <polygon points="146.00,140.33 143.70,136.13 148.30,136.13" fill="#a31f34"/>
+ <text x="126.00" y="59.36" style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34">5.0× faster</text>
+ <text x="126.00" y="203.50" style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Short input</text>
+ <rect x="217.00" y="58.21" width="30.00" height="115.79" fill="#d3d6d0"/>
+ <text x="232.00" y="53.71" style="font-size: 8.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">397</text>
+ <text x="232.00" y="186.50" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Before</text>
+ <rect x="257.00" y="149.79" width="30.00" height="24.21" fill="#76b900"/>
+ <text x="272.00" y="145.29" style="font-weight: 700; font-size: 8.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">83</text>
+ <text x="272.00" y="186.50" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">After</text>
+ <path d="M 232.00 44.01 L 232.00 40.21 L 272.00 40.21 L 272.00 131.09" style="fill: none; stroke: #a31f34; stroke-width: 1.0"/>
+ <polygon points="272.00,134.79 269.70,130.59 274.30,130.59" fill="#a31f34"/>
+ <text x="252.00" y="36.61" style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34">4.8× faster</text>
+ <text x="252.00" y="203.50" style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Medium input</text>
+ <rect x="343.00" y="60.83" width="30.00" height="113.17" fill="#d3d6d0"/>
+ <text x="358.00" y="56.33" style="font-size: 8.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #6b7077">388</text>
+ <text x="358.00" y="186.50" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Before</text>
+ <rect x="383.00" y="145.42" width="30.00" height="28.58" fill="#76b900"/>
+ <text x="398.00" y="140.92" style="font-weight: 700; font-size: 8.9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">98</text>
+ <text x="398.00" y="186.50" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">After</text>
+ <path d="M 358.00 46.63 L 358.00 42.83 L 398.00 42.83 L 398.00 126.72" style="fill: none; stroke: #a31f34; stroke-width: 1.0"/>
+ <polygon points="398.00,130.42 395.70,126.22 400.30,126.22" fill="#a31f34"/>
+ <text x="378.00" y="39.23" style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #a31f34">4.0× faster</text>
+ <text x="378.00" y="203.50" style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328">Long input</text>
+</svg>

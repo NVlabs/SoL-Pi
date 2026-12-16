@@ -1,0 +1,456 @@
+/* Additions for the SoL-Pi v2 page. Everything else comes from the v1 stylesheet (sol-pi-v1.css). */
+
+/* A lower hero than v1's 16:9: the v2 teaser is a 5:2 banner. */
+.hero-stage { aspect-ratio: 5 / 2; }
+@media (max-width: 860px) {
+  .hero-stage { aspect-ratio: auto; }
+  /* Under the title there is no text to keep clear: show only the drawing, which sits in the right 48% of the
+     2560 x 1024 teaser (x 1345-2470); a 4:3 crop from the right edge shows x 1195-2560. */
+  .teaser { aspect-ratio: 4 / 3; }
+  .teaser img { height: 100%; object-fit: cover; object-position: 100% 50%; }
+}
+
+/* Plain Markdown tables (v1 had only custom figure tables). */
+.article-prose .table-wrap { overflow-x: auto; margin: 30px 0 36px; }
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: .9rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--nv-green);
+  border-bottom: 1px solid var(--line);
+}
+.article-prose th {
+  text-align: left;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.article-prose td { padding: 10px 12px; border-bottom: 1px solid var(--soft); color: var(--ink); vertical-align: top; }
+.article-prose tr:last-child td { border-bottom: 0; }
+.article-prose .align-right { text-align: right; }
+.article-prose .align-center { text-align: center; }
+
+/* Ordered lists follow the v1 unordered-list typography. */
+.article-prose ol {
+  color: #303237;
+  margin: 30px 0 34px;
+  padding-left: 1.45rem;
+  font-family: Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.article-prose ol li { margin: 9px 0; padding-left: 7px; }
+
+.article-prose ol.v2-findings {
+  list-style: none;
+  margin: 26px 0 36px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.article-prose ol.v2-findings > li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 0 16px;
+  margin: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.article-prose ol.v2-findings > li::before {
+  content: attr(data-index);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding-top: 3px;
+  color: var(--nv-green-dark);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.article-prose ol.v2-findings .v2-finding-title {
+  grid-column: 2;
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  line-height: 1.42;
+}
+.article-prose ol.v2-findings .v2-finding-body {
+  grid-column: 2;
+  margin: 0;
+  color: #303237;
+  font-size: 1.03rem;
+}
+:root[data-theme="dark"] .article-prose ol.v2-findings .v2-finding-body { color: var(--ink); }
+@media (max-width: 620px) {
+  .article-prose ol.v2-findings > li { grid-template-columns: 28px minmax(0, 1fr); gap: 0 12px; padding: 15px 0; }
+}
+
+.article-prose pre {
+  background: var(--soft);
+  border-radius: 4px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: .85rem;
+  line-height: 1.55;
+  margin: 26px 0 32px;
+}
+.article-prose pre code { background: none; padding: 0; font-size: inherit; }
+
+/* Wide figures break out of the text column a little, like the v1 method video. */
+.article-prose .figure-wide img, .article-prose .figure-wide video { width: 100%; }
+
+/* Draft-only elements (removed by build.py --release). */
+.draft-banner {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #fff8e1;
+  color: #6b4e00;
+  border-bottom: 1px solid #f0d68a;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-align: center;
+  padding: 6px 16px;
+}
+.article-prose .draft-todo {
+  border-left: 3px solid #e0a800;
+  background: #fffbea;
+  color: #5c4500;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: .86rem;
+  line-height: 1.55;
+  padding: 10px 14px;
+  margin: 18px 0 24px;
+}
+.article-prose .draft-todo strong { color: #8a6400; margin-right: 6px; letter-spacing: .06em; font-size: .72rem; }
+
+/* ------------------------------------------------------------------------------------------------
+   v2 figures. They reuse the v1 figure markup and classes (sol-pi-v1.css, plain-figures.css); the rules
+   below only adapt them to v2's content: 195 chips, a six-stage loop, a relay-shaped session map and
+   inline-SVG result charts. */
+
+/* Proposal pool: ~65 chips per row instead of v1's ~51, so the rows run a little longer per loop. */
+.idea-stream--v2 .idea-stream-track { animation-duration: 176s; }
+.idea-stream--v2 .idea-stream-row:nth-child(3) .idea-stream-track { animation-duration: 184s; }
+.idea-stream--v2 .idea-stream-row--reverse .idea-stream-track { animation-duration: 194s; }
+.idea-stream--v2 .idea-stream-legend + .idea-stream-legend { margin-top: 6px; }
+.idea-stream--v2 .idea-stream-legend-phase { color: var(--ink); font-weight: 680; }
+@container (width<=620px) {
+  .idea-stream--v2 .idea-stream-legend-phase { grid-column: 1 / -1; margin-top: 4px; }
+}
+
+/* Auto-research loop: six stages (v1 had seven), so one row pair fewer. */
+.parallel-loop-map--v2 .parallel-loop-canvas { grid-template-rows: repeat(5, 64px 14px) 64px; }
+.parallel-loop-map--v2 .parallel-loop-step[data-step="03"],
+.parallel-loop-map--v2 .parallel-loop-step[data-step="05"] { background: color-mix(in srgb, var(--nv-green) 5%, white); }
+.parallel-loop-map--v2 .parallel-loop-step[data-step="06"] { border-color: color-mix(in srgb, var(--nv-green) 48%, var(--line)); }
+.article-prose #lineages { clear: both; }
+
+/* One session as a relay (v1 harness-outcome-map): the strong model spans the left column, the stint runs
+   clockwise through the judges and the note, the measured-work mode sits under the parts it acts on. */
+.harness-outcome-map--v2 .harness-map-canvas {
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  grid-template-rows: 142px 26px 142px 26px 142px;
+}
+.harness-outcome-map--v2 .v2-relay-strong { grid-area: 1 / 1 / 4 / 2; height: auto; align-self: stretch; }
+.harness-outcome-map--v2 .v2-relay-strong,
+.harness-outcome-map--v2 .v2-relay-cheap { background: color-mix(in srgb, var(--nv-green) 5%, white); }
+.harness-outcome-map--v2 .v2-relay-handoff { grid-area: 1 / 3; }
+.harness-outcome-map--v2 .v2-relay-cheap { grid-area: 1 / 5; }
+.harness-outcome-map--v2 .v2-relay-return { grid-area: 3 / 5; }
+.harness-outcome-map--v2 .v2-relay-note { grid-area: 3 / 3; }
+.harness-outcome-map--v2 .v2-relay-task { grid-area: 5 / 1; }
+.harness-outcome-map--v2 .v2-relay-measured { grid-area: 5 / 3 / 6 / 6; }
+.harness-outcome-map--v2 .v2-link-handoff { grid-area: 1 / 2; }
+.harness-outcome-map--v2 .v2-link-cheap { grid-area: 1 / 4; }
+.harness-outcome-map--v2 .v2-link-return { grid-area: 2 / 5; }
+.harness-outcome-map--v2 .v2-link-note { grid-area: 3 / 4; }
+.harness-outcome-map--v2 .v2-link-back { grid-area: 3 / 2; }
+.harness-outcome-map--v2 .v2-link-task { grid-area: 4 / 1; }
+.harness-outcome-map--v2 .v2-relay-scope {
+  grid-area: 4 / 3 / 5 / 6;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  border-top: 1px dashed color-mix(in srgb, var(--nv-green) 45%, var(--line));
+  margin-top: 12px;
+  color: var(--quiet);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: .58rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* The relay animation: the task enters, the session moves strong → judge → cheap → judge → note → strong. */
+.harness-outcome-map--v2 .harness-map-node { animation: none; }
+.harness-outcome-map--v2 .v2-relay-task { animation: v2-relay-pulse var(--harness-flow-duration) linear 0s infinite; }
+.harness-outcome-map--v2 .v2-relay-strong { animation: v2-relay-pulse-strong var(--harness-flow-duration) linear 0s infinite; }
+.harness-outcome-map--v2 .v2-relay-handoff { animation: v2-relay-pulse var(--harness-flow-duration) linear 3.06s infinite; }
+.harness-outcome-map--v2 .v2-relay-cheap { animation: v2-relay-pulse-long var(--harness-flow-duration) linear 4.68s infinite; }
+.harness-outcome-map--v2 .v2-relay-return { animation: v2-relay-pulse var(--harness-flow-duration) linear 7.92s infinite; }
+.harness-outcome-map--v2 .v2-relay-note { animation: v2-relay-pulse var(--harness-flow-duration) linear 9.72s infinite; }
+.harness-outcome-map--v2 .harness-map-connector:after { animation: v2-relay-dot-x var(--harness-flow-duration) linear infinite; }
+.harness-outcome-map--v2 .v2-link-task:after { --dir: -1; animation-name: v2-relay-dot-y; animation-delay: .9s; }
+.harness-outcome-map--v2 .v2-link-handoff:after { animation-delay: 2.34s; }
+.harness-outcome-map--v2 .v2-link-cheap:after { animation-delay: 3.96s; }
+.harness-outcome-map--v2 .v2-link-return:after { animation-name: v2-relay-dot-y; animation-delay: 7.2s; }
+.harness-outcome-map--v2 .v2-link-note:after { --dir: -1; animation-delay: 9s; }
+.harness-outcome-map--v2 .v2-link-back:after { --dir: -1; animation-delay: 10.8s; }
+@keyframes v2-relay-pulse {
+  0%, 7%, to { filter: none; outline-color: #0000; transform: translateY(0); }
+  1%, 6% { filter: drop-shadow(0 8px 12px #76b90033); outline-color: #76b9009e; transform: translateY(-1px); }
+}
+@keyframes v2-relay-pulse-long {
+  0%, 15%, to { filter: none; outline-color: #0000; transform: translateY(0); }
+  1%, 14% { filter: drop-shadow(0 8px 12px #76b90033); outline-color: #76b9009e; transform: translateY(-1px); }
+}
+@keyframes v2-relay-pulse-strong {
+  0%, 7%, 15%, 63%, 71%, to { filter: none; outline-color: #0000; transform: translateY(0); }
+  8%, 14%, 64%, 70% { filter: drop-shadow(0 8px 12px #76b90033); outline-color: #76b9009e; transform: translateY(-1px); }
+}
+@keyframes v2-relay-dot-x {
+  0% { opacity: 0; transform: translateX(calc(var(--dir, 1) * -9px)); }
+  1%, 4% { opacity: 1; }
+  4% { transform: translateX(calc(var(--dir, 1) * 9px)); }
+  5%, to { opacity: 0; transform: translateX(calc(var(--dir, 1) * 9px)); }
+}
+@keyframes v2-relay-dot-y {
+  0% { opacity: 0; transform: translateY(calc(var(--dir, 1) * -9px)); }
+  1%, 4% { opacity: 1; }
+  4% { transform: translateY(calc(var(--dir, 1) * 9px)); }
+  5%, to { opacity: 0; transform: translateY(calc(var(--dir, 1) * 9px)); }
+}
+@container (width<=700px) {
+  .harness-outcome-map--v2 .harness-map-canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .harness-outcome-map--v2 .harness-map-outcome { grid-area: auto; height: 142px; align-self: auto; }
+  .harness-outcome-map--v2 .v2-relay-scope { display: none; }
+}
+@container (width<=480px) {
+  .harness-outcome-map--v2 .harness-map-canvas { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .harness-outcome-map--v2 .harness-map-node,
+  .harness-outcome-map--v2 .harness-map-connector:after { animation: none; }
+}
+
+/* Research stages, shown inline under each mechanism (v1 showed them in a dialog). */
+.article-prose .then-run-method--inline { margin: 30px 0 40px; }
+
+/* EdgeBench charts: inline SVG in v1's Terminal-Bench figure frame. */
+.tb4-charts svg { display: block; width: 100%; height: auto; }
+.tb4-bars-svg .v2-bar { fill: var(--nv-green); }
+.tb4-bars-svg .v2-bar-alt { fill: none; stroke: var(--nv-green-dark); stroke-width: 1.5px; stroke-dasharray: 4 3; }
+.tb4-bars-svg .v2-bar-sublabel, .tb4-bars-svg .v2-bar-note { font-size: 12px; fill: #555b51; }
+.article-prose .v2-edgebench-study .tb4-bar-figure { margin: 8px 0 40px; }
+
+/* The swarm diagram (:::figure ... | bleed) is wider than the text column; keep its caption on the column. */
+.article-prose .swarm-architecture figcaption { max-width: 760px; margin: 0 auto; }
+
+/* Single charts span the text column (v1 only used images that were already column-sized here). */
+.article-prose .method-media img { width: 100%; height: auto; display: block; }
+
+/* v2 galleries hold two charts, not v1's three: two columns, 1000 px, centred on the column like v1's TB4 pair. */
+.article-prose .results-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; width: min(1000px, 100vw - 48px); }
+@media (max-width: 980px) {
+  .article-prose .results-gallery { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; width: min(600px, 100vw - 32px); }
+}
+/* Captions here are sentences, so use the plain figure-caption style instead of v1's short mono labels. */
+.article-prose .result-figure figcaption { display: block; font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .78rem; line-height: 1.55; margin-top: 10px; }
+.article-prose .result-figure figcaption::before { display: none; }
+
+/* ------------------------------------------------------------------------------------------------
+   Interactive pieces (assets/js/v2-interactive.js): segmented tab panels, sortable tables, and the two method
+   figures that animate by themselves. Colours come from the tokens below; the page itself is light (as v1), and
+   the dark values apply when the page sets data-theme="dark" on <html>. */
+:root {
+  --v2-track: #f1f2ee; --v2-track-line: #e3e4df; --v2-tab-text: #5f6368; --v2-tab-on: #101114; --v2-tab-on-text: #fff;
+  --v2-card: #fff; --v2-card-line: #dedfdc; --v2-row-hover: #f5f9ec;
+}
+:root[data-theme="dark"] {
+  --v2-track: #1b1d20; --v2-track-line: #2b2e32; --v2-tab-text: #a7abb1; --v2-tab-on: #eef0ea; --v2-tab-on-text: #101114;
+  --v2-card: #131517; --v2-card-line: #2b2e32; --v2-row-hover: #1d2416;
+}
+
+.article-prose .v2-tabs { margin: 30px 0 38px; }
+.v2-tabs-bar {
+  display: flex; gap: 2px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  padding: 4px; border-radius: 999px; background: var(--v2-track); border: 1px solid var(--v2-track-line);
+}
+.v2-tabs-bar::-webkit-scrollbar { display: none; }
+.v2-tabs-bar [role="tab"] {
+  flex: 0 0 auto; appearance: none; border: 0; margin: 0; background: transparent; color: var(--v2-tab-text);
+  font: 500 .8rem/1.1 var(--font-geist-sans), Arial, Helvetica, sans-serif; letter-spacing: 0; text-transform: none;
+  padding: 9px 15px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s;
+}
+.v2-tabs-bar [role="tab"]:hover { color: var(--v2-tab-on); }
+.v2-tabs-bar [role="tab"][aria-selected="true"] { background: var(--v2-tab-on); color: var(--v2-tab-on-text); }
+.v2-tabs-bar [role="tab"]:focus-visible { outline: 2px solid var(--nv-green); outline-offset: 2px; }
+.v2-tabs-card {
+  display: grid; margin-top: 10px; padding: 20px 22px 18px; border: 1px solid var(--v2-card-line); border-radius: 16px;
+  background: var(--v2-card);
+}
+.v2-tabs-panel { grid-area: 1 / 1; min-width: 0; }
+.v2-tabs-panel:focus-visible { outline: 2px solid var(--nv-green); outline-offset: 6px; border-radius: 8px; }
+/* switching: the pill slides to the selected tab; the new panel fades in and rises a little while the old one fades out.
+   Panels share one grid cell, so the card keeps the height of its tallest panel and the text below does not move. */
+.v2-tabs-bar.has-pill { position: relative; }
+.v2-tabs-pill {
+  position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--v2-tab-on);
+  box-shadow: 0 1px 2px rgba(16, 17, 20, .16); pointer-events: none;
+  transition: transform .34s cubic-bezier(.22, .8, .24, 1), width .34s cubic-bezier(.22, .8, .24, 1);
+}
+.v2-tabs-bar.has-pill [role="tab"] { position: relative; z-index: 1; transition: color .26s ease; }
+.v2-tabs-bar.has-pill [role="tab"][aria-selected="true"] { background: transparent; }
+.v2-tabs.is-ready .v2-tabs-panel {
+  transition: opacity .3s ease .06s, transform .38s cubic-bezier(.22, .8, .24, 1) .06s;
+}
+.v2-tabs.is-ready .v2-tabs-panel:not(.is-active) {
+  visibility: hidden; opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+}
+.v2-tabs.is-settling .v2-tabs-panel, .v2-tabs.is-settling .v2-tabs-pill, .v2-tabs.is-settling [role="tab"] { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .v2-tabs .v2-tabs-panel, .v2-tabs .v2-tabs-pill, .v2-tabs [role="tab"] { transition: none !important; }
+  .v2-tabs.is-ready .v2-tabs-panel:not(.is-active) { transform: none; }
+}
+.v2-tabs-label {
+  margin: 0 0 10px; color: var(--quiet); font: 500 .68rem/1.3 var(--font-geist-mono), monospace; letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.v2-tabs.is-ready .v2-tabs-label { display: none; }
+.v2-tabs:not(.is-ready) .v2-tabs-bar { display: none; }
+.v2-tabs:not(.is-ready) .v2-tabs-panel { grid-area: auto; }
+.v2-tabs:not(.is-ready) .v2-tabs-panel + .v2-tabs-panel { margin-top: 26px; }
+/* what sits inside a card */
+.article-prose .v2-tabs-card .table-wrap { margin: 0; }
+.article-prose .v2-tabs-card table { border-top: 0; border-bottom: 0; }
+.article-prose .v2-tabs-card .result-figure { margin: 0; }
+.article-prose .v2-tabs-card .result-figure img { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+.article-prose .v2-tabs-card .context-note { margin: 12px 0 0; }
+.article-prose .v2-tabs-card p:last-child { margin-bottom: 0; }
+@media (max-width: 860px) {
+  .v2-tabs-card { padding: 14px 14px 14px; border-radius: 14px; }
+  .v2-tabs-bar [role="tab"] { padding: 8px 12px; font-size: .78rem; }
+}
+@media print {
+  .v2-tabs-bar, .v2-suite-bar, .v2-anim-layer { display: none !important; }
+  .v2-tabs .v2-tabs-panel, .v2-suite .v2-suite-panel { visibility: visible !important; grid-area: auto; }
+  .v2-tabs .v2-tabs-label, .v2-suite .v2-suite-label { display: block !important; }
+}
+
+/* Top-level benchmark suite switcher: primary benchmark bar (click) wrapping per-benchmark summary + frameless sub-tabs. */
+.article-prose .v2-suite {
+  margin: 26px 0 40px; border: 1px solid var(--v2-card-line); border-radius: 16px;
+  background: var(--v2-card); overflow: hidden;
+}
+.v2-suite-bar {
+  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--v2-track); border-bottom: 1px solid var(--v2-card-line);
+}
+.v2-suite-indicator {
+  position: absolute; top: 0; left: 0; height: 3px; z-index: 2; background: var(--nv-green); pointer-events: none;
+  transition: transform .32s cubic-bezier(.22, .8, .24, 1), width .32s cubic-bezier(.22, .8, .24, 1);
+}
+.v2-suite-bar [role="tab"] {
+  position: relative; appearance: none; border: 0; border-right: 1px solid var(--v2-track-line); margin: 0;
+  padding: 14px 10px 13px; background: transparent; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+  transition: background-color .18s ease, color .18s ease;
+}
+.v2-suite-bar [role="tab"]:last-of-type { border-right: 0; }
+.v2-suite-bar [role="tab"]:hover:not([aria-selected="true"]) { background: color-mix(in srgb, var(--v2-card) 55%, transparent); }
+.v2-suite-bar [role="tab"][aria-selected="true"] { background: var(--v2-card); }
+.v2-suite-bar [role="tab"][aria-selected="true"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--v2-card); z-index: 2;
+}
+.v2-suite-bar [role="tab"]:focus-visible { outline: 2px solid var(--nv-green); outline-offset: -2px; }
+.v2-suite-title {
+  font: 650 .88rem/1.25 var(--font-geist-sans), Arial, Helvetica, sans-serif; color: var(--v2-tab-text);
+  transition: color .18s ease;
+}
+.v2-suite-bar [role="tab"]:hover .v2-suite-title,
+.v2-suite-bar [role="tab"][aria-selected="true"] .v2-suite-title { color: var(--ink); }
+.v2-suite-meta {
+  font: 500 .66rem/1.25 var(--font-geist-mono), monospace; letter-spacing: .01em; color: var(--quiet);
+  transition: color .18s ease;
+}
+.v2-suite-bar [role="tab"][aria-selected="true"] .v2-suite-meta { color: var(--nv-green-dark); }
+.v2-suite-body { display: grid; padding: 20px 24px 20px; }
+.v2-suite-panel { grid-area: 1 / 1; min-width: 0; }
+.v2-suite.is-ready .v2-suite-panel {
+  transition: opacity .28s ease .05s, transform .34s cubic-bezier(.22, .8, .24, 1) .05s;
+}
+.v2-suite.is-ready .v2-suite-panel:not(.is-active) {
+  visibility: hidden; opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s;
+}
+.v2-suite.is-settling .v2-suite-panel, .v2-suite.is-settling .v2-suite-indicator { transition: none !important; }
+.v2-suite-label {
+  margin: 0 0 10px; color: var(--nv-green-dark); font: 600 .72rem/1.3 var(--font-geist-mono), monospace;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.v2-suite.is-ready .v2-suite-label { display: none; }
+.v2-suite:not(.is-ready) .v2-suite-bar { display: none; }
+.v2-suite:not(.is-ready) .v2-suite-panel { grid-area: auto; }
+.v2-suite:not(.is-ready) .v2-suite-panel + .v2-suite-panel { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.article-prose .v2-suite-summary p {
+  margin: 0 0 16px; color: #303237; font-size: .96rem; line-height: 1.65;
+}
+:root[data-theme="dark"] .article-prose .v2-suite-summary p { color: var(--ink); }
+.article-prose .v2-suite .v2-tabs { margin: 0; }
+.article-prose .v2-suite .v2-tabs-card {
+  border: 0; border-radius: 0; padding: 14px 0 0; margin-top: 0; background: transparent;
+}
+.article-prose .v2-suite .v2-suite-note {
+  margin: 14px 0 0; padding-top: 11px; border-top: 1px solid var(--soft);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: .78rem; line-height: 1.55; color: var(--muted);
+}
+@media (max-width: 680px) {
+  .v2-suite-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-suite-indicator { display: none; }
+  .v2-suite-bar [role="tab"] { padding: 11px 8px; border-bottom: 1px solid var(--v2-track-line); }
+  .v2-suite-bar [role="tab"]:nth-child(2n) { border-right: 0; }
+  .v2-suite-bar [role="tab"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--nv-green); }
+  .v2-suite-body { padding: 16px 14px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-suite .v2-suite-panel, .v2-suite .v2-suite-indicator { transition: none !important; }
+  .v2-suite.is-ready .v2-suite-panel:not(.is-active) { transform: none; }
+}
+
+/* sortable tables */
+.article-prose th .v2-sort {
+  all: unset; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font: inherit; color: inherit;
+  letter-spacing: inherit; text-transform: inherit; white-space: nowrap;
+}
+.article-prose th .v2-sort:focus-visible { outline: 2px solid var(--nv-green); outline-offset: 3px; border-radius: 3px; }
+.article-prose th .v2-sort-mark::after { content: "↕"; opacity: .35; font-size: .95em; }
+.article-prose th[aria-sort="ascending"] .v2-sort-mark::after { content: "↑"; opacity: 1; color: var(--nv-green-dark); }
+.article-prose th[aria-sort="descending"] .v2-sort-mark::after { content: "↓"; opacity: 1; color: var(--nv-green-dark); }
+.article-prose table.is-sortable tbody tr:hover td { background: var(--v2-row-hover); }
+
+/* figures that animate by themselves: an SVG layer with the figure's viewBox over the image */
+.v2-anim-wrap { position: relative; }
+.v2-anim-wrap > img { display: block; width: 100%; height: auto; }
+.v2-anim-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+/* On a phone, long table headings wrap so the number columns stay on screen. */
+@media (max-width: 620px) {
+  .article-prose th, .article-prose th .v2-sort { white-space: normal; }
+  .article-prose th { padding: 10px 8px 8px; }
+  .article-prose td { padding: 9px 8px; }
+  .article-prose table { font-size: .84rem; }
+}

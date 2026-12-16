@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="475.2pt" height="252.0pt" viewBox="0 0 475.2 252.0" version="1.1">
+ <title>API 成本与得分：Model Switch 对比只用前沿模型，Agent Swarm 对比 Codex ultra 和 Claude Code ultracode（51 道题）</title>
+ <path d="M 0 252.0 L 475.2 252.0 L 475.2 0 L 0 0 z" style="fill: #ffffff"/>
+ <path d="M 40.00 82.87 L 232.00 82.87" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+ <path d="M 40.00 54.00 L 40.00 220.00" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+ <path d="M 123.48 54.00 L 123.48 220.00" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8"/>
+ <path d="M 206.96 54.00 L 206.96 220.00" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+ <path d="M 40.00 220.00 L 232.00 220.00" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+ <path d="M 268.00 82.87 L 470.00 82.87" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+ <path d="M 268.00 54.00 L 268.00 220.00" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+ <path d="M 351.48 54.00 L 351.48 220.00" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8"/>
+ <path d="M 434.96 54.00 L 434.96 220.00" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+ <path d="M 268.00 220.00 L 445.50 220.00" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+<path d="M 452.50 220.00 L 470.00 220.00" style="fill: none; stroke: #c9ccc6; stroke-width: 0.8"/>
+<path d="M 443.50 224.00 L 447.50 216.00 M 450.50 224.00 L 454.50 216.00" style="fill: none; stroke: #9fa49b; stroke-width: 1"/>
+<path d="M 462.00 54.00 L 462.00 220.00" style="fill: none; stroke: #e6e8e3; stroke-width: 0.8"/>
+ <path d="M 71.72 170.92 L 206.96 82.87" style="fill: none; stroke: #9fa49b; stroke-width: 1; stroke-dasharray: 4,2"/>
+ <circle cx="71.72" cy="170.92" r="6.50" style="fill: #ffffff"/>
+ <circle cx="71.72" cy="170.92" r="4.50" style="fill: #6b7077"/>
+ <circle cx="206.96" cy="82.87" r="6.50" style="fill: #ffffff"/>
+ <circle cx="206.96" cy="82.87" r="4.50" style="fill: #1f2328"/>
+ <circle cx="162.84" cy="86.01" r="7.50" style="fill: #ffffff"/>
+ <circle cx="162.84" cy="86.01" r="5.50" style="fill: #76b900"/>
+ <circle cx="462.00" cy="100.27" r="6.50" style="fill: #ffffff"/>
+<circle cx="462.00" cy="100.27" r="4.50" style="fill: #6b7077"/>
+<circle cx="434.96" cy="82.87" r="6.50" style="fill: #ffffff"/>
+ <circle cx="434.96" cy="82.87" r="4.50" style="fill: #1f2328"/>
+ <circle cx="423.90" cy="79.15" r="7.50" style="fill: #ffffff"/>
+ <circle cx="423.90" cy="79.15" r="5.50" style="fill: #76b900"/>
+ <text x="9.50" y="15.50" style="font-size: 10.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328; font-weight: 700">API 成本与得分</text>
+ <text x="35.00" y="62.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077">得分</text>
+ <text x="40.00" y="232.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">0</text>
+ <text x="123.48" y="232.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">50%</text>
+ <text x="206.96" y="232.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">100%</text>
+ <text x="136.00" y="246.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">API 成本</text>
+ <text x="268.00" y="232.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">0</text>
+ <text x="351.48" y="232.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">50%</text>
+ <text x="434.96" y="232.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">100%</text>
+<text x="462.00" y="232.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">285%</text>
+ <text x="364.00" y="246.00" style="font-size: 8.5px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #6b7077">API 成本</text>
+ <text x="40.00" y="40.00" style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328; font-weight: 700">Model Switch</text>
+ <text x="108.00" y="40.00" style="font-size: 8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #6b7077">对比只用前沿模型</text>
+ <text x="268.00" y="40.00" style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328; font-weight: 700">Agent Swarm</text>
+ <text x="337.00" y="40.00" style="font-size: 8px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #6b7077">对比 Codex 和 Claude Code</text>
+ <text x="81.72" y="177.42" style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #1f2328; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">只用便宜模型</text>
+ <text x="81.72" y="187.42" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: start; fill: #6b7077; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">成本 −81.0%，得分 −24.4</text>
+ <text x="200.96" y="69.37" style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">只用前沿模型</text>
+ <text x="152.84" y="89.01" style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">SoL-Pi v2</text>
+ <text x="152.84" y="99.01" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">成本 −26.4%，得分 −0.9</text>
+ <text x="434.96" y="69.37" style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: middle; fill: #1f2328; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">Codex ultra</text>
+ <text x="413.90" y="82.15" style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">SoL-Pi v2 Ultra</text>
+ <text x="413.90" y="92.15" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">成本 −6.6%，得分 +1.0</text>
+<text x="468.00" y="117.27" style="font-size: 9px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #1f2328; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">Claude Code ultracode</text>
+<text x="468.00" y="127.27" style="font-size: 8.3px; font-family: 'Arial', 'Helvetica Neue', 'DejaVu Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif; text-anchor: end; fill: #6b7077; paint-order: stroke; stroke: #ffffff; stroke-width: 2.6px; stroke-linejoin: round">成本 +184.9%，得分 −4.8</text>
+</svg>
