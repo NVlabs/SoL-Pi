@@ -8,20 +8,42 @@
   <a href="https://arxiv.org/abs/2609.20519"><img src="https://img.shields.io/badge/arXiv-2609.20519-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv: 2609.20519" /></a>
   <a href="#getting-started"><img src="https://img.shields.io/badge/Getting%20Started-Install-76B900" alt="Getting Started" /></a>
   <a href="docs/configuration.md"><img src="https://img.shields.io/badge/Docs-Configuration-555555" alt="Configuration" /></a>
-  <a href="https://nvlabs.github.io/SoL-Pi/"><img src="https://img.shields.io/badge/Blog-SoL--Pi-76B900" alt="SoL-Pi Blog" /></a>
+  <a href="https://nvlabs.github.io/SoL-Pi/v2/"><img src="https://img.shields.io/badge/Blog-SoL--Pi%20v2-76B900" alt="SoL-Pi v2 Blog" /></a>
+  <a href="https://nvlabs.github.io/SoL-Pi/"><img src="https://img.shields.io/badge/Blog-SoL--Pi%20v1-76B900" alt="SoL-Pi v1 Blog" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
 > [!NOTE]
-> This repository contains the open-source version of SoL-Pi, a standalone extension for [Pi](https://github.com/earendil-works/pi). It is not an official distribution of Pi.
+> This repository contains the open-source version of SoL-Pi, a standalone extension for [Pi](https://github.com/earendil-works/pi), and [SoL-Pi v2](#-sol-pi-v2) (Model Switch and Agent Swarm). It is not an official distribution of Pi.
 >
 > SoL-Pi is under active development to support pi-v1 and the latest model checkpoints.
 
 ## 📰 News
 
-- **2026-11-20** — **SoL-Pi v2 is in development** on the [`sol-pi-v2-exp`](https://github.com/NVlabs/SoL-Pi/tree/sol-pi-v2-exp) branch. It is more robust than SoL-Pi v1, fully supports Codex and Claude Code, and adds **Ultra**, an efficient agent-swarm mode.
+- **2026-12-17** — **SoL-Pi v2 is released** ([blog](https://nvlabs.github.io/SoL-Pi/v2/), [中文](https://nvlabs.github.io/SoL-Pi/v2/zh/)). **Model Switch** hands the execution steps of a session to a cheaper model, for Pi, Codex CLI and Claude Code ([`src/model-switch`](src/model-switch)); on EdgeBench it lowers API cost by **26%** within one point of the frontier model alone. **Agent Swarm** (Ultra mode) runs a coordinator with up to 20 parallel workers ([`src/swarm`](src/swarm)) and matches Codex `ultra` at **6.6%** lower cost. Also released: [Voxt Fast](examples/voxt-fast/README.md), an offline macOS dictation app optimized with Agent Swarm ([download](https://github.com/NVlabs/SoL-Pi/releases/tag/voxt-fast-v0.3.0)). See [SoL-Pi v2](#-sol-pi-v2) below to install.
+- **2026-11-20** — Announced SoL-Pi v2 development, with support for Codex and Claude Code and **Ultra**, an agent-swarm mode.
 - **2026-10-14** — Released the [SoL-Pi Skill](examples/sol-pi-skill/README.md) example: use SoL-Pi as a skill from Claude Code (`/sol-pi`) or Codex (`$sol-pi`). The current task is handed to SoL-Pi with the host conversation as context, runs in the background, and its result is reported back to the session.
 - **2026-10-13** — Released the [SoL-Pi Visual](examples/solpi-visual/README.md) example for 3D scene reconstruction in Blender. On this task, it lowers the cost per scene by **37%** compared with Codex, with 13% fewer model calls. See the example for visual scores and scene comparisons.
+
+## 🚀 SoL-Pi v2
+
+SoL-Pi v2 spends the frontier model on decisions and hands their execution to cheaper models and parallel workers. Read the [blog post](https://nvlabs.github.io/SoL-Pi/v2/) ([中文](https://nvlabs.github.io/SoL-Pi/v2/zh/)) and [`src/README.md`](src/README.md).
+
+| Component | Path | Install from a checkout |
+|---|---|---|
+| Model Switch for Pi 1.2.0 | [`src/model-switch/pi`](src/model-switch/pi/README.md) | `./install.sh pi` |
+| Model Switch for Codex CLI | [`src/model-switch/codex`](src/model-switch/codex/README.md) | `./install.sh codex` |
+| Model Switch for Claude Code | [`src/model-switch/claude-code`](src/model-switch/claude-code/README.md) | `./install.sh claude-code` |
+| Agent Swarm (Ultra mode) | [`src/swarm`](src/swarm/README.md) | `./install.sh swarm` |
+| Voxt Fast, an example app | [`examples/voxt-fast`](examples/voxt-fast/README.md) | [macOS app](https://github.com/NVlabs/SoL-Pi/releases/tag/voxt-fast-v0.3.0) |
+
+```sh
+git clone https://github.com/NVlabs/SoL-Pi.git
+cd SoL-Pi
+./install.sh --help
+```
+
+The rest of this README covers SoL-Pi v1, which installs with `pi install git:github.com/NVlabs/SoL-Pi`.
 
 ## 💡 TL;DR
 
