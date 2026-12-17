@@ -35,7 +35,7 @@ SoL-Pi v2 spends the frontier model on decisions and hands their execution to ch
 | Model Switch for Codex CLI | [`src/model-switch/codex`](src/model-switch/codex/README.md) | `./install.sh codex` |
 | Model Switch for Claude Code | [`src/model-switch/claude-code`](src/model-switch/claude-code/README.md) | `./install.sh claude-code` |
 | Agent Swarm (Ultra mode) | [`src/swarm`](src/swarm/README.md) | `./install.sh swarm` |
-| Voxt Fast, an example app | [`examples/voxt-fast`](examples/voxt-fast/README.md) | [macOS app](https://github.com/NVlabs/SoL-Pi/releases/tag/voxt-fast-v0.3.0) |
+| Voxt Fast, an example app | [`examples/voxt-fast`](examples/voxt-fast/README.md) | `./install.sh voxt-fast` ([one-line install](examples/voxt-fast/README.md#install)) |
 
 ```sh
 git clone https://github.com/NVlabs/SoL-Pi.git

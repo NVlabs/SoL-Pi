@@ -7,6 +7,7 @@
 #   ./install.sh codex           Model Switch for Codex CLI: the codex-solpi command
 #   ./install.sh claude-code     Model Switch for Claude Code: the claude-solpi command
 #   ./install.sh swarm [FLAGS]   SoL-Pi Swarm: src/swarm/install.sh [FLAGS]
+#   ./install.sh voxt-fast       Voxt Fast, the example macOS app: examples/voxt-fast/install.sh
 #
 # The commands are small scripts in ~/.local/bin (BIN_DIR=<dir> to change) that run the launcher
 # in this checkout, so keep the checkout in place. SoL-Pi v1 installs with
@@ -17,7 +18,7 @@ bin_dir="${BIN_DIR:-$HOME/.local/bin}"
 marker="# Installed by SoL-Pi install.sh"
 
 usage() {
-    sed -n '4,13p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '4,14p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 install_command() {  # install_command <launcher>
@@ -55,6 +56,9 @@ case "${1:-}" in
     swarm)
         shift
         exec "$root/src/swarm/install.sh" "$@"
+        ;;
+    voxt-fast)
+        exec "$root/examples/voxt-fast/install.sh"
         ;;
     -h | --help)
         usage

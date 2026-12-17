@@ -32,6 +32,21 @@ is Voxt's own path, a fresh mlx-swift-lm session per request.
 
 ## Install
 
+### One command (recommended)
+
+Open Terminal and run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NVlabs/SoL-Pi/main/examples/voxt-fast/install.sh | bash
+```
+
+The [script](install.sh) downloads the release, checks its SHA-256, installs Voxt Fast into *Applications*
+(replacing an older copy) and opens it, with no security warning. From a clone of this repository,
+`./install.sh voxt-fast` does the same. Then allow Microphone and Accessibility access when asked; Accessibility lets
+Voxt Fast type into other apps.
+
+### From the disk image
+
 1. Download `Voxt-Fast.dmg` from the [SoL-Pi releases](https://github.com/NVlabs/SoL-Pi/releases), open it and drag
    `Voxt Fast` onto *Applications*.
 2. Open Voxt Fast. Because the app is not notarized by Apple yet, the first launch shows **“Voxt Fast” Not Opened**.
@@ -49,12 +64,12 @@ is Voxt's own path, a fresh mlx-swift-lm session per request.
 
    This is needed only once. Run the command after the app is in *Applications*; on the mounted disk image it fails
    with *Read-only file system*. Since macOS 15, right-click › *Open* no longer skips this warning.
-3. Allow Microphone and Accessibility access when asked. Accessibility lets Voxt Fast type into other apps.
+3. Allow Microphone and Accessibility access when asked.
 
-macOS shows this warning for any downloaded app that has not been notarized by Apple; it does not mean a problem was
-found. The app is built from the source in this folder with `scripts/build-app.sh`. To confirm that your download
-matches the release, compare the output of `shasum -a 256 ~/Downloads/Voxt-Fast.dmg` with the SHA-256 on the
-release page.
+macOS shows this warning for any app downloaded in a browser that has not been notarized by Apple; it does not mean a
+problem was found. The app is built from the source in this folder with `scripts/build-app.sh`. To confirm that your
+download matches the release, compare the output of `shasum -a 256 ~/Downloads/Voxt-Fast.dmg` with the SHA-256 on
+the release page.
 
 Requirements: Apple Silicon (Intel Macs are not supported), macOS 15 or later, 16 GB of memory or more recommended.
 
