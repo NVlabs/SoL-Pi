@@ -34,16 +34,29 @@ is Voxt's own path, a fresh mlx-swift-lm session per request.
 
 1. Download `Voxt-Fast.dmg` from the [SoL-Pi releases](https://github.com/NVlabs/SoL-Pi/releases), open it and drag
    `Voxt Fast` onto *Applications*.
-2. The app is not notarized by Apple. Clear the quarantine flag once before the first launch:
+2. Open Voxt Fast. Because the app is not notarized by Apple yet, the first launch shows **“Voxt Fast” Not Opened**.
+   Click **Done** (not *Move to Trash*), then allow the app once, in either of two ways:
 
-   ```bash
-   xattr -dr com.apple.quarantine "/Applications/Voxt Fast.app"
-   ```
+   - **Terminal:** run the command below, then open Voxt Fast again.
 
-3. Open it and allow Microphone and Accessibility access when asked. Accessibility lets Voxt Fast type into other
-   apps.
+     ```bash
+     xattr -dr com.apple.quarantine "/Applications/Voxt Fast.app"
+     ```
 
-Requirements: Apple Silicon, macOS 15 or later, 16 GB of memory or more recommended.
+   - **System Settings:** open *Privacy & Security*, scroll down to *Security*, click **Open Anyway** next to
+     the message about Voxt Fast, and confirm with your password. The button appears for about an hour after the
+     warning.
+
+   This is needed only once. Run the command after the app is in *Applications*; on the mounted disk image it fails
+   with *Read-only file system*. Since macOS 15, right-click › *Open* no longer skips this warning.
+3. Allow Microphone and Accessibility access when asked. Accessibility lets Voxt Fast type into other apps.
+
+macOS shows this warning for any downloaded app that has not been notarized by Apple; it does not mean a problem was
+found. The app is built from the source in this folder with `scripts/build-app.sh`. To confirm that your download
+matches the release, compare the output of `shasum -a 256 ~/Downloads/Voxt-Fast.dmg` with the SHA-256 on the
+release page.
+
+Requirements: Apple Silicon (Intel Macs are not supported), macOS 15 or later, 16 GB of memory or more recommended.
 
 On first run, download a speech model (Qwen3-ASR 1.7B 6-bit, about 2.0 GB, the default; or 0.6B 4-bit, about 0.7 GB)
 and the clean-up model (Qwen3.5-4B-OptiQ-4bit, about 3.9 GB) from onboarding or *Settings › Models*. Until the
