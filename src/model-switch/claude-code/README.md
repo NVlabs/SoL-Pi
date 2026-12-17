@@ -15,8 +15,11 @@ With Claude Code installed and `claude` on PATH, set your own Anthropic API key 
 export ANTHROPIC_API_KEY="<your Anthropic API key>"
 export CCSAVE_UPSTREAM=https://api.anthropic.com
 export ANTHROPIC_MODEL=claude-opus-5-5
-/path/to/SoL-Pi/v2/claude-code/claude-solpi --effort high --disallowedTools Agent
+/path/to/SoL-Pi/src/model-switch/claude-code/claude-solpi --effort high --disallowedTools Agent
 ```
+
+`./install.sh claude-code` at the repository root puts a `claude-solpi` command in `~/.local/bin` that runs this
+launcher.
 
 The launcher starts a local proxy, waits for its port file, sets `ANTHROPIC_BASE_URL=http://127.0.0.1:<port>` for Claude
 Code, passes through every argument and stdin, and stops the proxy when Claude Code exits. It preserves Claude Code's
@@ -67,7 +70,7 @@ Add this to Claude Code's `statusLine` setting (replace the absolute path):
 {
   "statusLine": {
     "type": "command",
-    "command": "\"/absolute/path/to/SoL-Pi/v2/claude-code/statusline.sh\""
+    "command": "\"/absolute/path/to/SoL-Pi/src/model-switch/claude-code/statusline.sh\""
   }
 }
 ```

@@ -6,6 +6,7 @@
 	"private": true,
 	"files": [
 		"src/sol-pi",
+		"!src/README.md",
 		"assets",
 		"docs/compatibility.md",
 		"docs/configuration.md",

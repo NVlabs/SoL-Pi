@@ -58,7 +58,7 @@ Install Pi 1.2.0, then install this directory once:
 
 ```sh
 npm install --global @earendil-works/pi-coding-agent@1.2.0
-pi install /path/to/SoL-Pi/v2/pi
+pi install /path/to/SoL-Pi/src/model-switch/pi   # or ./install.sh pi at the repository root
 pi list
 ```
 
