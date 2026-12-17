@@ -20,14 +20,14 @@
 
 ## 📰 News
 
-- **2026-12-17** — **SoL-Pi v2 is released** ([blog](https://nvlabs.github.io/SoL-Pi/v2/), [中文](https://nvlabs.github.io/SoL-Pi/v2/zh/)). **Model Switch** hands the execution steps of a session to a cheaper model, for Pi, Codex CLI and Claude Code ([`src/model-switch`](src/model-switch)); on EdgeBench it lowers API cost by **26%** within one point of the frontier model alone. **Agent Swarm** (Ultra mode) runs a coordinator with up to 20 parallel workers ([`src/swarm`](src/swarm)) and matches Codex `ultra` at **6.6%** lower cost. Also released: [Voxt Fast](examples/voxt-fast/README.md), an offline macOS dictation app optimized with Agent Swarm ([download](https://github.com/NVlabs/SoL-Pi/releases/tag/voxt-fast-v0.3.0)). See [SoL-Pi v2](#-sol-pi-v2) below to install.
+- **2026-12-17** — **SoL-Pi v2 is released** ([blog](https://nvlabs.github.io/SoL-Pi/v2/)). **Model Switch** hands the execution steps of a session to a cheaper model, for Pi, Codex CLI and Claude Code ([`src/model-switch`](src/model-switch)); on EdgeBench it lowers API cost by **26%** within one point of the frontier model alone. **Agent Swarm** (Ultra mode) runs a coordinator with up to 20 parallel workers ([`src/swarm`](src/swarm)) and matches Codex `ultra` at **6.6%** lower cost. Also released: [Voxt Fast](examples/voxt-fast/README.md), an offline macOS dictation app optimized with Agent Swarm ([download](https://github.com/NVlabs/SoL-Pi/releases/tag/voxt-fast-v0.3.0)). See [SoL-Pi v2](#-sol-pi-v2) below to install.
 - **2026-11-20** — Announced SoL-Pi v2 development, with support for Codex and Claude Code and **Ultra**, an agent-swarm mode.
 - **2026-10-14** — Released the [SoL-Pi Skill](examples/sol-pi-skill/README.md) example: use SoL-Pi as a skill from Claude Code (`/sol-pi`) or Codex (`$sol-pi`). The current task is handed to SoL-Pi with the host conversation as context, runs in the background, and its result is reported back to the session.
 - **2026-10-13** — Released the [SoL-Pi Visual](examples/solpi-visual/README.md) example for 3D scene reconstruction in Blender. On this task, it lowers the cost per scene by **37%** compared with Codex, with 13% fewer model calls. See the example for visual scores and scene comparisons.
 
 ## 🚀 SoL-Pi v2
 
-SoL-Pi v2 spends the frontier model on decisions and hands their execution to cheaper models and parallel workers. Read the [blog post](https://nvlabs.github.io/SoL-Pi/v2/) ([中文](https://nvlabs.github.io/SoL-Pi/v2/zh/)) and [`src/README.md`](src/README.md).
+SoL-Pi v2 spends the frontier model on decisions and hands their execution to cheaper models and parallel workers. Read the [blog post](https://nvlabs.github.io/SoL-Pi/v2/) and [`src/README.md`](src/README.md).
 
 | Component | Path | Install from a checkout |
 |---|---|---|
