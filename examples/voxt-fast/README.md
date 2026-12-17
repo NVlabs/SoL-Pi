@@ -116,4 +116,4 @@ Changes to Voxt, all in `voxt/`:
 Apache-2.0, Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. The rest of SoL-Pi Swarm is MIT; this example is
 Apache-2.0 because it is a modified Voxt. Third-party code: Voxt and SGLang-Omni (Apache-2.0); MLX, mlx-swift and
 mlx-swift-lm (MIT). See `LICENSE`, `NOTICE`, the `NOTICE` files in each directory and
-[THIRD_PARTY_NOTICES.md](../../../../THIRD_PARTY_NOTICES.md), which also lists what the built app contains.
+[THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md), which also lists what the built app contains.

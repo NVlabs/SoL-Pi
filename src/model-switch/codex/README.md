@@ -56,10 +56,12 @@ no persistent Codex configuration change is needed.
 
 ```sh
 export CCSAVE_UPSTREAM=https://api.openai.com
-D=/path/to/SoL-Pi/v2/codex
+D=/path/to/SoL-Pi/src/model-switch/codex
 "$D/codex-solpi"                       # interactive Codex
 # or: "$D/codex-solpi" exec "Run the tests and fix failures."
 ```
+
+`./install.sh codex` at the repository root puts a `codex-solpi` command in `~/.local/bin` that runs this launcher.
 
 `codex-solpi` is a Unix launcher requiring `/usr/bin/env -S` and `python3` and `codex` on PATH. Descendant cleanup uses macOS’s process API or, on other Unix systems, `/bin/ps -eo pid=,ppid=`.
 It starts an isolated Python proxy and waits up to ten seconds for its port file. Newly created proxy files are private;
@@ -160,7 +162,7 @@ env_key = "OPENAI_API_KEY"
 A bash example with explicit proxy lifecycle (the launcher above handles this for you):
 
 ```bash
-D=/path/to/SoL-Pi/v2/codex
+D=/path/to/SoL-Pi/src/model-switch/codex
 R=$(mktemp -d)
 export CCSAVE_UPSTREAM=https://api.openai.com
 export CCSAVE_LOG="$R/ccsave.jsonl" CCSAVE_PORT_FILE="$R/port"

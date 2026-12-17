@@ -16,7 +16,7 @@ SOL_PI_REF="main"
 SOL_PI_PATH=""
 SOL_PI_CLONE=0
 NO_SOL_PI=0
-# In a SoL-Pi checkout (this directory is v2/swarm), the workers load the SoL-Pi of the same checkout.
+# In a SoL-Pi checkout (this directory is src/swarm), the workers load the SoL-Pi of the same checkout.
 HOST_SOL_PI="$(cd "$REPO/../.." 2>/dev/null && pwd || true)"
 grep -qs '"name": "sol-pi"' "$HOST_SOL_PI/package.json" || HOST_SOL_PI=""
 CODEX_COORDINATOR="ask"

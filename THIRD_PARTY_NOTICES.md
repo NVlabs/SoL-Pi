@@ -2,7 +2,7 @@
 
 The SoL-Pi npm package does not vendor third-party source code. Its npm tarball contains only SoL-Pi source, documentation, tests-excluded assets, and project metadata.
 
-SoL-Pi Swarm (`v2/swarm`) does not vendor third-party source code either. Its example `v2/swarm/examples/voxt-fast` (Voxt Fast) contains code copied or ported from other projects and is released under the Apache License 2.0; see [Voxt Fast](#voxt-fast-v2swarmexamplesvoxt-fast) below.
+SoL-Pi v2 (Model Switch in `src/model-switch` and SoL-Pi Swarm in `src/swarm`) does not vendor third-party source code either. The example `examples/voxt-fast` (Voxt Fast) contains code copied or ported from other projects and is released under the Apache License 2.0; see [Voxt Fast](#voxt-fast-examplesvoxt-fast) below.
 
 ## Runtime peer dependencies
 
@@ -26,9 +26,9 @@ The four Pi packages are also tested at 1.0.4 and at 0.84.2, the supported floor
 
 The documentation workflow checks out the MIT-licensed [Star History renderer](https://github.com/star-history/star-history/tree/c326eac651bc5afb4cd40d354223dd419e1e2ae6) to preserve its chart design. Its source and dependencies are installed only for chart generation and are not included in the SoL-Pi npm tarball. The generated chart branch includes the upstream MIT license as `LICENSE-star-history.txt`.
 
-## Voxt Fast (`v2/swarm/examples/voxt-fast`)
+## Voxt Fast (`examples/voxt-fast`)
 
-The example is licensed under the Apache License 2.0 (`v2/swarm/examples/voxt-fast/LICENSE`). Its `NOTICE` files list the copied and ported code in detail.
+The example is licensed under the Apache License 2.0 (`examples/voxt-fast/LICENSE`). Its `NOTICE` files list the copied and ported code in detail.
 
 ### Code in this repository
 
