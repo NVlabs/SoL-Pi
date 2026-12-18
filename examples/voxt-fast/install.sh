@@ -20,6 +20,9 @@ set -euo pipefail
 release="voxt-fast-v0.4.0"
 dmg_sha256="d98519c6bc834990c37530ecb26e2778a1d3f6847cf3b24914515aa05b4a47e1"
 dmg_url="https://github.com/NVlabs/SoL-Pi/releases/download/$release/Voxt-Fast.dmg"
+# Voxt Fast picks lighter models on Macs with less than 24 GB of memory; `checks` sets these for them.
+models_size="about 6 GB"
+disk_need_gb=7
 app_name="Voxt Fast.app"
 bundle_id="com.nvidia.sol-pi.voxt.fast"
 
@@ -50,12 +53,16 @@ check_system() {
     major="${version%%.*}"
     [ "$major" -ge 15 ] 2>/dev/null || die "Voxt Fast needs macOS 15 or later; this Mac has macOS $version"
     mem_gb=$(( $(sysctl -n hw.memsize) / 1073741824 ))
+    if [ "$mem_gb" -lt 24 ]; then
+        models_size="about 2.4 GB"
+        disk_need_gb=3
+    fi
     if [ "$mem_gb" -lt 16 ]; then
-        warn "this Mac has $mem_gb GB of memory; 16 GB or more is recommended (both models use about 8.5 GB)"
+        warn "this Mac has $mem_gb GB of memory; 16 GB or more is recommended (the lighter models Voxt Fast uses here peak at about 4.4 GB)"
     fi
     free_gb=$(( $(df -k "$HOME" | awk 'NR == 2 { print $4 }') / 1048576 ))
-    if [ "$free_gb" -lt 7 ]; then
-        warn "only $free_gb GB of disk space is free; the app and its models need about 7 GB"
+    if [ "$free_gb" -lt "$disk_need_gb" ]; then
+        warn "only $free_gb GB of disk space is free; the app and its models need about $disk_need_gb GB"
     fi
 }
 
@@ -142,7 +149,7 @@ main() {
     fi
     echo
     echo "Next: allow Microphone and Accessibility access when Voxt Fast asks, then download the speech"
-    echo "and clean-up models (about 6 GB) from onboarding. After that, dictation runs fully offline."
+    echo "and clean-up models ($models_size) from onboarding. After that, dictation runs fully offline."
 }
 
 main "$@"
