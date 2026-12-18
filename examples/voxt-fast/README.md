@@ -73,16 +73,26 @@ the release page.
 
 Requirements: Apple Silicon (Intel Macs are not supported), macOS 15 or later, 16 GB of memory or more recommended.
 
-On first run, download a speech model (Qwen3-ASR 1.7B 6-bit, about 2.0 GB, the default; or 0.6B 4-bit, about 0.7 GB)
-and the clean-up model (Qwen3.5-4B-OptiQ-4bit, about 3.9 GB) from onboarding or *Settings › Models*. Until the
-clean-up model is downloaded, dictation inserts the raw transcript. Hold the dictation shortcut shown on the Home page
-to talk.
+On first run, download the speech and clean-up models from onboarding or *Settings › Models*. Voxt Fast offers two
+pairs and recommends one by the Mac's memory; any combination can be picked in *Settings › Models*:
+
+| | Standard, recommended with 24 GB of memory or more | Lighter, recommended below 24 GB |
+|---|---|---|
+| Speech recognition | Qwen3-ASR 1.7B 6-bit, about 2.0 GB | Qwen3-ASR 0.6B 4-bit, about 0.7 GB |
+| Clean-up | Qwen3.5-4B-OptiQ-4bit, about 3.9 GB | Qwen3.5-2B-4bit, about 1.7 GB |
+| Memory while loaded | about 5.8 GB (3.4 + 2.4) | about 2.4 GB (1.2 + 1.2) |
+
+The lighter pair is faster and uses less memory. Recognition errors rise from 4.12% to 6.01%; the 2B clean-up model has
+not been measured on the evaluation set. Until the clean-up model is downloaded, dictation inserts the raw transcript.
+Hold the dictation shortcut shown on the Home page to talk.
 
 - With a Bluetooth headset selected and the lid open, dictation records from the built-in microphone, because opening
   a Bluetooth microphone switches the headset to call mode and loses the first 0.3–2 s of speech. To use the headset
   microphone anyway: `defaults write com.nvidia.sol-pi.voxt.fast VoxtFastUseBluetoothMicForDictation -bool true`.
 - To go back to Voxt's original clean-up path: `defaults write com.nvidia.sol-pi.voxt.fast VoxtFastLLMDisabled -bool true`.
   The clean-up engine logs to `~/Library/Logs/Voxt Fast/llm-engine.log`.
+- To check the lighter defaults on a Mac with 24 GB of memory or more, start the app with
+  `VOXT_FAST_MEMORY_GB=16 "/Applications/Voxt Fast.app/Contents/MacOS/Voxt Fast"`.
 
 ## How it works
 
@@ -126,10 +136,11 @@ Changes to Voxt, all in `voxt/`:
 
 - `Core/Models/FastLLMEngine.swift` (new) and `CustomLLMModelManager.swift` send eligible clean-up requests to the
   fast engine.
-- `Config/Fast.xcconfig` (new): app name *Voxt Fast*, bundle id `com.nvidia.sol-pi.voxt.fast`, version 0.3.0, no
+- `Config/Fast.xcconfig` (new): app name *Voxt Fast*, bundle id `com.nvidia.sol-pi.voxt.fast`, version 0.4.0, no
   sandbox; `AppUpdateManager.swift` turns off Sparkle updates for this build and `Info.plist` drops Voxt's update feed.
 - The GitHub and Feedback links point to SoL-Pi.
-- Only the accelerated models are listed; a Light Cleanup preset, on by default for new installs.
+- Only the accelerated models are listed, two for speech and two for clean-up, with the lighter pair as the default on
+  Macs with less than 24 GB of memory; a Light Cleanup preset, on by default for new installs.
 - A new main window in `MainWindow/` (Home, History, Dictionary, Settings); the original settings window is kept.
 - A new app icon.
 
@@ -137,7 +148,7 @@ Changes to Voxt, all in `voxt/`:
 
 - Tested only on M4 Pro.
 - Not notarized; macOS asks for permissions again when a build signed with a different certificate replaces it.
-- Both models loaded together use about 8.5 GB of memory.
+- The standard models loaded together peak at about 8.5 GB of memory; the lighter pair at about 4.4 GB.
 
 ## License
 
