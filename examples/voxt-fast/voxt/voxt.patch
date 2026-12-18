@@ -1,6 +1,6 @@
 diff --git a/Voxt/Config/Fast.xcconfig b/Voxt/Config/Fast.xcconfig
 new file mode 100644
-index 0000000000000000000000000000000000000000..58a434b8f157c7086ffe0e4828698ac0bec1fa62
+index 0000000000000000000000000000000000000000..2e750fe51cff77d55e87cdc1954ffc2bbbdc3470
 --- /dev/null
 +++ b/Voxt/Config/Fast.xcconfig
 @@ -0,0 +1,22 @@
@@ -12,8 +12,8 @@ index 0000000000000000000000000000000000000000..58a434b8f157c7086ffe0e4828698ac0
 +// target's own value.
 +VOXT_FAST_BUNDLE_IDENTIFIER_Voxt = com.nvidia.sol-pi.voxt.fast
 +VOXT_FAST_PRODUCT_NAME_Voxt = Voxt Fast
-+VOXT_FAST_MARKETING_VERSION_Voxt = 0.3.0
-+VOXT_FAST_CURRENT_PROJECT_VERSION_Voxt = 0.3.0
++VOXT_FAST_MARKETING_VERSION_Voxt = 0.4.0
++VOXT_FAST_CURRENT_PROJECT_VERSION_Voxt = 0.4.0
 +PRODUCT_BUNDLE_IDENTIFIER = $(VOXT_FAST_BUNDLE_IDENTIFIER_$(TARGET_NAME:c99extidentifier):default=$(inherited))
 +PRODUCT_NAME = $(VOXT_FAST_PRODUCT_NAME_$(TARGET_NAME:c99extidentifier):default=$(inherited))
 +MARKETING_VERSION = $(VOXT_FAST_MARKETING_VERSION_$(TARGET_NAME:c99extidentifier):default=$(inherited))
@@ -642,14 +642,16 @@ index db80b0c08c46ed73511fd18049621f9c7bbc64e3..4ef7b6e5117cca1abdd931a1a81f30be
              ]
          case .translation:
 diff --git a/Voxt/Voxt/Core/Models/CustomLLMModelManager.swift b/Voxt/Voxt/Core/Models/CustomLLMModelManager.swift
-index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100ecacaf4ec6c 100644
+index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..8269fb74c28b012e6408891b64df6aca02d6db13 100644
 --- a/Voxt/Voxt/Core/Models/CustomLLMModelManager.swift
 +++ b/Voxt/Voxt/Core/Models/CustomLLMModelManager.swift
-@@ -23,7 +23,7 @@ class CustomLLMModelManager: ObservableObject {
+@@ -22,8 +22,8 @@ class CustomLLMModelManager: ObservableObject {
+ 
      typealias ModelOption = CustomLLMModelCatalog.Option
  
-     nonisolated static let defaultModelRepo = CustomLLMModelCatalog.defaultModelRepo
+-    nonisolated static let defaultModelRepo = CustomLLMModelCatalog.defaultModelRepo
 -    nonisolated static let availableModels = CustomLLMModelCatalog.availableModels
++    nonisolated static var defaultModelRepo: String { CustomLLMModelCatalog.defaultModelRepo }
 +    nonisolated static var availableModels: [ModelOption] { CustomLLMModelCatalog.availableModels }
      nonisolated static let supportedModels = CustomLLMModelCatalog.supportedModels
  
@@ -658,7 +660,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
          }
      }
      private var inferenceModelRepo: String?
-+    /// Requests for FastLLMEngine.supportedRepo with default decoding settings run on the bundled
++    /// Requests for FastLLMEngine.supportedRepos with default decoding settings run on the bundled
 +    /// engine process instead of an in-process container; `fastEngineRepo` is set while it runs.
 +    private let fastEngine = FastLLMEngine()
 +    private var fastEngineRepo: String?
@@ -691,13 +693,13 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
      }
  
      func prewarmModel(repo: String) async throws {
-@@ -139,10 +144,53 @@ class CustomLLMModelManager: ObservableObject {
+@@ -139,10 +144,54 @@ class CustomLLMModelManager: ObservableObject {
                      userInfo: [NSLocalizedDescriptionKey: "Custom LLM model is not installed locally."]
                  )
              }
 +            let probe = CustomLLMRequestPlanBuilder.userPromptEnhancement(prompt: "warm-up", repo: canonicalRepo)
 +            if let directory = fastEngineDirectory(for: probe) {
-+                try await fastEngine.prepare(modelDirectory: directory)
++                try await fastEngine.prepare(modelDirectory: directory, repo: canonicalRepo)
 +                fastEngineRepo = canonicalRepo
 +                return
 +            }
@@ -729,6 +731,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
 +            do {
 +                _ = try await engine.generate(
 +                    modelDirectory: directory,
++                    repo: request.repo,
 +                    system: request.instructions,
 +                    user: request.prompt,
 +                    maxTokens: maxTokens
@@ -745,7 +748,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
      func enhance(userPrompt: String, repo: String) async throws -> String {
          let prompt = userPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
          guard !prompt.isEmpty else { return "" }
-@@ -193,20 +241,34 @@ class CustomLLMModelManager: ObservableObject {
+@@ -193,20 +242,34 @@ class CustomLLMModelManager: ObservableObject {
              }
  
              let overallStartedAt = Date()
@@ -769,7 +772,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
 +                // The engine process holds the model; no in-process container is loaded.
 +                let startedAt = Date()
 +                let wasRunning = fastEngineRepo == request.repo
-+                try await fastEngine.prepare(modelDirectory: directory)
++                try await fastEngine.prepare(modelDirectory: directory, repo: request.repo)
 +                fastEngineRepo = request.repo
 +                containerSnapshot = (wasRunning ? .reusedLoaded : .loadedFromDisk,
 +                                     Int(Date().timeIntervalSince(startedAt) * 1000))
@@ -791,7 +794,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
  
              let modelStartedAt = Date()
              let setupMs = Int(modelStartedAt.timeIntervalSince(overallStartedAt) * 1000) - containerSnapshot.elapsedMs
-@@ -219,11 +281,7 @@ class CustomLLMModelManager: ObservableObject {
+@@ -219,11 +282,7 @@ class CustomLLMModelManager: ObservableObject {
              let repetitionGuard = LLMOutputRepetitionGuard()
              var partialDelivery = LocalLLMPartialDelivery()
              var lastPublishedPreview = ""
@@ -804,7 +807,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
                  try Task.checkCancellation()
                  switch event {
                  case .chunk(let chunk):
-@@ -425,9 +483,12 @@ class CustomLLMModelManager: ObservableObject {
+@@ -425,9 +484,12 @@ class CustomLLMModelManager: ObservableObject {
          ]
      }
  
@@ -818,7 +821,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
          requestInstallation(repo)
          return downloadedStateByRepo[repo] ?? false
      }
-@@ -435,12 +496,14 @@ class CustomLLMModelManager: ObservableObject {
+@@ -435,12 +497,14 @@ class CustomLLMModelManager: ObservableObject {
      /// Preflight must not reject an installed model while its first background
      /// scan is pending. The async inference entry point waits for validation.
      func canAttemptInference(repo: String) -> Bool {
@@ -835,7 +838,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
          requestInstallation(repo)
          return downloadedStateByRepo[repo] == nil
      }
-@@ -449,7 +512,7 @@ class CustomLLMModelManager: ObservableObject {
+@@ -449,7 +513,7 @@ class CustomLLMModelManager: ObservableObject {
      func refreshInstallation(repo: String) async throws -> ModelInstallationSnapshot {
          let repo = Self.canonicalModelRepo(repo)
          guard !isShuttingDownForApplicationTermination, !deletingRepos.contains(repo),
@@ -844,7 +847,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
          let request = installationRequest(repo)
          return try await installationCache.value(repo) { request.scan() }
      }
-@@ -493,7 +556,7 @@ class CustomLLMModelManager: ObservableObject {
+@@ -493,7 +557,7 @@ class CustomLLMModelManager: ObservableObject {
          if refresh, !installationCache.hasPendingRequest(modelRepo), downloadTasksByRepo[modelRepo] == nil {
              invalidateLocalCache(for: modelRepo)
          }
@@ -853,7 +856,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
              setState(.notDownloaded, for: modelRepo)
              return
          }
-@@ -569,6 +632,7 @@ class CustomLLMModelManager: ObservableObject {
+@@ -569,6 +633,7 @@ class CustomLLMModelManager: ObservableObject {
  
      private func performDownload(forRepo repo: String) async {
          let canonicalRepo = Self.canonicalModelRepo(repo)
@@ -861,7 +864,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
          if downloadTasksByRepo[canonicalRepo] != nil || deletingRepos.contains(canonicalRepo) { return }
          do {
              let installation = try await refreshInstallation(repo: canonicalRepo)
-@@ -1017,7 +1081,7 @@ class CustomLLMModelManager: ObservableObject {
+@@ -1017,7 +1082,7 @@ class CustomLLMModelManager: ObservableObject {
  
      private func requestInstallation(_ repo: String) {
          guard !isShuttingDownForApplicationTermination, !deletingRepos.contains(repo), installationCache.needsRequest(repo) else { return }
@@ -870,7 +873,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
          let request = installationRequest(repo)
          installationCache.request(repo) { request.scan() }
      }
-@@ -1279,9 +1343,9 @@ class CustomLLMModelManager: ObservableObject {
+@@ -1279,9 +1344,9 @@ class CustomLLMModelManager: ObservableObject {
      }
  
      private func scheduleIdleUnloadIfNeeded() {
@@ -882,7 +885,7 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
          let delay = resolvedIdleUnloadDelay
          idleUnloadTask = Task { [weak self] in
              do {
-@@ -1306,12 +1370,19 @@ class CustomLLMModelManager: ObservableObject {
+@@ -1306,12 +1371,19 @@ class CustomLLMModelManager: ObservableObject {
          inferenceLoadCoordinator.cancelAll()
          inferenceContainer = nil
          inferenceModelRepo = nil
@@ -904,25 +907,37 @@ index 6495fa74f7d6330ecaa8aa3e4daf2511845a522f..853798a548b6dd3227b191b7de100eca
          releaseInferenceResources()
          VoxtLog.modelInfo(
 diff --git a/Voxt/Voxt/Core/Models/CustomLLMModelSupport.swift b/Voxt/Voxt/Core/Models/CustomLLMModelSupport.swift
-index b6c80e836efc6d1fabd311b26ce3ad8334551a52..b9af6600126040dc0866b137b781bbf940af60fe 100644
+index b6c80e836efc6d1fabd311b26ce3ad8334551a52..a075f4dbcbf4697646b486de5e60758dea19f1a7 100644
 --- a/Voxt/Voxt/Core/Models/CustomLLMModelSupport.swift
 +++ b/Voxt/Voxt/Core/Models/CustomLLMModelSupport.swift
-@@ -444,7 +444,13 @@ struct CustomLLMModelCatalog {
+@@ -353,7 +353,10 @@ struct CustomLLMModelCatalog {
+         let tagKeys: [String]
+     }
+ 
+-    nonisolated static let defaultModelRepo = "mlx-community/Qwen3.5-4B-OptiQ-4bit"
++    // Voxt Fast: the checkpoint recommended for this Mac's memory, which the bundled fast engine runs.
++    nonisolated static var defaultModelRepo: String {
++        VoxtFastProfile.isActive ? VoxtFastProfile.recommendedLLMModelRepo : VoxtFastProfile.standardLLMModelRepo
++    }
+ 
+     // Migration only: no compatibility-only runtime models.
+     nonisolated private static let compatibilityAliases: [String: String] = [
+@@ -444,7 +447,13 @@ struct CustomLLMModelCatalog {
  
      nonisolated private static let allModels: [Option] = visibleModels
  
 -    nonisolated static let availableModels: [Option] = allModels
-+    /// Models the user can download and select. Voxt Fast offers only the checkpoint its bundled
++    /// Models the user can download and select. Voxt Fast offers only the checkpoints its bundled
 +    /// engine accelerates; `supportedModels` stays complete so stored repos keep their titles
 +    /// and installed copies can still be found and removed.
 +    nonisolated static var availableModels: [Option] {
 +        guard VoxtFastProfile.isActive else { return allModels }
-+        return allModels.filter { $0.id == defaultModelRepo }
++        return allModels.filter { VoxtFastProfile.llmModelRepos.contains($0.id) }
 +    }
  
      nonisolated static let supportedModels: [Option] = allModels
  
-@@ -486,7 +492,7 @@ struct CustomLLMModelCatalog {
+@@ -486,7 +495,7 @@ struct CustomLLMModelCatalog {
      /// Only this alias renames the same checkpoint; retired model settings must not
      /// be copied onto a different replacement model.
      nonisolated static func preservesGenerationSettings(for repo: String) -> Bool {
@@ -931,7 +946,7 @@ index b6c80e836efc6d1fabd311b26ce3ad8334551a52..b9af6600126040dc0866b137b781bbf9
              || repo == "mlx-community/Qwen3.5-2B-MLX-4bit"
      }
  
-@@ -500,8 +506,11 @@ struct CustomLLMModelCatalog {
+@@ -500,8 +509,11 @@ struct CustomLLMModelCatalog {
          return displayModels(includingInstalled: [repo])
      }
  
@@ -945,7 +960,7 @@ index b6c80e836efc6d1fabd311b26ce3ad8334551a52..b9af6600126040dc0866b137b781bbf9
      }
  
      nonisolated static func displayTitle(for repo: String) -> String {
-@@ -524,6 +533,13 @@ struct CustomLLMModelCatalog {
+@@ -524,6 +536,13 @@ struct CustomLLMModelCatalog {
          option(for: repo) != nil
      }
  
@@ -961,12 +976,12 @@ index b6c80e836efc6d1fabd311b26ce3ad8334551a52..b9af6600126040dc0866b137b781bbf9
          switch canonicalModelRepo(repo) {
 diff --git a/Voxt/Voxt/Core/Models/FastLLMEngine.swift b/Voxt/Voxt/Core/Models/FastLLMEngine.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd6a2ab494
+index 0000000000000000000000000000000000000000..1159abbd1e09cc55a1b2ebc31da161923e014dda
 --- /dev/null
 +++ b/Voxt/Voxt/Core/Models/FastLLMEngine.swift
-@@ -0,0 +1,220 @@
+@@ -0,0 +1,224 @@
 +// FastLLMEngine.swift
-+// Runs local Qwen3.5-4B-OptiQ requests on the bundled voxt-llm-engine process.
++// Runs local Qwen3.5-4B-OptiQ and Qwen3.5-2B requests on the bundled voxt-llm-engine process.
 +
 +import Foundation
 +import MLXLMCommon
@@ -976,7 +991,7 @@ index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd
 +/// requests and exact speculative decoding. One request runs at a time; the process keeps the
 +/// model loaded until `stop()`.
 +actor FastLLMEngine {
-+    nonisolated static let supportedRepo = "mlx-community/Qwen3.5-4B-OptiQ-4bit"
++    nonisolated static var supportedRepos: Set<String> { VoxtFastProfile.llmModelRepos }
 +    /// Set to true (defaults write com.nvidia.sol-pi.voxt.fast VoxtFastLLMDisabled -bool true) to use
 +    /// the in-process MLX path for every request.
 +    nonisolated static let disabledDefaultsKey = "VoxtFastLLMDisabled"
@@ -1009,22 +1024,24 @@ index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd
 +    private var input: FileHandle?
 +    private var events: AsyncLineSequence<FileHandle.AsyncBytes>.AsyncIterator?
 +    private var modelDirectory: URL?
++    private var repo: String?
 +    private var nextRequestID = 1
 +    private var busy = false
 +    private var waiters: [CheckedContinuation<Void, Never>] = []
 +
 +    var isRunning: Bool { process?.isRunning == true }
 +
-+    /// Starts the engine for `modelDirectory` if it is not already serving it.
-+    func prepare(modelDirectory: URL) async throws {
++    /// Starts the engine for `repo` in `modelDirectory` if it is not already serving it.
++    func prepare(modelDirectory: URL, repo: String) async throws {
 +        await acquire()
 +        defer { release() }
-+        try await start(modelDirectory: modelDirectory)
++        try await start(modelDirectory: modelDirectory, repo: repo)
 +    }
 +
 +    /// One cleanup request; `onChunk` receives the text as it is generated. Returns the full text.
 +    func generate(
 +        modelDirectory: URL,
++        repo: String,
 +        system: String,
 +        user: String,
 +        maxTokens: Int,
@@ -1032,7 +1049,7 @@ index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd
 +    ) async throws -> String {
 +        await acquire()
 +        defer { release() }
-+        try await start(modelDirectory: modelDirectory)
++        try await start(modelDirectory: modelDirectory, repo: repo)
 +        let id = nextRequestID
 +        nextRequestID += 1
 +        try send(["op": "generate", "id": id, "system": system, "user": user, "max_tokens": maxTokens])
@@ -1063,13 +1080,13 @@ index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd
 +
 +    // MARK: - Process
 +
-+    private func start(modelDirectory: URL) async throws {
-+        if isRunning, self.modelDirectory == modelDirectory { return }
++    private func start(modelDirectory: URL, repo: String) async throws {
++        if isRunning, self.modelDirectory == modelDirectory, self.repo == repo { return }
 +        stopProcess()
 +        guard let executable = Self.executableURL else { throw EngineError.notBundled }
 +        let process = Process()
 +        process.executableURL = executable
-+        process.arguments = ["--model", modelDirectory.path, "--repo", Self.supportedRepo]
++        process.arguments = ["--model", modelDirectory.path, "--repo", repo]
 +        let stdin = Pipe()
 +        let stdout = Pipe()
 +        _ = fcntl(stdin.fileHandleForWriting.fileDescriptor, F_SETNOSIGPIPE, 1)
@@ -1081,6 +1098,7 @@ index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd
 +        self.input = stdin.fileHandleForWriting
 +        self.events = stdout.fileHandleForReading.bytes.lines.makeAsyncIterator()
 +        self.modelDirectory = modelDirectory
++        self.repo = repo
 +        VoxtLog.modelInfo("Fast LLM engine starting. pid=\(process.processIdentifier), model=\(modelDirectory.lastPathComponent)")
 +        while let event = try await nextEvent() {
 +            if event["event"] as? String == "ready" {
@@ -1108,6 +1126,7 @@ index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd
 +        input = nil
 +        events = nil
 +        modelDirectory = nil
++        repo = nil
 +        VoxtLog.modelInfo("Fast LLM engine stopped.")
 +    }
 +
@@ -1168,7 +1187,7 @@ index 0000000000000000000000000000000000000000..f48a81e89a5254c18838beb0cae051bd
 +        settings: LLMGenerationSettings,
 +        tuning: CustomLLMGenerationTuning
 +    ) -> Bool {
-+        repo == FastLLMEngine.supportedRepo
++        FastLLMEngine.supportedRepos.contains(repo)
 +            && FastLLMEngine.isAvailable
 +            && settings.thinking.mode != .on
 +            && settings.stop.isEmpty
@@ -1289,18 +1308,19 @@ index 4d3c152701bf9927af66049be24509da755f572f..ea0129e92386ea6cfd21d166fde51eb3
          case .openAI, .codex, .volcengine, .aliyunBailian:
 diff --git a/Voxt/Voxt/Core/Models/VoxtFastProfile.swift b/Voxt/Voxt/Core/Models/VoxtFastProfile.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..26a86c802be8317a4661526afef4fb0311d33b37
+index 0000000000000000000000000000000000000000..bf28d286e172c302834aa97bcce9c0e5f88e0794
 --- /dev/null
 +++ b/Voxt/Voxt/Core/Models/VoxtFastProfile.swift
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,81 @@
 +// VoxtFastProfile.swift
-+// Identifies the Voxt Fast build, which bundles accelerated engines for two models.
++// Identifies the Voxt Fast build and the models its bundled engines accelerate.
 +
 +import Foundation
 +
 +/// Voxt Fast (a bundle identifier ending in `.fast`, see `Config/Fast.xcconfig`) bundles
-+/// accelerated engines for exactly one ASR checkpoint and one LLM checkpoint. Behavior that
-+/// differs in that build checks `isActive`; other builds are unaffected.
++/// accelerated engines for two ASR and two LLM checkpoints: a standard pair and a lighter pair
++/// that needs less memory. Behavior that differs in that build checks `isActive`; other builds
++/// are unaffected.
 +nonisolated enum VoxtFastProfile {
 +    static let bundleIdentifierSuffix = ".fast"
 +
@@ -1312,17 +1332,57 @@ index 0000000000000000000000000000000000000000..26a86c802be8317a4661526afef4fb03
 +        isActiveOverrideForTesting ?? isMainBundleFast
 +    }
 +
-+    /// The default ASR checkpoint; hidden selections fall back to it.
-+    static var asrModelRepo: String { MLXModelCatalog.defaultModelRepo }
++    static let standardASRModelRepo = "mlx-community/Qwen3-ASR-1.7B-6bit"
++    static let lightASRModelRepo = "mlx-community/Qwen3-ASR-0.6B-4bit"
++    static let standardLLMModelRepo = "mlx-community/Qwen3.5-4B-OptiQ-4bit"
++    static let lightLLMModelRepo = "mlx-community/Qwen3.5-2B-4bit"
 +
 +    /// Every ASR checkpoint the bundled fast engine runs (adapter/main.swift routes the same two).
-+    static let asrModelRepos: Set<String> = [
-+        "mlx-community/Qwen3-ASR-1.7B-6bit",
-+        "mlx-community/Qwen3-ASR-0.6B-4bit",
-+    ]
++    static let asrModelRepos: Set<String> = [standardASRModelRepo, lightASRModelRepo]
 +
-+    /// The LLM checkpoint the bundled fast engine runs (enhancement, translation, rewrite, summaries).
++    /// Every LLM checkpoint the bundled fast engine runs (enhancement, translation, rewrite, summaries).
++    static let llmModelRepos: Set<String> = [standardLLMModelRepo, lightLLMModelRepo]
++
++    /// Macs with less memory than this get the lighter pair by default: 8, 16 and 18 GB.
++    /// The standard pair stays at about 5.8 GB while loaded, the lighter pair at about 2.4 GB.
++    static let lightModelsMemoryThreshold: UInt64 = 24 << 30
++
++    /// Unit tests set the memory the recommendation sees; `nil` reads this Mac's.
++    nonisolated(unsafe) static var physicalMemoryOverrideForTesting: UInt64?
++
++    /// `VOXT_FAST_MEMORY_GB=16` in the environment makes the recommendation treat this Mac as one
++    /// with that much memory, to check the lighter defaults on a larger Mac.
++    static var physicalMemory: UInt64 {
++        if let override = physicalMemoryOverrideForTesting { return override }
++        if let value = ProcessInfo.processInfo.environment["VOXT_FAST_MEMORY_GB"].flatMap(UInt64.init), value > 0 {
++            return value << 30
++        }
++        return ProcessInfo.processInfo.physicalMemory
++    }
++
++    static var recommendsLightModels: Bool { physicalMemory < lightModelsMemoryThreshold }
++
++    static var recommendedASRModelRepo: String {
++        recommendsLightModels ? lightASRModelRepo : standardASRModelRepo
++    }
++
++    static var recommendedLLMModelRepo: String {
++        recommendsLightModels ? lightLLMModelRepo : standardLLMModelRepo
++    }
++
++    /// The default ASR checkpoint, the one recommended for this Mac; hidden selections fall back to it.
++    static var asrModelRepo: String { MLXModelCatalog.defaultModelRepo }
++
++    /// The default LLM checkpoint, the one recommended for this Mac; hidden selections fall back to it.
 +    static var llmModelRepo: String { CustomLLMModelCatalog.defaultModelRepo }
++
++    /// The name shown in settings for an accelerated clean-up model.
++    static func llmDisplayName(repo: String) -> String {
++        repo == lightLLMModelRepo ? "Qwen3.5-2B" : "Qwen3.5-4B"
++    }
++
++    /// This Mac's memory in whole gigabytes, for the settings text.
++    static var physicalMemoryGB: Int { Int((physicalMemory + (1 << 29)) >> 30) }
 +
 +    static func isFastBundleIdentifier(_ bundleIdentifier: String?) -> Bool {
 +        guard let bundleIdentifier = bundleIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines) else {
@@ -1335,10 +1395,10 @@ index 0000000000000000000000000000000000000000..26a86c802be8317a4661526afef4fb03
 +}
 diff --git a/Voxt/Voxt/Core/Models/VoxtFastProfileSelections.swift b/Voxt/Voxt/Core/Models/VoxtFastProfileSelections.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..f2bb95ac0d36958c40adad8e3f069d41ddf861e2
+index 0000000000000000000000000000000000000000..6781d6f0fad1cdc659ec582c5295b4d3a1f4b30d
 --- /dev/null
 +++ b/Voxt/Voxt/Core/Models/VoxtFastProfileSelections.swift
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,83 @@
 +// VoxtFastProfileSelections.swift
 +// Narrows the Voxt Fast build's model choices to the models its bundled engines accelerate.
 +
@@ -1376,6 +1436,8 @@ index 0000000000000000000000000000000000000000..f2bb95ac0d36958c40adad8e3f069d41
 +            }
 +        }
 +
++        pinModelsOfExistingInstall(defaults: defaults)
++
 +        if let raw = defaults.string(forKey: AppPreferenceKey.transcriptionEngine),
 +           TranscriptionEngine.resolved(rawValue: raw) != .mlxAudio {
 +            defaults.set(TranscriptionEngine.mlxAudio.rawValue, forKey: AppPreferenceKey.transcriptionEngine)
@@ -1394,6 +1456,29 @@ index 0000000000000000000000000000000000000000..f2bb95ac0d36958c40adad8e3f069d41
 +        if let raw = defaults.string(forKey: AppPreferenceKey.rewriteModelProvider),
 +           RewriteModelProvider(rawValue: raw) != .customLLM {
 +            defaults.set(RewriteModelProvider.customLLM.rawValue, forKey: AppPreferenceKey.rewriteModelProvider)
++        }
++    }
++
++    /// The default models follow this Mac's memory, so an install that was set up before the
++    /// lighter pair existed could see its defaults change. Once feature settings are saved
++    /// (onboarding saves them), the stored model keys that are still unset are pinned to the
++    /// models those settings use; new installs have no saved settings and keep the defaults.
++    @MainActor
++    private static func pinModelsOfExistingInstall(defaults: UserDefaults) {
++        guard defaults.string(forKey: AppPreferenceKey.featureSettings) != nil else { return }
++        let transcription = FeatureSettingsStore.load(defaults: defaults).transcription
++        if defaults.string(forKey: AppPreferenceKey.mlxModelRepo) == nil,
++           case .mlx(let repo)? = transcription.asrSelectionID.asrSelection {
++            defaults.set(repo, forKey: AppPreferenceKey.mlxModelRepo)
++        }
++        if case .localLLM(let repo)? = transcription.llmSelectionID.textSelection {
++            for key in [
++                AppPreferenceKey.customLLMModelRepo,
++                AppPreferenceKey.translationCustomLLMModelRepo,
++                AppPreferenceKey.rewriteCustomLLMModelRepo,
++            ] where defaults.string(forKey: key) == nil {
++                defaults.set(repo, forKey: key)
++            }
 +        }
 +    }
 +}
@@ -2328,10 +2413,10 @@ index 0000000000000000000000000000000000000000..add5dcb3d5a2ba92e9d0792018f21aee
 +}
 diff --git a/Voxt/Voxt/MainWindow/Home/ReadinessMonitor.swift b/Voxt/Voxt/MainWindow/Home/ReadinessMonitor.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..036e53352764b2e9b84c22e7d6d5b0f51a5c4325
+index 0000000000000000000000000000000000000000..8d6c0cf92b86428c88254092cd8e45a2d8214a5e
 --- /dev/null
 +++ b/Voxt/Voxt/MainWindow/Home/ReadinessMonitor.swift
-@@ -0,0 +1,100 @@
+@@ -0,0 +1,103 @@
 +// ReadinessMonitor.swift
 +// What still stands between the user and a working dictation, most important first.
 +
@@ -2399,7 +2484,10 @@ index 0000000000000000000000000000000000000000..036e53352764b2e9b84c22e7d6d5b0f5
 +           !mlxModelManager.isCheckingInstallation(repo: asrRepo) {
 +            found.append(.speechModelMissing(repo: asrRepo))
 +        }
-+        let llmRepo = VoxtFastProfile.llmModelRepo
++        var llmRepo = VoxtFastProfile.llmModelRepo
++        if case .localLLM(let repo) = transcription.llmSelectionID.textSelection {
++            llmRepo = repo
++        }
 +        if transcription.llmEnabled,
 +           !customLLMManager.isModelDownloaded(repo: llmRepo),
 +           !customLLMManager.isCheckingInstallation(repo: llmRepo) {
@@ -3129,10 +3217,10 @@ index 0000000000000000000000000000000000000000..9c76a1fa633cf702e46bcd0be25648a1
 +}
 diff --git a/Voxt/Voxt/MainWindow/Settings/CleanupSection.swift b/Voxt/Voxt/MainWindow/Settings/CleanupSection.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..4f53514e612c0a0d4946c8e07544de7e6b586e6a
+index 0000000000000000000000000000000000000000..01f2ee0b0d879844cada46b8efd1d5b1f16e1c88
 --- /dev/null
 +++ b/Voxt/Voxt/MainWindow/Settings/CleanupSection.swift
-@@ -0,0 +1,138 @@
+@@ -0,0 +1,147 @@
 +import SwiftUI
 +
 +struct CleanupSection: View {
@@ -3153,6 +3241,14 @@ index 0000000000000000000000000000000000000000..4f53514e612c0a0d4946c8e07544de7e
 +            : settings.transcription.promptPresetID ?? FeaturePromptPresetCatalog.customPresetID
 +    }
 +
++    /// The clean-up model the user picked in On-device Models.
++    private var cleanupModelName: String {
++        if case .localLLM(let repo) = settings.transcription.llmSelectionID.textSelection {
++            return VoxtFastProfile.llmDisplayName(repo: repo)
++        }
++        return VoxtFastProfile.llmDisplayName(repo: VoxtFastProfile.llmModelRepo)
++    }
++
 +    private var presets: [FeaturePromptPreset] {
 +        let order = ["light", "precise", "structured"]
 +        return FeaturePromptPresetCatalog.presets(for: .enhancement).sorted {
@@ -3164,7 +3260,8 @@ index 0000000000000000000000000000000000000000..4f53514e612c0a0d4946c8e07544de7e
 +        PanelSection(title: AppLocalization.localizedString("Text Cleanup")) {
 +            SettingsToggleRow(
 +                title: AppLocalization.localizedString("Clean up text after dictation"),
-+                detail: AppLocalization.localizedString("Local Qwen3.5-4B removes fillers and adds punctuation. Your text stays on this Mac."),
++                detail: AppLocalization.format(
++                    "Local %@ removes fillers and adds punctuation. Your text stays on this Mac.", cleanupModelName),
 +                isOn: enabled)
 +            ForEach(presets) { preset in
 +                SettingsRadioLabel(
@@ -3456,10 +3553,10 @@ index 0000000000000000000000000000000000000000..2c6723694b9c9a461d4aa7d343bbd64b
 +}
 diff --git a/Voxt/Voxt/MainWindow/Settings/ModelsSection.swift b/Voxt/Voxt/MainWindow/Settings/ModelsSection.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba2d4ac2f3
+index 0000000000000000000000000000000000000000..d924e98abec5434e770ada07f97813ae9dfe2a0f
 --- /dev/null
 +++ b/Voxt/Voxt/MainWindow/Settings/ModelsSection.swift
-@@ -0,0 +1,161 @@
+@@ -0,0 +1,201 @@
 +import SwiftUI
 +
 +struct ModelsSection: View {
@@ -3471,12 +3568,17 @@ index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba
 +    @State private var pendingDeletion: String?
 +    @State private var deletionError: String?
 +
-+    private var asrRepos: [String] {
-+        VoxtFastProfile.asrModelRepos.sorted {
-+            if $0 == VoxtFastProfile.asrModelRepo { return true }
-+            if $1 == VoxtFastProfile.asrModelRepo { return false }
-+            return $0 < $1
++    /// Standard model first, then the lighter one.
++    private let asrRepos = [VoxtFastProfile.standardASRModelRepo, VoxtFastProfile.lightASRModelRepo]
++    private let llmRepos = [VoxtFastProfile.standardLLMModelRepo, VoxtFastProfile.lightLLMModelRepo]
++
++    private var footer: String {
++        guard VoxtFastProfile.recommendsLightModels else {
++            return AppLocalization.localizedString("Models stay on this Mac. Download once, then use them offline.")
 +        }
++        return AppLocalization.format(
++            "Models stay on this Mac. Download once, then use them offline. This Mac has %d GB of memory, so the lighter models are recommended.",
++            VoxtFastProfile.physicalMemoryGB)
 +    }
 +
 +    private var downloading: Bool {
@@ -3484,8 +3586,7 @@ index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba
 +    }
 +
 +    var body: some View {
-+        PanelSection(title: AppLocalization.localizedString("On-device Models"),
-+                     footer: AppLocalization.localizedString("Models stay on this Mac. Download once, then use them offline.")) {
++        PanelSection(title: AppLocalization.localizedString("On-device Models"), footer: footer) {
 +            ForEach(asrRepos, id: \.self) { repo in
 +                SettingsModelRow(title: asrTitle(repo), detail: asrDetail(repo),
 +                                 status: statuses[repo] ?? .checking,
@@ -3495,14 +3596,15 @@ index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba
 +                                 download: { download(repo) }, cancel: { cancel(repo) },
 +                                 delete: { pendingDeletion = repo })
 +            }
-+            SettingsModelRow(title: AppLocalization.localizedString("Qwen3.5-4B"),
-+                             detail: AppLocalization.format("Text Cleanup · %@", localizedSize(llmManager.remoteSizeText(repo: VoxtFastProfile.llmModelRepo))),
-+                             status: statuses[VoxtFastProfile.llmModelRepo] ?? .checking,
-+                             selected: false, inUse: isInUse(VoxtFastProfile.llmModelRepo),
-+                             busy: busyRepos.contains(VoxtFastProfile.llmModelRepo),
-+                             download: { download(VoxtFastProfile.llmModelRepo) },
-+                             cancel: { cancel(VoxtFastProfile.llmModelRepo) },
-+                             delete: { pendingDeletion = VoxtFastProfile.llmModelRepo })
++            ForEach(llmRepos, id: \.self) { repo in
++                SettingsModelRow(title: llmTitle(repo), detail: llmDetail(repo),
++                                 status: statuses[repo] ?? .checking,
++                                 selected: settings.transcription.llmSelectionID == .localLLM(repo),
++                                 inUse: isInUse(repo), busy: busyRepos.contains(repo),
++                                 select: { selectLLM(repo) },
++                                 download: { download(repo) }, cancel: { cancel(repo) },
++                                 delete: { pendingDeletion = repo })
++            }
 +        }
 +        .onAppear {
 +            settings = FeatureSettingsStore.load()
@@ -3543,12 +3645,15 @@ index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba
 +
 +    private func refresh() {
 +        for repo in asrRepos { statuses[repo] = SettingsModelStatus(mlxManager.state(for: repo)) }
-+        statuses[VoxtFastProfile.llmModelRepo] = SettingsModelStatus(llmManager.state(for: VoxtFastProfile.llmModelRepo))
++        for repo in llmRepos { statuses[repo] = SettingsModelStatus(llmManager.state(for: repo)) }
 +    }
 +
 +    private func isInUse(_ repo: String) -> Bool {
-+        if repo == VoxtFastProfile.llmModelRepo {
-+            return settings.transcription.llmEnabled || llmManager.hasActiveInference
++        if isLLM(repo) {
++            if llmManager.hasActiveInference { return true }
++            if settings.transcription.llmEnabled, settings.transcription.llmSelectionID == .localLLM(repo) { return true }
++            return [settings.translation.modelSelectionID, settings.rewrite.llmSelectionID,
++                    settings.meeting.summaryModelSelectionID].contains(.localLLM(repo))
 +        }
 +        if mlxManager.hasActiveUse { return true }
 +        return [settings.transcription.asrSelectionID, settings.translation.asrSelectionID,
@@ -3566,9 +3671,25 @@ index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba
 +        refresh()
 +    }
 +
++    private func isLLM(_ repo: String) -> Bool { VoxtFastProfile.llmModelRepos.contains(repo) }
++
++    /// Cleanup, note titles, translation, rewrite and meeting summaries all use the selected LLM.
++    private func selectLLM(_ repo: String) {
++        guard !busyRepos.contains(repo) else { return }
++        FeatureSettingsStore.update {
++            $0.transcription.llmSelectionID = .localLLM(repo)
++            $0.transcription.notes.titleModelSelectionID = .localLLM(repo)
++            $0.translation.modelSelectionID = .localLLM(repo)
++            $0.rewrite.llmSelectionID = .localLLM(repo)
++            $0.meeting.summaryModelSelectionID = .localLLM(repo)
++        }
++        settings = FeatureSettingsStore.load()
++        refresh()
++    }
++
 +    private func download(_ repo: String) {
 +        Task { @MainActor in
-+            if repo == VoxtFastProfile.llmModelRepo {
++            if isLLM(repo) {
 +                await llmManager.downloadModel(repo: repo)
 +            } else {
 +                await mlxManager.downloadModel(repo: repo)
@@ -3578,7 +3699,7 @@ index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba
 +    }
 +
 +    private func cancel(_ repo: String) {
-+        if repo == VoxtFastProfile.llmModelRepo {
++        if isLLM(repo) {
 +            llmManager.cancelDownload(repo: repo)
 +        } else {
 +            mlxManager.cancelDownload(repo: repo)
@@ -3593,7 +3714,7 @@ index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba
 +        busyRepos.insert(repo)
 +        Task { @MainActor in
 +            let result: Result<Void, Error>
-+            if repo == VoxtFastProfile.llmModelRepo {
++            if isLLM(repo) {
 +                result = await llmManager.deleteModel(repo: repo)
 +            } else {
 +                result = await mlxManager.deleteModel(repo: repo)
@@ -3605,16 +3726,32 @@ index 0000000000000000000000000000000000000000..178b5a61bfb3144f08fb02fb307730ba
 +    }
 +
 +    private func asrTitle(_ repo: String) -> String {
-+        repo == VoxtFastProfile.asrModelRepo
-+            ? AppLocalization.localizedString("Qwen3-ASR 1.7B (Recommended)")
-+            : AppLocalization.localizedString("Qwen3-ASR 0.6B")
++        title(repo == VoxtFastProfile.standardASRModelRepo ? "Qwen3-ASR 1.7B" : "Qwen3-ASR 0.6B",
++              recommended: repo == VoxtFastProfile.recommendedASRModelRepo)
 +    }
 +
 +    private func asrDetail(_ repo: String) -> String {
-+        AppLocalization.format(repo == VoxtFastProfile.asrModelRepo
++        AppLocalization.format(repo == VoxtFastProfile.standardASRModelRepo
 +                               ? "Speech recognition · More accurate · %@"
 +                               : "Speech recognition · Faster, less memory · %@",
 +                               localizedSize(mlxManager.remoteSizeText(repo: repo)))
++    }
++
++    private func llmTitle(_ repo: String) -> String {
++        title(VoxtFastProfile.llmDisplayName(repo: repo),
++              recommended: repo == VoxtFastProfile.recommendedLLMModelRepo)
++    }
++
++    private func llmDetail(_ repo: String) -> String {
++        AppLocalization.format(repo == VoxtFastProfile.standardLLMModelRepo
++                               ? "Text Cleanup · More accurate · %@"
++                               : "Text Cleanup · Faster, less memory · %@",
++                               localizedSize(llmManager.remoteSizeText(repo: repo)))
++    }
++
++    private func title(_ name: String, recommended: Bool) -> String {
++        let localized = AppLocalization.localizedString(name)
++        return recommended ? AppLocalization.format("%@ (Recommended)", localized) : localized
 +    }
 +
 +    private func localizedSize(_ size: String) -> String {
@@ -4953,30 +5090,47 @@ index 8b6f69fb73e9adbd2779b550386901640226fa6b..bb9c51b62c78ce1e3fa2a5efe80ed4b7
                      isModelStorageDialogPresented = true
                  }
 diff --git a/Voxt/Voxt/Settings/Onboarding/OnboardingGuideView.swift b/Voxt/Voxt/Settings/Onboarding/OnboardingGuideView.swift
-index acfc7825d4e475954d7c6f06156a74ae3a7a9940..4b72ac660e39145bd8c50da134d5019c8d76f097 100644
+index acfc7825d4e475954d7c6f06156a74ae3a7a9940..409f92b1e7f024caac65a74c1b97bb508464bb73 100644
 --- a/Voxt/Voxt/Settings/Onboarding/OnboardingGuideView.swift
 +++ b/Voxt/Voxt/Settings/Onboarding/OnboardingGuideView.swift
-@@ -77,15 +77,16 @@ struct OnboardingGuideView: View {
+@@ -77,16 +77,26 @@ struct OnboardingGuideView: View {
      static let microphoneRequiredSignalFrames = 2
      static let microphoneStartupWatchdogDelay: Duration = .milliseconds(1200)
      static let collapsedModelListLimit = 3
-+    // Voxt Fast: recommend the checkpoints the bundled fast engines run.
-     static let preferredLocalASRRepos = [
-+        "mlx-community/Qwen3-ASR-1.7B-6bit",
-         "mlx-community/Qwen3-ASR-0.6B-4bit",
+-    static let preferredLocalASRRepos = [
+-        "mlx-community/Qwen3-ASR-0.6B-4bit",
 -        "mlx-community/Qwen3-ASR-1.7B-8bit",
-         "OpenMOSS-Team/MOSS-Transcribe-Diarize",
-         "mlx-community/whisper-large-v3-turbo"
-     ]
-     static let preferredLocalLLMRepos = [
+-        "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+-        "mlx-community/whisper-large-v3-turbo"
+-    ]
+-    static let preferredLocalLLMRepos = [
 -        "mlx-community/gemma-4-e2b-it-4bit",
 -        "mlx-community/Qwen3.5-4B-OptiQ-4bit"
-+        "mlx-community/Qwen3.5-4B-OptiQ-4bit",
-+        "mlx-community/gemma-4-e2b-it-4bit"
-     ]
+-    ]
++    // Voxt Fast: recommend the checkpoints the bundled fast engines run, the pair recommended
++    // for this Mac's memory first.
++    static var preferredLocalASRRepos: [String] {
++        recommendedFirst(VoxtFastProfile.recommendedASRModelRepo, in: [
++            VoxtFastProfile.standardASRModelRepo,
++            VoxtFastProfile.lightASRModelRepo,
++            "OpenMOSS-Team/MOSS-Transcribe-Diarize",
++            "mlx-community/whisper-large-v3-turbo"
++        ])
++    }
++    static var preferredLocalLLMRepos: [String] {
++        recommendedFirst(VoxtFastProfile.recommendedLLMModelRepo, in: [
++            VoxtFastProfile.standardLLMModelRepo,
++            VoxtFastProfile.lightLLMModelRepo,
++            "mlx-community/gemma-4-e2b-it-4bit"
++        ])
++    }
++    private static func recommendedFirst(_ repo: String, in repos: [String]) -> [String] {
++        [repo] + repos.filter { $0 != repo }
++    }
      static let preferredRemoteASRProviders: [RemoteASRProvider] = [
          .doubaoASR,
-@@ -212,7 +213,8 @@ struct OnboardingGuideView: View {
+         .aliyunBailianASR,
+@@ -212,7 +222,8 @@ struct OnboardingGuideView: View {
              refreshLocalizedGuideSamples()
              reloadFeatureSettings()
              if !hasLoadedSettings {
@@ -5009,14 +5163,16 @@ index 8cfaaab5d56b5bd572b178402959c6a16ed2912d..cfd04331eea889f08f7c444ecec7e126
                  },
                  selectedTitle: selectedRemoteLLMProvider.title,
 diff --git a/Voxt/Voxt/Transcription/MLXModelManager.swift b/Voxt/Voxt/Transcription/MLXModelManager.swift
-index 92691f9167e7e2af9b9f9143e44145b9f9f92fb3..928f67744ef46f7bc3eb2561d34531ec9ac13f91 100644
+index 92691f9167e7e2af9b9f9143e44145b9f9f92fb3..991e7a378594b304f9fcbd28b4232e5f9dfed511 100644
 --- a/Voxt/Voxt/Transcription/MLXModelManager.swift
 +++ b/Voxt/Voxt/Transcription/MLXModelManager.swift
-@@ -20,7 +20,7 @@ class MLXModelManager: ObservableObject {
+@@ -19,8 +19,8 @@ class MLXModelManager: ObservableObject {
+ 
      typealias ModelOption = MLXModelCatalog.Option
  
-     nonisolated static let defaultModelRepo = MLXModelCatalog.defaultModelRepo
+-    nonisolated static let defaultModelRepo = MLXModelCatalog.defaultModelRepo
 -    nonisolated static let availableModels = MLXModelCatalog.availableModels
++    nonisolated static var defaultModelRepo: String { MLXModelCatalog.defaultModelRepo }
 +    nonisolated static var availableModels: [ModelOption] { MLXModelCatalog.availableModels }
      nonisolated static let supportedModels = MLXModelCatalog.supportedModels
  
@@ -5047,20 +5203,23 @@ index 92691f9167e7e2af9b9f9143e44145b9f9f92fb3..928f67744ef46f7bc3eb2561d34531ec
          let installation = try await refreshInstallation(repo: repo)
          if let validDirectory = installation.directory {
 diff --git a/Voxt/Voxt/Transcription/MLXModelSupport.swift b/Voxt/Voxt/Transcription/MLXModelSupport.swift
-index aa1e55c8e04c9cc460013ef27798bf32b0455264..8db2d4ca9cae2d4502cf1dfe6824ca90b354c7bc 100644
+index aa1e55c8e04c9cc460013ef27798bf32b0455264..762f10b9197868e3fd3208528fb74d2e453c6194 100644
 --- a/Voxt/Voxt/Transcription/MLXModelSupport.swift
 +++ b/Voxt/Voxt/Transcription/MLXModelSupport.swift
-@@ -199,7 +199,8 @@ struct MLXModelCatalog {
+@@ -199,7 +199,11 @@ struct MLXModelCatalog {
          let tagKeys: [String]
      }
  
 -    nonisolated static let defaultModelRepo = "mlx-community/Qwen3-ASR-0.6B-4bit"
-+    // Voxt Fast: the bundled fast engine runs this checkpoint (upstream default: Qwen3-ASR-0.6B-4bit).
-+    nonisolated static let defaultModelRepo = "mlx-community/Qwen3-ASR-1.7B-6bit"
++    // Voxt Fast: the checkpoint recommended for this Mac's memory, which the bundled fast engine
++    // runs (upstream default: Qwen3-ASR-0.6B-4bit).
++    nonisolated static var defaultModelRepo: String {
++        VoxtFastProfile.isActive ? VoxtFastProfile.recommendedASRModelRepo : VoxtFastProfile.standardASRModelRepo
++    }
  
      nonisolated private static let whisperLanguageCodes: Set<String> = [
          "af", "am", "ar", "as", "az", "be", "bg", "bn", "bo", "br", "bs", "ca", "cs", "cy",
-@@ -323,7 +324,13 @@ struct MLXModelCatalog {
+@@ -323,7 +327,13 @@ struct MLXModelCatalog {
          )
      ]
  
@@ -5075,7 +5234,7 @@ index aa1e55c8e04c9cc460013ef27798bf32b0455264..8db2d4ca9cae2d4502cf1dfe6824ca90
      nonisolated static let supportedModels: [Option] = allModels
  
      nonisolated private static let capabilitiesByRepo: [String: MLXASRModelCapability] = {
-@@ -515,8 +522,11 @@ struct MLXModelCatalog {
+@@ -515,8 +525,11 @@ struct MLXModelCatalog {
          return availableModels.contains { $0.id == canonicalRepo }
      }
  
@@ -5106,7 +5265,7 @@ index 382d79374a715f6dc287d279516aa98fb82dcb83..79eb6de0d8319752f1266d8b63a442eb
  </dict>
  </plist>
 diff --git a/Voxt/Voxt/en.lproj/Localizable.strings b/Voxt/Voxt/en.lproj/Localizable.strings
-index 4e66b276125941d8337b9415da9d121b7bbd300e..92a2f19d08d9447a754170acc9e3f9774fcd1485 100644
+index 4e66b276125941d8337b9415da9d121b7bbd300e..d4df55db65d33f76f61240fa2c311f1ddeef2fc0 100644
 --- a/Voxt/Voxt/en.lproj/Localizable.strings
 +++ b/Voxt/Voxt/en.lproj/Localizable.strings
 @@ -2185,6 +2185,7 @@
@@ -5125,7 +5284,7 @@ index 4e66b276125941d8337b9415da9d121b7bbd300e..92a2f19d08d9447a754170acc9e3f977
  "Selections are applied when you continue. Other feature settings stay unchanged." = "Selections are applied when you continue. Other feature settings stay unchanged.";
  "Private and offline after download. Only a speech model is required." = "Private and offline after download. Only a speech model is required.";
  "Requires internet and your provider credentials. Audio is sent to your chosen provider." = "Requires internet and your provider credentials. Audio is sent to your chosen provider.";
-@@ -2382,3 +2384,146 @@
+@@ -2382,3 +2384,149 @@
  "API Format" = "API Format";
  
  "Automatic keeps OpenAI on Responses and respects explicit Chat Completions URLs for custom endpoints." = "Automatic keeps OpenAI on Responses and respects explicit Chat Completions URLs for custom endpoints.";
@@ -5221,7 +5380,7 @@ index 4e66b276125941d8337b9415da9d121b7bbd300e..92a2f19d08d9447a754170acc9e3f977
 +"In use" = "In use";
 +"Keep history" = "Keep history";
 +"Loading" = "Loading";
-+"Local Qwen3.5-4B removes fillers and adds punctuation. Your text stays on this Mac." = "Local Qwen3.5-4B removes fillers and adds punctuation. Your text stays on this Mac.";
++"Local %@ removes fillers and adds punctuation. Your text stays on this Mac." = "Local %@ removes fillers and adds punctuation. Your text stays on this Mac.";
 +"Model error: %@" = "Model error: %@";
 +"Models stay on this Mac. Download once, then use them offline." = "Models stay on this Mac. Download once, then use them offline.";
 +"No microphones connected" = "No microphones connected";
@@ -5234,8 +5393,12 @@ index 4e66b276125941d8337b9415da9d121b7bbd300e..92a2f19d08d9447a754170acc9e3f977
 +"Press to toggle" = "Press to toggle";
 +"Preview sound" = "Preview sound";
 +"Qwen3-ASR 0.6B" = "Qwen3-ASR 0.6B";
-+"Qwen3-ASR 1.7B (Recommended)" = "Qwen3-ASR 1.7B (Recommended)";
 +"Qwen3.5-4B" = "Qwen3.5-4B";
++"Qwen3-ASR 1.7B" = "Qwen3-ASR 1.7B";
++"Qwen3.5-2B" = "Qwen3.5-2B";
++"Text Cleanup · More accurate · %@" = "Text Cleanup · More accurate · %@";
++"Text Cleanup · Faster, less memory · %@" = "Text Cleanup · Faster, less memory · %@";
++"Models stay on this Mac. Download once, then use them offline. This Mac has %d GB of memory, so the lighter models are recommended." = "Models stay on this Mac. Download once, then use them offline. This Mac has %d GB of memory, so the lighter models are recommended.";
 +"Recognition language" = "Recognition language";
 +"Recording with a Bluetooth headset switches it to lower-quality call audio." = "Recording with a Bluetooth headset switches it to lower-quality call audio.";
 +"Remove fillers while keeping your own words." = "Remove fillers while keeping your own words.";
@@ -5246,7 +5409,6 @@ index 4e66b276125941d8337b9415da9d121b7bbd300e..92a2f19d08d9447a754170acc9e3f977
 +"Screen bottom" = "Screen bottom";
 +"Screen top" = "Screen top";
 +"Text Cleanup" = "Text Cleanup";
-+"Text Cleanup · %@" = "Text Cleanup · %@";
 +"This build always saves dictation history on this Mac." = "This build always saves dictation history on this Mac.";
 +"Trigger behavior" = "Trigger behavior";
 +"Unable to delete model" = "Unable to delete model";
@@ -5273,7 +5435,7 @@ index 4e66b276125941d8337b9415da9d121b7bbd300e..92a2f19d08d9447a754170acc9e3f977
 +"Open Login Items" = "Open Login Items";
 +"Approval required. Allow Voxt in Login Items to launch at login." = "Approval required. Allow Voxt in Login Items to launch at login.";
 diff --git a/Voxt/Voxt/ja.lproj/Localizable.strings b/Voxt/Voxt/ja.lproj/Localizable.strings
-index 936b22054bc56c55f755586039213073c1064928..69be73235abef5fe53e2ee49963b618f79970e30 100644
+index 936b22054bc56c55f755586039213073c1064928..38f776ba2e97df989e914fad1b2cc89273a8790b 100644
 --- a/Voxt/Voxt/ja.lproj/Localizable.strings
 +++ b/Voxt/Voxt/ja.lproj/Localizable.strings
 @@ -2179,6 +2179,7 @@
@@ -5292,7 +5454,7 @@ index 936b22054bc56c55f755586039213073c1064928..69be73235abef5fe53e2ee49963b618f
  "Selections are applied when you continue. Other feature settings stay unchanged." = "選択は「続ける」で適用されます。他の機能の設定は変更されません。";
  "Private and offline after download. Only a speech model is required." = "ダウンロード後はオフラインで使えます。音声モデルだけで始められます。";
  "Requires internet and your provider credentials. Audio is sent to your chosen provider." = "ネット接続と認証情報が必要です。音声は選択したサービスに送信されます。";
-@@ -2376,3 +2378,146 @@
+@@ -2376,3 +2378,149 @@
  "API Format" = "API 形式";
  
  "Automatic keeps OpenAI on Responses and respects explicit Chat Completions URLs for custom endpoints." = "自動では OpenAI に Responses を使用し、カスタムエンドポイントに明示した Chat Completions URL を維持します。";
@@ -5388,7 +5550,7 @@ index 936b22054bc56c55f755586039213073c1064928..69be73235abef5fe53e2ee49963b618f
 +"In use" = "使用中";
 +"Keep history" = "履歴の保存期間";
 +"Loading" = "読み込み中";
-+"Local Qwen3.5-4B removes fillers and adds punctuation. Your text stays on this Mac." = "この Mac の Qwen3.5-4B が口癖を除き、句読点を補います。文章は外部に送信されません。";
++"Local %@ removes fillers and adds punctuation. Your text stays on this Mac." = "この Mac の %@ が口癖を除き、句読点を補います。文章は外部に送信されません。";
 +"Model error: %@" = "モデルエラー：%@";
 +"Models stay on this Mac. Download once, then use them offline." = "モデルはこの Mac に保存され、一度ダウンロードすればオフラインで使えます。";
 +"No microphones connected" = "マイクが接続されていません";
@@ -5401,8 +5563,12 @@ index 936b22054bc56c55f755586039213073c1064928..69be73235abef5fe53e2ee49963b618f
 +"Press to toggle" = "押すたびに開始・終了";
 +"Preview sound" = "通知音を試聴";
 +"Qwen3-ASR 0.6B" = "Qwen3-ASR 0.6B";
-+"Qwen3-ASR 1.7B (Recommended)" = "Qwen3-ASR 1.7B（推奨）";
 +"Qwen3.5-4B" = "Qwen3.5-4B";
++"Qwen3-ASR 1.7B" = "Qwen3-ASR 1.7B";
++"Qwen3.5-2B" = "Qwen3.5-2B";
++"Text Cleanup · More accurate · %@" = "文章の整形 · 高精度 · %@";
++"Text Cleanup · Faster, less memory · %@" = "文章の整形 · 高速・省メモリ · %@";
++"Models stay on this Mac. Download once, then use them offline. This Mac has %d GB of memory, so the lighter models are recommended." = "モデルはこの Mac に保存され、一度ダウンロードすればオフラインで使えます。この Mac のメモリは %d GB のため、省メモリのモデルをおすすめします。";
 +"Recognition language" = "認識言語";
 +"Recording with a Bluetooth headset switches it to lower-quality call audio." = "Bluetooth ヘッドセットで録音すると、音質の低い通話モードに切り替わります。";
 +"Remove fillers while keeping your own words." = "自分らしい言葉を残し、口癖を取り除きます。";
@@ -5413,7 +5579,6 @@ index 936b22054bc56c55f755586039213073c1064928..69be73235abef5fe53e2ee49963b618f
 +"Screen bottom" = "画面下部";
 +"Screen top" = "画面上部";
 +"Text Cleanup" = "文章の整形";
-+"Text Cleanup · %@" = "文章の整形 · %@";
 +"This build always saves dictation history on this Mac." = "このバージョンでは音声入力の履歴が常にこの Mac に保存されます。";
 +"Trigger behavior" = "操作方法";
 +"Unable to delete model" = "モデルを削除できません";
@@ -5440,7 +5605,7 @@ index 936b22054bc56c55f755586039213073c1064928..69be73235abef5fe53e2ee49963b618f
 +"Open Login Items" = "ログイン項目を開く";
 +"Approval required. Allow Voxt in Login Items to launch at login." = "承認が必要です。ログイン時に起動するには、ログイン項目で Voxt を許可してください。";
 diff --git a/Voxt/Voxt/zh-Hans.lproj/Localizable.strings b/Voxt/Voxt/zh-Hans.lproj/Localizable.strings
-index 868795fa87952f8ba32c0e86b615bcf81fd3ed09..d5c6eb37064b66a177dbe5a31c380dd871b4a8c8 100644
+index 868795fa87952f8ba32c0e86b615bcf81fd3ed09..b171d620a12a3bbc035c2e498b7c121f9f2a0821 100644
 --- a/Voxt/Voxt/zh-Hans.lproj/Localizable.strings
 +++ b/Voxt/Voxt/zh-Hans.lproj/Localizable.strings
 @@ -2185,6 +2185,7 @@
@@ -5459,7 +5624,7 @@ index 868795fa87952f8ba32c0e86b615bcf81fd3ed09..d5c6eb37064b66a177dbe5a31c380dd8
  "Selections are applied when you continue. Other feature settings stay unchanged." = "点击继续后才会应用选择，不会覆盖其他功能的设置。";
  "Private and offline after download. Only a speech model is required." = "下载后可离线使用，语音留在本机。只需准备一个语音模型。";
  "Requires internet and your provider credentials. Audio is sent to your chosen provider." = "需要网络和服务凭据，音频将发送到你选择的服务商。";
-@@ -2382,3 +2384,146 @@
+@@ -2382,3 +2384,149 @@
  "API Format" = "API 格式";
  
  "Automatic keeps OpenAI on Responses and respects explicit Chat Completions URLs for custom endpoints." = "自动模式下，官方 OpenAI 使用 Responses；自定义端点按明确填写的 Chat Completions 地址调用。";
@@ -5555,7 +5720,7 @@ index 868795fa87952f8ba32c0e86b615bcf81fd3ed09..d5c6eb37064b66a177dbe5a31c380dd8
 +"In use" = "使用中";
 +"Keep history" = "保留时长";
 +"Loading" = "正在载入";
-+"Local Qwen3.5-4B removes fillers and adds punctuation. Your text stays on this Mac." = "用本机的 Qwen3.5-4B 去掉口头禅、补标点，文字不会离开这台 Mac。";
++"Local %@ removes fillers and adds punctuation. Your text stays on this Mac." = "用本机的 %@ 去掉口头禅、补标点，文字不会离开这台 Mac。";
 +"Model error: %@" = "模型出错：%@";
 +"Models stay on this Mac. Download once, then use them offline." = "模型保存在本机，下载一次后即可离线使用。";
 +"No microphones connected" = "未连接麦克风";
@@ -5568,8 +5733,12 @@ index 868795fa87952f8ba32c0e86b615bcf81fd3ed09..d5c6eb37064b66a177dbe5a31c380dd8
 +"Press to toggle" = "按一下开关";
 +"Preview sound" = "试听提示音";
 +"Qwen3-ASR 0.6B" = "Qwen3-ASR 0.6B";
-+"Qwen3-ASR 1.7B (Recommended)" = "Qwen3-ASR 1.7B（推荐）";
 +"Qwen3.5-4B" = "Qwen3.5-4B";
++"Qwen3-ASR 1.7B" = "Qwen3-ASR 1.7B";
++"Qwen3.5-2B" = "Qwen3.5-2B";
++"Text Cleanup · More accurate · %@" = "文字整理 · 更准确 · %@";
++"Text Cleanup · Faster, less memory · %@" = "文字整理 · 更快、更省内存 · %@";
++"Models stay on this Mac. Download once, then use them offline. This Mac has %d GB of memory, so the lighter models are recommended." = "模型保存在本机，下载一次后即可离线使用。这台 Mac 有 %d GB 内存，推荐使用更省内存的模型。";
 +"Recognition language" = "识别语言";
 +"Recording with a Bluetooth headset switches it to lower-quality call audio." = "蓝牙耳机录音时会切换到音质较低的通话模式。";
 +"Remove fillers while keeping your own words." = "去掉口头禅，保留你的表达。";
@@ -5580,7 +5749,6 @@ index 868795fa87952f8ba32c0e86b615bcf81fd3ed09..d5c6eb37064b66a177dbe5a31c380dd8
 +"Screen bottom" = "屏幕底部";
 +"Screen top" = "屏幕顶部";
 +"Text Cleanup" = "文字整理";
-+"Text Cleanup · %@" = "文字整理 · %@";
 +"This build always saves dictation history on this Mac." = "此版本始终在本机保存听写历史。";
 +"Trigger behavior" = "触发方式";
 +"Unable to delete model" = "无法删除模型";
@@ -5619,10 +5787,10 @@ index dafa51807f313dc8a4273363486d3f84603e2da8..87de0649f4eb764fc16ce40f17a151f3
  
      @MainActor
 diff --git a/Voxt/VoxtTests/FeatureModelCatalogBuilderTests.swift b/Voxt/VoxtTests/FeatureModelCatalogBuilderTests.swift
-index a285dee74d22a1b986da7217217ae5598945fcfc..6d106554d8384adae9b18a2b06f1db48e0d545c2 100644
+index a285dee74d22a1b986da7217217ae5598945fcfc..e37e5d5eabcbf711a9da29b2dc8beda83c6549c0 100644
 --- a/Voxt/VoxtTests/FeatureModelCatalogBuilderTests.swift
 +++ b/Voxt/VoxtTests/FeatureModelCatalogBuilderTests.swift
-@@ -536,6 +536,22 @@ final class FeatureModelCatalogBuilderTests: MLXModelManagerTestCase {
+@@ -536,6 +536,23 @@ final class FeatureModelCatalogBuilderTests: MLXModelManagerTestCase {
          XCTAssertEqual(qwenLLMGroup.badgeText, recommended)
      }
  
@@ -5637,8 +5805,9 @@ index a285dee74d22a1b986da7217217ae5598945fcfc..6d106554d8384adae9b18a2b06f1db48
 +        for sheet in [FeatureModelSelectorSheet.transcriptionASR, .translationASR, .rewriteASR, .meetingASR] {
 +            XCTAssertEqual(Set(builder.entries(for: sheet).map(\.selectionID)), [asr, smallASR], sheet.rawValue)
 +        }
++        let lightLLM = FeatureModelSelectionID.localLLM(VoxtFastProfile.lightLLMModelRepo)
 +        for sheet in [FeatureModelSelectorSheet.transcriptionLLM, .transcriptionNoteTitle, .rewriteLLM, .meetingSummary, .translationModel] {
-+            XCTAssertEqual(builder.entries(for: sheet).map(\.selectionID), [llm], sheet.rawValue)
++            XCTAssertEqual(Set(builder.entries(for: sheet).map(\.selectionID)), [llm, lightLLM], sheet.rawValue)
 +        }
 +    }
 +
@@ -5786,7 +5955,7 @@ index 16cbc8fd8ecd7c1601aeb24db3c41d5c4c154bdd..e131a1dfa2c79ee125885ad020f05f87
          XCTAssertEqual(
              MLXModelCatalog.canonicalModelRepo("mlx-community/Qwen3-ASR-0.6B-4bit"),
 diff --git a/Voxt/VoxtTests/ModelCatalogBuilderTests.swift b/Voxt/VoxtTests/ModelCatalogBuilderTests.swift
-index cb017393c4f309b4974ee8ce40b5d7223deffb69..6a4ef96adb9047500458cdc55d6f0162a349017b 100644
+index cb017393c4f309b4974ee8ce40b5d7223deffb69..ab543e265cee8590ca45fce20445a8d030571ca3 100644
 --- a/Voxt/VoxtTests/ModelCatalogBuilderTests.swift
 +++ b/Voxt/VoxtTests/ModelCatalogBuilderTests.swift
 @@ -550,6 +550,51 @@ final class ModelCatalogBuilderTests: XCTestCase {
@@ -5797,7 +5966,6 @@ index cb017393c4f309b4974ee8ce40b5d7223deffb69..6a4ef96adb9047500458cdc55d6f0162
 +        VoxtFastProfile.isActiveOverrideForTesting = true
 +        defer { VoxtFastProfile.isActiveOverrideForTesting = nil }
 +        let asrRepo = MLXModelCatalog.defaultModelRepo
-+        let llmRepo = CustomLLMModelCatalog.defaultModelRepo
 +        let installedHiddenLLM = "mlx-community/gemma-4-e2b-it-4bit"
 +        let pausedHiddenLLM = "mlx-community/Qwen3.5-9B-OptiQ-4bit"
 +        let builder = makeBuilder(
@@ -5824,7 +5992,8 @@ index cb017393c4f309b4974ee8ce40b5d7223deffb69..6a4ef96adb9047500458cdc55d6f0162
 +        XCTAssertFalse(llmEntries.contains { $0.id.hasPrefix("remote-llm:") })
 +        XCTAssertEqual(
 +            Set(llmEntries.filter { $0.id.hasPrefix("local-llm:") }.map(\.id)),
-+            ["local-llm:\(llmRepo)", "local-llm:\(installedHiddenLLM)", "local-llm:\(pausedHiddenLLM)"]
++            ["local-llm:\(VoxtFastProfile.standardLLMModelRepo)", "local-llm:\(VoxtFastProfile.lightLLMModelRepo)",
++             "local-llm:\(installedHiddenLLM)", "local-llm:\(pausedHiddenLLM)"]
 +        )
 +        let installedHidden = try XCTUnwrap(llmEntries.first { $0.id == "local-llm:\(installedHiddenLLM)" })
 +        XCTAssertEqual(installedHidden.primaryAction?.title, uninstall)
@@ -5843,10 +6012,10 @@ index cb017393c4f309b4974ee8ce40b5d7223deffb69..6a4ef96adb9047500458cdc55d6f0162
          remoteASRConfigurations: [String: RemoteProviderConfiguration] = [:],
 diff --git a/Voxt/VoxtTests/VoxtFastProfileTests.swift b/Voxt/VoxtTests/VoxtFastProfileTests.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..25a2e66b3930fa2a81aaabe214477534c924b840
+index 0000000000000000000000000000000000000000..1229d53137dc05bce3dc7fa4f2f9ddb28a2da17f
 --- /dev/null
 +++ b/Voxt/VoxtTests/VoxtFastProfileTests.swift
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,317 @@
 +// VoxtFastProfileTests.swift
 +// Covers the Voxt Fast model profile: catalogs, provider lists and selection normalization.
 +
@@ -5858,9 +6027,17 @@ index 0000000000000000000000000000000000000000..25a2e66b3930fa2a81aaabe214477534
 +    private let acceleratedASRRepo = "mlx-community/Qwen3-ASR-1.7B-6bit"
 +    private let acceleratedSmallASRRepo = "mlx-community/Qwen3-ASR-0.6B-4bit"
 +    private let acceleratedLLMRepo = "mlx-community/Qwen3.5-4B-OptiQ-4bit"
++    private let acceleratedLightLLMRepo = "mlx-community/Qwen3.5-2B-4bit"
++
++    override func setUp() {
++        super.setUp()
++        // The default models follow the Mac's memory; these tests run as a 48 GB Mac.
++        VoxtFastProfile.physicalMemoryOverrideForTesting = 48 << 30
++    }
 +
 +    override func tearDown() {
 +        VoxtFastProfile.isActiveOverrideForTesting = nil
++        VoxtFastProfile.physicalMemoryOverrideForTesting = nil
 +        super.tearDown()
 +    }
 +
@@ -5886,6 +6063,88 @@ index 0000000000000000000000000000000000000000..25a2e66b3930fa2a81aaabe214477534
 +        XCTAssertEqual(VoxtFastProfile.llmModelRepo, acceleratedLLMRepo)
 +    }
 +
++    func testRecommendedModelsFollowTheMacsMemory() {
++        VoxtFastProfile.isActiveOverrideForTesting = true
++        for gigabytes: UInt64 in [8, 16, 18] {
++            VoxtFastProfile.physicalMemoryOverrideForTesting = gigabytes << 30
++            XCTAssertTrue(VoxtFastProfile.recommendsLightModels, "\(gigabytes) GB")
++            XCTAssertEqual(MLXModelCatalog.defaultModelRepo, acceleratedSmallASRRepo, "\(gigabytes) GB")
++            XCTAssertEqual(MLXModelManager.defaultModelRepo, acceleratedSmallASRRepo, "\(gigabytes) GB")
++            XCTAssertEqual(CustomLLMModelCatalog.defaultModelRepo, acceleratedLightLLMRepo, "\(gigabytes) GB")
++            XCTAssertEqual(CustomLLMModelManager.defaultModelRepo, acceleratedLightLLMRepo, "\(gigabytes) GB")
++            XCTAssertEqual(VoxtFastProfile.physicalMemoryGB, Int(gigabytes))
++        }
++        for gigabytes: UInt64 in [24, 36, 48, 128] {
++            VoxtFastProfile.physicalMemoryOverrideForTesting = gigabytes << 30
++            XCTAssertFalse(VoxtFastProfile.recommendsLightModels, "\(gigabytes) GB")
++            XCTAssertEqual(MLXModelCatalog.defaultModelRepo, acceleratedASRRepo, "\(gigabytes) GB")
++            XCTAssertEqual(CustomLLMModelCatalog.defaultModelRepo, acceleratedLLMRepo, "\(gigabytes) GB")
++        }
++        // Outside the profile the defaults do not depend on memory.
++        VoxtFastProfile.isActiveOverrideForTesting = false
++        VoxtFastProfile.physicalMemoryOverrideForTesting = 16 << 30
++        XCTAssertEqual(MLXModelCatalog.defaultModelRepo, acceleratedASRRepo)
++        XCTAssertEqual(CustomLLMModelCatalog.defaultModelRepo, acceleratedLLMRepo)
++    }
++
++    func testBothAcceleratedLLMsRunOnTheFastEngine() {
++        XCTAssertEqual(FastLLMEngine.supportedRepos, [acceleratedLLMRepo, acceleratedLightLLMRepo])
++        XCTAssertFalse(FastLLMEngine.supportedRepos.contains("mlx-community/gemma-4-e2b-it-4bit"))
++    }
++
++    func testLowMemoryFreshInstallDefaultsToTheLightModels() throws {
++        VoxtFastProfile.isActiveOverrideForTesting = true
++        VoxtFastProfile.physicalMemoryOverrideForTesting = 16 << 30
++        try withEphemeralDefaults { defaults in
++            VoxtFastProfile.sanitizeStoredSelections(defaults: defaults)
++            XCTAssertNil(defaults.string(forKey: AppPreferenceKey.mlxModelRepo))
++            FeatureSettingsStore.migrateIfNeeded(defaults: defaults)
++            let settings = FeatureSettingsStore.load(defaults: defaults)
++
++            XCTAssertEqual(settings.transcription.asrSelectionID, .mlx(acceleratedSmallASRRepo))
++            XCTAssertEqual(settings.transcription.llmSelectionID, .localLLM(acceleratedLightLLMRepo))
++            XCTAssertEqual(settings.translation.modelSelectionID, .localLLM(acceleratedLightLLMRepo))
++        }
++    }
++
++    func testExistingInstallKeepsItsModelsWhenTheRecommendationChanges() throws {
++        VoxtFastProfile.isActiveOverrideForTesting = true
++        try withEphemeralDefaults { defaults in
++            // Set up on a build whose defaults were the standard pair.
++            VoxtFastProfile.physicalMemoryOverrideForTesting = 48 << 30
++            FeatureSettingsStore.migrateIfNeeded(defaults: defaults)
++            defaults.removeObject(forKey: AppPreferenceKey.mlxModelRepo)
++            defaults.removeObject(forKey: AppPreferenceKey.customLLMModelRepo)
++
++            // The same install on a Mac where the lighter pair is now recommended.
++            VoxtFastProfile.physicalMemoryOverrideForTesting = 16 << 30
++            VoxtFastProfile.sanitizeStoredSelections(defaults: defaults)
++            FeatureSettingsStore.migrateIfNeeded(defaults: defaults)
++            let settings = FeatureSettingsStore.load(defaults: defaults)
++
++            XCTAssertEqual(settings.transcription.asrSelectionID, .mlx(acceleratedASRRepo))
++            XCTAssertEqual(settings.transcription.llmSelectionID, .localLLM(acceleratedLLMRepo))
++            XCTAssertEqual(defaults.string(forKey: AppPreferenceKey.mlxModelRepo), acceleratedASRRepo)
++            XCTAssertEqual(defaults.string(forKey: AppPreferenceKey.customLLMModelRepo), acceleratedLLMRepo)
++        }
++    }
++
++    func testTheLightLLMStaysSelectedOnALargeMac() throws {
++        VoxtFastProfile.isActiveOverrideForTesting = true
++        try withEphemeralDefaults { defaults in
++            FeatureSettingsStore.migrateIfNeeded(defaults: defaults)
++            FeatureSettingsStore.update(defaults: defaults) {
++                $0.transcription.llmSelectionID = .localLLM(acceleratedLightLLMRepo)
++                $0.transcription.asrSelectionID = .mlx(acceleratedSmallASRRepo)
++            }
++            VoxtFastProfile.sanitizeStoredSelections(defaults: defaults)
++            let settings = FeatureSettingsStore.load(defaults: defaults)
++
++            XCTAssertEqual(settings.transcription.llmSelectionID, .localLLM(acceleratedLightLLMRepo))
++            XCTAssertEqual(settings.transcription.asrSelectionID, .mlx(acceleratedSmallASRRepo))
++        }
++    }
++
 +    func testUnitTestHostRunsWithTheProfileInactive() {
 +        XCTAssertFalse(VoxtFastProfile.isActive)
 +    }
@@ -5906,8 +6165,8 @@ index 0000000000000000000000000000000000000000..25a2e66b3930fa2a81aaabe214477534
 +
 +        XCTAssertEqual(MLXModelCatalog.availableModels.map(\.id), [acceleratedSmallASRRepo, acceleratedASRRepo])
 +        XCTAssertEqual(MLXModelManager.availableModels.map(\.id), [acceleratedSmallASRRepo, acceleratedASRRepo])
-+        XCTAssertEqual(CustomLLMModelCatalog.availableModels.map(\.id), [acceleratedLLMRepo])
-+        XCTAssertEqual(CustomLLMModelManager.availableModels.map(\.id), [acceleratedLLMRepo])
++        XCTAssertEqual(CustomLLMModelCatalog.availableModels.map(\.id), [acceleratedLightLLMRepo, acceleratedLLMRepo])
++        XCTAssertEqual(CustomLLMModelManager.availableModels.map(\.id), [acceleratedLightLLMRepo, acceleratedLLMRepo])
 +        XCTAssertTrue(GGUFTranslationModelCatalog.availableModels.isEmpty)
 +        XCTAssertTrue(RemoteASRProvider.visibleCases.isEmpty)
 +        XCTAssertTrue(RemoteLLMProvider.visibleCases.isEmpty)
@@ -5932,15 +6191,21 @@ index 0000000000000000000000000000000000000000..25a2e66b3930fa2a81aaabe214477534
 +        let hiddenLLM = "mlx-community/gemma-4-e2b-it-4bit"
 +        let retiredLLM = "mlx-community/gemma-2-2b-it-4bit"
 +
-+        XCTAssertEqual(MLXModelCatalog.displayModels(includingInstalled: []).map(\.id), [acceleratedASRRepo])
++        XCTAssertEqual(
++            Set(MLXModelCatalog.displayModels(includingInstalled: []).map(\.id)),
++            [acceleratedASRRepo, acceleratedSmallASRRepo]
++        )
 +        XCTAssertEqual(
 +            Set(MLXModelCatalog.displayModels(includingInstalled: [hiddenASR, retiredASR]).map(\.id)),
-+            [acceleratedASRRepo, hiddenASR]
++            [acceleratedASRRepo, acceleratedSmallASRRepo, hiddenASR]
 +        )
-+        XCTAssertEqual(CustomLLMModelCatalog.displayModels(includingInstalled: []).map(\.id), [acceleratedLLMRepo])
++        XCTAssertEqual(
++            Set(CustomLLMModelCatalog.displayModels(includingInstalled: []).map(\.id)),
++            [acceleratedLLMRepo, acceleratedLightLLMRepo]
++        )
 +        XCTAssertEqual(
 +            Set(CustomLLMModelCatalog.displayModels(includingInstalled: [hiddenLLM, retiredLLM]).map(\.id)),
-+            [acceleratedLLMRepo, hiddenLLM]
++            [acceleratedLLMRepo, acceleratedLightLLMRepo, hiddenLLM]
 +        )
 +        XCTAssertTrue(GGUFTranslationModelCatalog.displayModels(includingInstalled: []).isEmpty)
 +        XCTAssertEqual(
