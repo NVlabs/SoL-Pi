@@ -17,8 +17,8 @@
 # All work happens in main(), called on the last line, so a partly downloaded script does nothing.
 set -euo pipefail
 
-release="voxt-fast-v0.3.0"
-dmg_sha256="ef771d476df9f480ffcb764fb9a09d23401ccfcedbc6f8350692b865d491d4e8"
+release="voxt-fast-v0.4.0"
+dmg_sha256="d98519c6bc834990c37530ecb26e2778a1d3f6847cf3b24914515aa05b4a47e1"
 dmg_url="https://github.com/NVlabs/SoL-Pi/releases/download/$release/Voxt-Fast.dmg"
 app_name="Voxt Fast.app"
 bundle_id="com.nvidia.sol-pi.voxt.fast"
