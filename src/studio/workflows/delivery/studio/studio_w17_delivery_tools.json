@@ -1,0 +1,172 @@
+{
+ "schema": "studio-tools-1",
+ "task_id": "w17_a_manual",
+ "server": "studio",
+ "tools": [
+  {
+   "name": "chain_start",
+   "description": "Link the chain and build it once. `build` is your rebuild script (default outputs/make.sh); a starter\n    (every inputs/*.svg exported by Inkscape as a plain SVG into outputs/, every outputs/*.typ compiled by Typst) is\n    written only if it does not exist. Returns ONE sheet: up to 12 PDF pages and SVGs in outputs/ (use look for more)\n    as Inkscape renders them, plus <= 10 facts (pages/size, fonts and whether embedded, raster images, vector figure\n    regions and the fonts of the text inside them, text off the page or overlapping, header/footer per page, SVG font\n    families Typst cannot resolve, freshness). Afterwards any change to inputs/, the build script or outputs/ sources\n    (*.py *.sh *.typ *.json *.csv *.yml *.toml), by any tool, re-runs the build at the next Studio call.",
+   "inputSchema": {
+    "properties": {
+     "build": {
+      "default": "outputs/make.sh",
+      "title": "Build",
+      "type": "string"
+     }
+    },
+    "title": "chain_startArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "look",
+   "description": "Re-sync (re-run the build if any chain file changed) and return the sheet. view: all | pdf | svg. Sheets show 12 items at a time. Use all:2, pdf:2 or svg:2 for the second sheet.",
+   "inputSchema": {
+    "properties": {
+     "view": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "View"
+     }
+    },
+    "title": "lookArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "page",
+   "description": "One PDF page (after syncing the chain) at 2x: vector figure regions outlined in blue, text leaving the page or\n    overlapping other text outlined in red; plus every text line with its font, size and position. n starts at 1;\n    pdf: path relative to the workspace (default: the first PDF in outputs/).",
+   "inputSchema": {
+    "properties": {
+     "n": {
+      "title": "N",
+      "type": "integer"
+     },
+     "pdf": {
+      "default": "",
+      "title": "Pdf",
+      "type": "string"
+     }
+    },
+    "required": [
+     "n"
+    ],
+    "title": "pageArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "svg",
+   "description": "Inkscape document report of one SVG in the workspace (e.g. inputs/assembly.svg or outputs/figure.svg; after\n    syncing the chain): page size and viewBox, layers (label, id, visible), objects extending beyond the page, the\n    drawing's bounding box, every font-family and how Inkscape (fontconfig) and Typst resolve it; plus its Inkscape\n    rendering.",
+   "inputSchema": {
+    "properties": {
+     "file": {
+      "title": "File",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ],
+    "title": "svgArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "workbook_check",
+   "description": "Inspect an .xlsx workbook without modifying it (optional helper; read-only).\n- file: path of the .xlsx relative to the workspace (required).\n- file only: overview - every sheet with its used range, cell and formula counts, stored error values, the formula\n  cells grouped into ranges with one formula each (e.g. [\"D2:D40\", \"=B2*C2\"]), and defined names.\n- cells: cell references or small ranges, e.g. \"Sheet1!B2\", \"'My sheet'!A1:C5\", \"B2\" (= first sheet); at most 200\n  cells. Returns each cell's formula and the value stored in the file by the program that saved it (not recalculated).\n- recalc: true - LibreOffice opens a temporary copy, recalculates every formula and saves it; returns the requested\n  cells with recalculated values (\"stored\" = a different value saved in the file), every error cell (#DIV/0!, #REF!,\n  #NAME?, ...) and the formula cells whose recalculated value differs from the stored one.\n- set: {\"Sheet1!B2\": 5, \"Sheet1!C2\": \"=B2*2\", ...} - first change these cells on the temporary copy (a number,\n  true/false, text, \"=formula\", or null to clear), then recalculate as with recalc; for checking how formulas respond\n  to inputs. The file itself is never changed.\nResult: one line of compact JSON with \"ok\": true, or \"ok\": false and \"error\".",
+   "inputSchema": {
+    "properties": {
+     "file": {
+      "title": "File",
+      "type": "string"
+     },
+     "cells": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Cells"
+     },
+     "set": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Set"
+     },
+     "recalc": {
+      "default": false,
+      "title": "Recalc",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "file"
+    ],
+    "title": "workbook_checkArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "delivery_check",
+   "description": "Run several read-only checks on delivered files in ONE call (optional helper). Files are checked as they are\nnow: nothing is modified and no build is run.\nchecks: list of {\"id\": short name (optional; default c1, c2, ...), \"file\": workspace-relative path, + options}:\n- .xlsx  (same engine as workbook_check) \"cells\": [\"Sheet1!B2\", \"Sheet1!A1:C3\"] -> formula and stored value;\n  \"recalc\": true -> LibreOffice recalculates a temporary copy (also lists error cells); \"set\": {\"Sheet1!B2\": 5}\n  -> what-if edits on the temporary copy, then recalc. File only: sheet overview.\n- .pdf   always page count, page size, title; \"find\": [\"text\", ...] -> pages containing each text (case and spacing\n  ignored); \"match\": \"regex\" -> matches (group 1 if any) with page; \"pages\": [1, 2] -> those pages' text.\n- .html/.htm  opened offline in headless Chromium (internet blocked, only workspace files load). \"actions\": steps done\n  in order like a user, on the first element matching a CSS/Playwright selector (e.g. \"#id\", \"button:visible\",\n  \"text=Next\"): {\"click\": sel}, {\"fill\": sel,\n  \"value\": \"...\"}, {\"select\": sel, \"value\": \"...\"}, {\"check\": sel}, {\"uncheck\": sel}, {\"press\": sel, \"key\": \"Enter\"},\n  {\"hover\": sel}, {\"wait\": ms}; \"read\": [sel, ...] -> after the actions: count, visible count and the text (form\n  fields: value) of the first matches. Title, script errors, missing local files and blocked requests always listed.\nequal (optional): groups of \"id:key\" references that should hold the same value, e.g.\n  [[\"c1:Sheet1!B2\", \"c2:match\", \"c3:#total\"]]. key: a cell (xlsx), match / match.N / pages / title (pdf), a read\n  selector / title (html). Compared as numbers when all parse as numbers ($ , % and spaces ignored; to the precision\n  shown in text), else as text with spacing normalised. A reference that has no value gives error unresolved.\nResult: compact JSON; per check: id, file, sha256, backend, status ok|error (error: {type, message}) and the values.\nError types: missing_file, outside_workspace, unsupported_type, corrupt_file, bad_request, selector_not_found,\nnot_interactable, engine_error, timeout.",
+   "inputSchema": {
+    "properties": {
+     "checks": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "equal": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Equal"
+     }
+    },
+    "required": [
+     "checks"
+    ],
+    "title": "delivery_checkArguments",
+    "type": "object"
+   }
+  }
+ ]
+}

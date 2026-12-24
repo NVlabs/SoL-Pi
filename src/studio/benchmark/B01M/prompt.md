@@ -1,0 +1,1 @@
+You are working alone in this project folder. Read [brief.md](brief.md) and create the controller and the other deliverables it describes. Work autonomously until everything is complete and you have verified it yourself by actually running it in the simulator on the practice layouts; nobody can answer questions.

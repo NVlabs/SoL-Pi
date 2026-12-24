@@ -1,0 +1,205 @@
+{
+ "server": "sol-studio",
+ "version": "1.1.0",
+ "tools": [
+  {
+   "name": "blender",
+   "description": "Open a .blend or import glTF, run Python with bpy, and preview the scene in a persistent Blender 4.5 session. The open file reloads on disk changes only when there are no unsaved edits. Save or export explicitly to write scene files. Use look to render a time-labelled image with Workbench studio lighting and texture colours. Choose the scene camera, a named camera, or a JSON camera trajectory. The response includes printed output, errors, unsaved state, and available cameras.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "Python run in the resident session; empty string = no code."
+     },
+     "file": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Workspace path of a .blend to open or a .glb/.gltf to import; null keeps the session scene."
+     },
+     "look": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "Render one image: {\"times\": [...], \"camera\": \"<camera name or workspace JSON camera trajectory>\", \"size\": [w, h]}; null = no image.",
+      "properties": {
+       "times": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 1,
+        "maxItems": 8,
+        "description": "Times in seconds (1-8 values)."
+       },
+       "camera": {
+        "type": "string",
+        "minLength": 1
+       },
+       "size": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 16,
+         "maximum": 1920
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[width, height] in pixels."
+       }
+      },
+      "required": [
+       "times"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "web",
+   "description": "Preview a workspace HTML page in persistent headless Chromium served over local HTTP. HTML reloads when requested local resources, the path, or the viewport change. Wait for a JavaScript condition or evaluate an expression before capturing. Use look=true for a screenshot, or request times to call the page's window.renderAt(t, camera) and combine canvas frames into one time-labelled image. Console messages and page errors return as text.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Workspace-relative path to an HTML page."
+     },
+     "look": {
+      "type": [
+       "boolean",
+       "object"
+      ],
+      "description": "true = one screenshot; {\"times\": [...], \"camera\": \"<name>\", \"crop\": [x, y, w, h]} = time-labelled frames; false = no image.",
+      "properties": {
+       "times": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 1,
+        "maxItems": 16,
+        "description": "Times in seconds (1-16 values)."
+       },
+       "camera": {
+        "type": "string",
+        "minLength": 1
+       },
+       "crop": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4
+       }
+      },
+      "additionalProperties": false
+     },
+     "size": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "integer",
+       "minimum": 16,
+       "maximum": 1920
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[width, height] viewport / render size; null = default."
+     },
+     "wait_for": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "JS expression to wait for (html pages)."
+     },
+     "js": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "JS evaluated in the page before the look; its value is returned."
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "mujoco",
+   "description": "Load an MJCF model or Python simulation world and run Python in a persistent MuJoCo session. Model files reload when their folder changes. Use look to preview a fresh simulation at specified times without changing the resident state. A Python world starts from a fixed seed and uses its default input sequence; an MJCF model starts from reset or its first keyframe. Choose a named or free camera. The response includes a time-labelled image, contacts, warnings, and printed output.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Python run in the resident process after loading; null = no code."
+     },
+     "model": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Workspace path of an MJCF .xml, a world.py or its directory; null keeps the loaded model."
+     },
+     "look": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "{\"times\": [...], \"camera\": \"<name>\" or \"free\", \"size\": [w, h]}; null = no image.",
+      "properties": {
+       "times": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 1,
+        "maxItems": 16,
+        "description": "Simulated times in seconds (1-16 values, at most 60 s)."
+       },
+       "camera": {
+        "type": "string",
+        "minLength": 1
+       },
+       "size": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 16,
+         "maximum": 1920
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[width, height] in pixels."
+       }
+      },
+      "required": [
+       "times"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ ]
+}

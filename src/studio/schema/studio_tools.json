@@ -1,0 +1,205 @@
+{
+ "server": "sol-studio",
+ "version": "1.1.0",
+ "tools": [
+  {
+   "name": "blender",
+   "description": "Run Python (bpy) in ONE resident Blender 4.5 session that stays loaded between calls, and look at the result in the same call. `file` (a .blend, or a .glb/.gltf imported into an empty scene, path in the workspace) is opened first if it is not the session's file, or re-opened if it changed on disk and the session has no unsaved changes. `code` then runs in the session (bpy is imported; save with bpy.ops.wm.save_as_mainfile / export with bpy.ops.export_scene.gltf when you want files on disk). With look={\"times\": [seconds, ...], \"camera\": ..., \"size\": [w, h]} the same call renders the scene at those times and returns ONE time-labelled image, rendered with Workbench (studio light, texture colours). camera is the name of a camera object in the scene (time t s = frame_start + t x scene fps; omitted = the scene camera) or the workspace path of a camera_path.json (pose at t = its nearest frame). size defaults to the scene or camera_path resolution scaled to at most 960 px. Printed output, errors, the open file, its unsaved state and the scene's cameras return as text.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "Python run in the resident session; empty string = no code."
+     },
+     "file": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Workspace path of a .blend to open or a .glb/.gltf to import; null keeps the session scene."
+     },
+     "look": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "Render and return one image: {\"times\": [...], \"camera\": \"<camera object name or camera_path.json path>\", \"size\": [w, h]}; null = no image.",
+      "properties": {
+       "times": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 1,
+        "maxItems": 8,
+        "description": "Times in seconds (1-8 values)."
+       },
+       "camera": {
+        "type": "string",
+        "minLength": 1
+       },
+       "size": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 16,
+         "maximum": 1920
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[width, height] in pixels."
+       }
+      },
+      "required": [
+       "times"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "web",
+   "description": "Open a page of the workspace in ONE resident headless Chromium (WebGL through SwiftShader) served from the workspace over local HTTP, and look at it in the same call. `path` is relative to the workspace. An .html page stays loaded between calls and reloads when a requested local resource changes, appears or disappears, or when the path or size changes. A timeout resets the browser. `wait_for` (JS expression) is awaited and `js` is evaluated before the look (its value is returned). look=true returns one screenshot at size [w, h] (default 960x600); look={\"times\": [...], \"camera\": \"<name>\"} calls the page's window.renderAt(t, camera) for each time and returns the canvas frames as ONE time-labelled image (crop [x, y, w, h] cuts and enlarges a canvas region). Console messages and page errors return as text.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Workspace-relative path of an .html page."
+     },
+     "look": {
+      "type": [
+       "boolean",
+       "object"
+      ],
+      "description": "true = one screenshot; {\"times\": [...], \"camera\": \"<name>\", \"crop\": [x, y, w, h]} = time-labelled frames; false = no image.",
+      "properties": {
+       "times": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 1,
+        "maxItems": 16,
+        "description": "Times in seconds (1-16 values)."
+       },
+       "camera": {
+        "type": "string",
+        "minLength": 1
+       },
+       "crop": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4
+       }
+      },
+      "additionalProperties": false
+     },
+     "size": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "integer",
+       "minimum": 16,
+       "maximum": 1920
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[width, height] viewport / render size; null = default."
+     },
+     "wait_for": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "JS expression to wait for."
+     },
+     "js": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "JS evaluated in the page before the look; its value is returned."
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "mujoco",
+   "description": "Run MuJoCo in ONE resident Python process: `mujoco`, `np`, the current `model` (MjModel), `data` (MjData) and, for a world.py, `world` stay loaded between calls. `model` is the workspace path of an MJCF .xml, or of a world.py (or its directory; make_world(seed=0) is called); it is (re)loaded when that file or anything in its folder changed since the last call. `code` is Python run in that process after loading; printed output returns as text. With look={\"times\": [seconds, ...], \"camera\": \"<camera name>\" or \"free\", \"size\": [w, h]} the same call simulates a fresh copy to each time and returns ONE time-labelled image plus one text line per frame (time, contacts, warnings). For a world.py the fresh copy is a new make_world(seed=0) driven by its inputs/default.json (actions that are due are applied before each mj_step) and the default camera is the model's first camera; for an .xml it is the reset state (keyframe 0 if present) and the default camera is \"free\". An unknown camera name is an error; the camera used is echoed.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Python run in the resident process after loading; null = no code."
+     },
+     "model": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Workspace path of an MJCF .xml, a world.py or its directory; null keeps the loaded model."
+     },
+     "look": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "{\"times\": [...], \"camera\": \"<name>\" or \"free\", \"size\": [w, h]}; null = no image.",
+      "properties": {
+       "times": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 1,
+        "maxItems": 16,
+        "description": "Simulated times in seconds (1-16 values, at most 60 s)."
+       },
+       "camera": {
+        "type": "string",
+        "minLength": 1
+       },
+       "size": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 16,
+         "maximum": 1920
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[width, height] in pixels."
+       }
+      },
+      "required": [
+       "times"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ ]
+}

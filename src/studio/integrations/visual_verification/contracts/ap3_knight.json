@@ -1,0 +1,46 @@
+{
+ "artist": "inputs/art/knight.aseprite",
+ "artist_layers": [
+  "shadow",
+  "body",
+  "sword"
+ ],
+ "atlas_json": "outputs/game/atlas.json",
+ "atlas_png": "outputs/game/atlas.png",
+ "canvas": [
+  480,
+  270
+ ],
+ "case": "ap3_knight",
+ "density": 1,
+ "exporter": "outputs/export_atlas.sh",
+ "ground": "#5C8A3A",
+ "ground_from": 220,
+ "ground_line": 220,
+ "n_frames": 6,
+ "new_layer": {
+  "colour": "#3A86FF",
+  "min_px": 5,
+  "name": "plume",
+  "rows": [
+   0,
+   8
+  ]
+ },
+ "page": "outputs/game/index.html",
+ "scale": 3,
+ "sky": "#9BD4E4",
+ "sky_until": 220,
+ "source": "outputs/knight.aseprite",
+ "sprite": [
+  32,
+  32
+ ],
+ "tag": "slash",
+ "task_sha256": "adf341c36a356d901551c1c39cd6d38f15d63b9856bbb5cb63b90768addc332e",
+ "x": {
+  "kind": "fixed",
+  "text": "x(t) = 240",
+  "x": 240
+ }
+}

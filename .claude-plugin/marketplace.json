@@ -1,0 +1,13 @@
+{
+  "name": "sol-studio-marketplace",
+  "description": "Install the SoL-Studio plugin.",
+  "owner": {
+    "name": "NVIDIA"
+  },
+  "plugins": [
+    {
+      "name": "sol-studio",
+      "source": "./src/studio/plugin"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "sol-studio",
+  "version": "0.1.0",
+  "description": "Build with your skills. Many skills, one call.",
+  "author": {
+    "name": "NVIDIA"
+  },
+  "skills": "./skills/",
+  "mcpServers": {
+    "sol-studio": {
+      "command": "python3",
+      "args": [
+        "-I",
+        "./mcp_server.py"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "CODEX_HOME",
+        "CLAUDE_CONFIG_DIR",
+        "XDG_DATA_HOME",
+        "SOL_STUDIO_DATA",
+        "SOL_STUDIO_ENGINE_PYTHON",
+        "STUDIO_BLENDER",
+        "STUDIO_NODE",
+        "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH",
+        "MUJOCO_GL"
+      ],
+      "tool_timeout_sec": 360
+    }
+  },
+  "interface": {
+    "displayName": "SoL-Studio",
+    "shortDescription": "Build with your skills. Many skills, one call.",
+    "longDescription": "Link project skills in one repeatable build with a live preview.",
+    "developerName": "NVIDIA",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Build this project with my skills and show me a preview."
+    ],
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "logoDark": "./assets/logo-dark.svg",
+    "brandColor": "#5A8F00"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/NVlabs/SoL-Pi/tree/main/src/studio",
+  "repository": "https://github.com/NVlabs/SoL-Pi"
+}

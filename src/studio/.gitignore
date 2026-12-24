@@ -1,0 +1,23 @@
+.local/
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.studio/
+.DS_Store
+.env
+.env.*
+*.egg-info/
+dist/
+build/
+
+# The film example ships two authored inputs in the layout the renderer reads.
+!/examples/orrery/outputs/
+/examples/orrery/outputs/*
+!/examples/orrery/outputs/scene.mjs
+!/examples/orrery/outputs/score.py
+
+# The build skill is source, not output.
+!/plugin/skills/build/

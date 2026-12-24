@@ -1,0 +1,7 @@
+Here's a 15-second promo clip we made a while ago (inputs/reference.mp4, 1280x720, 30 fps, silent) and the storyboard we wrote for it (inputs/storyboard.txt). The original project files are lost. Please recreate it as a HyperFrames project so we can edit it again: it should look and move like the original, with the same text, captions and timing.
+
+Save the project in outputs/project/ and render outputs/final.mp4 with the same size, frame rate and duration. No audio needed. You don't need to check with me before rendering.
+
+We are on HyperFrames 0.9.94 (it is installed here), so please stick to that version rather than upgrading.
+
+HyperFrames 0.9.94 skill references — [hyperframes](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/hyperframes/SKILL.md) · [hyperframes-cli](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/hyperframes-cli/SKILL.md) · [hyperframes-registry](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/hyperframes-registry/SKILL.md) · [media-use](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/media-use/SKILL.md) · [reverse-any-video](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/reverse-any-video/SKILL.md) · [style-sampling](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/style-sampling/SKILL.md).

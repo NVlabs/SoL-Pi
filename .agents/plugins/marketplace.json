@@ -1,0 +1,20 @@
+{
+  "name": "sol-studio-marketplace",
+  "interface": {
+    "displayName": "SoL-Studio"
+  },
+  "plugins": [
+    {
+      "name": "sol-studio",
+      "source": {
+        "source": "local",
+        "path": "./src/studio/plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

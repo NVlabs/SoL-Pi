@@ -1,0 +1,47 @@
+{
+ "artist": "inputs/art/courier.aseprite",
+ "artist_layers": [
+  "shadow",
+  "body",
+  "bag"
+ ],
+ "atlas_json": "outputs/game/atlas.json",
+ "atlas_png": "outputs/game/atlas.png",
+ "canvas": [
+  480,
+  270
+ ],
+ "case": "ap1_courier",
+ "density": 1,
+ "exporter": "outputs/export_atlas.sh",
+ "ground": "#5C8A3A",
+ "ground_from": 220,
+ "ground_line": 220,
+ "n_frames": 6,
+ "new_layer": {
+  "colour": "#D7263D",
+  "min_px": 6,
+  "name": "scarf",
+  "rows": [
+   8,
+   18
+  ]
+ },
+ "page": "outputs/game/index.html",
+ "scale": 3,
+ "sky": "#9BD4E4",
+ "sky_until": 220,
+ "source": "outputs/courier.aseprite",
+ "sprite": [
+  32,
+  32
+ ],
+ "tag": "walk",
+ "task_sha256": "2fa13711993a1a7d764d53d7f929d6de1f648c8919b5bac3bdd819e42a218065",
+ "x": {
+  "kind": "walk",
+  "text": "x(t) = 90 + floor(40 t)",
+  "v": 40.0,
+  "x0": 90
+ }
+}

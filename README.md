@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> This repository contains the open-source version of SoL-Pi, a standalone extension for [Pi](https://github.com/earendil-works/pi), and [SoL-Pi v2](#-sol-pi-v2) (Model Switch and Agent Swarm). It is not an official distribution of Pi.
+> This repository contains [SoL-Pi v1](#sol-pi-v1), a standalone extension for [Pi](https://github.com/earendil-works/pi), [SoL-Pi v2](#-sol-pi-v2) (Model Switch and Agent Swarm), and [SoL-Studio](#sol-studio) for linked skill execution. It is not an official distribution of Pi.
 >
 > SoL-Pi is under active development to support pi-v1 and the latest model checkpoints.
 
@@ -43,7 +43,15 @@ cd SoL-Pi
 ./install.sh --help
 ```
 
-The rest of this README covers SoL-Pi v1, which installs with `pi install git:github.com/NVlabs/SoL-Pi`.
+## SoL-Studio
+
+[SoL-Studio](src/studio/README.md) links skills through a local MCP server for Claude Code, Codex CLI and Pi. After an edit, one `look()` call rebuilds the project and returns a preview.
+
+Run `./install.sh studio` from the repository root. Browse the 50 tasks in [CrossSkill-Bench](src/studio/benchmark/README.md).
+
+## SoL-Pi v1
+
+Install the [SoL-Pi extension](src/sol-pi/) with `pi install git:github.com/NVlabs/SoL-Pi`.
 
 ## 💡 TL;DR
 
