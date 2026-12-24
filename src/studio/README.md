@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/teaser.png" width="100%" alt="SoL-Studio: fast and cost-efficient skill execution. Six SKILL.md files for film, audio, 3D, electronics, robotics and games, linked into one run. Pass rate +6.1%, model cost -26.5%, mean time -19.8% on CrossSkill-Bench." />
+  <img src="assets/teaser.png" width="100%" alt="Many Skills. One Studio. From individual agent skills to complete creative and engineering workflows. Six linked SKILL.md files cover film, audio, 3D, electronics, robotics and games. Across four CrossSkill-Bench settings, pass rate rose 6.1%, model cost fell 26.5% and mean time fell 19.8%." />
 </p>
 
 # SoL-Studio: Fast and Cost-Efficient Skill Execution
@@ -14,7 +14,7 @@
 
 ## 💡 TL;DR
 
-**Many skills, one call.**
+**Many Skills. One Studio.**
 
 A skill teaches an agent one job. A project usually needs several. SoL-Studio is a local MCP server for Codex CLI, Claude Code and [Pi](https://github.com/earendil-works/pi). It links the steps so one call rebuilds the project and returns a fresh preview.
 
