@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/teaser.png" width="100%" alt="Many Skills. One Studio. From individual agent skills to complete creative and engineering workflows. Six linked SKILL.md files cover film, audio, 3D, electronics, robotics and games. Across four CrossSkill-Bench settings, pass rate rose 6.1%, model cost fell 26.5% and mean time fell 19.8%." />
+  <img src="assets/teaser.png" width="100%" alt="Many Skills. One Studio. From individual agent skills to complete engineering workflows. Six linked SKILL.md files cover film, audio, 3D, electronics, robotics and games. Across four CrossSkill-Bench settings, pass rate rose 6.1%, model cost fell 26.5% and mean time fell 19.8%." />
 </p>
 
 # SoL-Studio: Fast and Cost-Efficient Skill Execution
