@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Exporter: CAD script (build123d or CadQuery) -> MuJoCo, from the chain kit template. Run: python3 <this file>
 describe() turns the CAD script into the MODEL dict documented in mjcf_writer.py (METRES, RADIANS, world coordinates
 at the home pose); main() writes OUT_DIR/scene.xml + OUT_DIR/meshes/. kit-pair (and the studio) render the source

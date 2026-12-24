@@ -2,7 +2,7 @@
 
 Browse 50 tasks across six domains. Open a project for its prompt or follow a skill name to [Skills and licenses](SKILL_LINKS.md).
 
-The review edition includes 115 skill documents. T18, T19, T39, T46 and T50 are English translations of the original briefs. Project inputs, simulators, graders and reference answers are kept separately.
+The benchmark includes 92 copies of skill guides. [Additional guides and scripts](SKILL_LINKS.md#linked-skills) are available upstream. T18, T19, T39, T46 and T50 are English translations of the original briefs. Project inputs, simulators, graders and reference answers are kept separately.
 
 ## Film & animation
 

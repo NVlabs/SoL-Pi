@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 # Build: KiCad board -> outputs/board.step -> outputs/enclosure.py -> case STEP files. Run from the workspace root.
 # (written by studio chain_start; edit freely)
 set -euo pipefail

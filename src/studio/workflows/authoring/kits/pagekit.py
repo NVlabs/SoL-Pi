@@ -17,8 +17,7 @@
                                                  how Typst and Inkscape resolve it; -o renders it with Inkscape
   pagekit fonts                                  the font families Typst can use in this environment
 
-Images are written where -o says (default outputs/.pagekit/); open them with your image viewer / Read tool.
-Everything runs the real engines; nothing is estimated."""
+Images are written where -o says (default outputs/.pagekit/); open them with your image viewer / Read tool."""
 import argparse
 import functools
 import re

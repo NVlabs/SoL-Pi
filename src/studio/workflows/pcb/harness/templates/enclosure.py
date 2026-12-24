@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Case around the populated board in outputs/board.step (written by studio chain_start as a starting point; edit freely).
 usage: python3 outputs/enclosure.py BOARD.kicad_pcb outputs/board.step  -> outputs/enclosure_base.step, enclosure_lid.step
 Everything stays in KiCad's STEP coordinates (x = pcb x, y = -pcb y, z up from the board's bottom face)."""

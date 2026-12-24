@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Tiny RGB canvas: coordinates start at the top left; colours are (r, g, b)."""
 import math
 import struct

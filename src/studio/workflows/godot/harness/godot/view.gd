@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 extends SceneTree
 # Godot Studio: resident preview viewer (display: Xvfb + llvmpipe, gl_compatibility). usage:
 #   godot --path STAGE --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 960x540

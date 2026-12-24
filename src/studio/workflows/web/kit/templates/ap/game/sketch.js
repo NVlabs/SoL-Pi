@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: MIT
 // Plays the sprite animation exported from the Aseprite source: frames in the atlas JSON's order, each for its own
 // duration (looping), trim offsets honoured, integer scale with nearest-neighbour pixels. Test hook: window.renderAt(t)
 // draws the scene for time t seconds synchronously.

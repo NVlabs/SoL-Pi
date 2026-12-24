@@ -14,6 +14,8 @@ description: >-
 
 # MuJoCo Asset Construction & Best Practices
 
+> **Modified for CrossSkill-Bench.** Links to optional guides and scripts now point to a pinned upstream revision.
+
 > [!IMPORTANT]
 >
 > **Context-Window Router**:
@@ -1103,5 +1105,3 @@ verify a newly created asset before completion), **read and follow
 [mj-vis]: https://mujoco.readthedocs.io/en/latest/programming/visualization.html
 [mjspec-docs]: https://mujoco.readthedocs.io/en/latest/APIreference/APItypes.html#mjspec
 [s-shot]: https://github.com/google-deepmind/robotics-antigravity-plugin/blob/345c29bd3630e31c8af62128745f6a3789bed638/plugins/robotics/skills/mujoco-showcase-shot/scripts/render_showcase_shot.py
-
-<!-- Local edition: pointers to optional external material use versioned upstream URLs. -->

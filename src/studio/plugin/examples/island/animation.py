@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 def frames(world, route):
     raise NotImplementedError('Implement animation with the robot at route[0] in the first frame')
 

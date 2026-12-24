@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Re-export the web asset from this .blend:  blender -b <file>.blend --python <this script>
 Writes __ASSET_REL__ (relative to the .blend's folder) as glTF binary: every object (no lights: the page lights
 itself), the cameras, materials and textures, and the animation sampled at every frame of the scene's frame range in

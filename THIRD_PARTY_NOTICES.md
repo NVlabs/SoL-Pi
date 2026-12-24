@@ -30,7 +30,7 @@ The documentation workflow checks out the MIT-licensed [Star History renderer](h
 
 `./install.sh studio` installs the Python and Node.js dependencies listed in the [Studio third-party notices](src/studio/THIRD_PARTY_NOTICES.md). External engines are installed separately. Each package and engine retains its own license.
 
-The [CrossSkill-Bench review edition](src/studio/benchmark/README.md) includes third-party skill guides and supporting files under their original terms. See [Skills and licenses](src/studio/benchmark/SKILL_LINKS.md) for sources, licenses, notices and external guides.
+[CrossSkill-Bench](src/studio/benchmark/README.md) includes third-party skill guides and supporting files under their original terms. See [Skills and licenses](src/studio/benchmark/SKILL_LINKS.md) for sources, licenses, notices and external guides.
 
 ## Voxt Fast (`examples/voxt-fast`)
 

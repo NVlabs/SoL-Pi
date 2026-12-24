@@ -20,8 +20,7 @@
                                    token = onset-in-bar length pitch (quarter notes; B-4 = B flat 4, F#5 = F sharp 5)
                                    + marks: ~ tie to the next note, ( slur starts, ) slur ends, g grace note; r = rest
 
-Images are written where -o says (default outputs/.scorekit/); open them with your image viewer / Read tool.
-Everything runs the real engines and file readers; nothing is estimated."""
+Images are written where -o says (default outputs/.scorekit/); open them with your image viewer / Read tool."""
 import argparse
 import re
 import shutil

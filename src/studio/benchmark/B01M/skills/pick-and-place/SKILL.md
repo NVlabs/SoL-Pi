@@ -12,6 +12,8 @@ metadata:
 
 # Pick and Place ([`grasp_helpers.py`](scripts/grasp_helpers.py))
 
+> **Modified for CrossSkill-Bench.** The safety link points to the shared robotics rules in this task.
+
 Compose [`grasp_helpers.py`](scripts/grasp_helpers.py) (`numpy`) with
 [`physical_robot_safety.md`](../_shared/robotics/rules/physical_robot_safety.md),
 [`workspace-calibration`](../workspace-calibration/SKILL.md),
@@ -61,5 +63,3 @@ hand-roll a Z-probe**.
    - Descend vertically to placement height, release gently, **retreat
      vertically first**, and confirm settled placement in a compact `.jpg`.
    - Cap retries at `<= 3` (flushing frames and re-localizing live each try).
-
-<!-- The safety link has been adjusted for this directory layout. -->

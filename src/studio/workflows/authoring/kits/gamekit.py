@@ -20,7 +20,7 @@
 The game project is outputs/game/ (or the first outputs/**/project.godot). gamekit works on a private copy in
 outputs/.gamekit/ (your project is never modified), imports it with `godot --headless --import`, reads it back with a
 headless Godot script and renders it with the real renderer. Images are written where -o says (default
-outputs/.gamekit/); open them with your image viewer / Read tool. Nothing is estimated."""
+outputs/.gamekit/); open them with your image viewer / Read tool."""
 import argparse
 import hashlib
 import json

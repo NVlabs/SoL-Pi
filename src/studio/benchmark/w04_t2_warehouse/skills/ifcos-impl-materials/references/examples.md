@@ -677,5 +677,3 @@ ifcopenshell.api.run("spatial.assign_container", model,
 model.write("office_building_materials.ifc")
 print("Model saved with full material setup.")
 ```
-
-<!-- Local edition: pointers to optional external material use versioned upstream URLs. -->

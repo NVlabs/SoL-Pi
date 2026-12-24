@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Kit export: .blend -> GLB for Godot (studio template; edit freely).
 usage: blender -b inputs/kit.blend --python outputs/export_kit.py -- OUT.glb LODS.json
 Keeps only the kit (every object carrying LOD_PROP plus its children: LODs, collider), bakes procedural base colours

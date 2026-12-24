@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 extends SceneTree
 # ldtkkit probe (Godot 4.7, headless). godot --headless --path GAME --script res://__ldtkkit_probe.gd -- OUT_DIR SETTLE RAYS_JSON
 # Instances the main scene with the tree paused for one frame (scene _ready runs, nothing moves), records level nodes,

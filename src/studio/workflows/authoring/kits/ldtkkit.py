@@ -21,7 +21,7 @@
 The game project is outputs/game/ (or the first outputs/**/project.godot). ldtkkit works on a private copy in
 outputs/.ldtkkit/ (your project is never modified): `godot --headless --import` (runs the project's own LDtk import
 plugin), a headless Godot probe script, and one windowed Godot render. Images go where -o says (default
-outputs/.ldtkkit/); open them with your image viewer / Read tool. Nothing is estimated."""
+outputs/.ldtkkit/); open them with your image viewer / Read tool."""
 import argparse
 import json
 import shutil

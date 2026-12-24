@@ -1,6 +1,6 @@
 # Robotics skill resources
 
-This abridged guide covers the shared rules used by the local robotics skills.
+> **Modified for CrossSkill-Bench.** This abridged guide covers the shared rules and links to their local copies.
 
 - [Physical robot safety](rules/physical_robot_safety.md)
 - [MuJoCo asset standards](rules/mujoco_asset_standards.md)

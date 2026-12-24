@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 extends SceneTree
 # gamekit screenshot (public kit): renders the project's main scene with the real renderer and saves the viewport.
 #   godot --path GAME --rendering-method gl_compatibility --rendering-driver opengl3 \

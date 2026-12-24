@@ -1,12 +1,10 @@
 # Skills and licenses
 
-[50 tasks](README.md) · [Included skills](#included-skills) · [Linked skills](#linked-skills) · [Other guides](#other-guides) · [Tool documentation](#tool-documentation)
+[50 tasks](README.md) · [Included skills](#included-skills) · [Linked skills](#linked-skills) · [SoL-Studio tools](#sol-studio-tools) · [Other guides](#other-guides) · [Tool documentation](#tool-documentation)
 
-Open a skill to read its guide, a task number to find the project, or a license to see its terms. The [source inventory (CSV)](SKILL_SOURCES.csv) lists all 115 bundled copies with their paths, revisions, edits and checksums.
+Open a skill to read its guide, a task number to find the project, or a license to see its terms. The [source inventory (CSV)](SKILL_SOURCES.csv) covers all 316 files in the bundled skills, references and examples, including 92 copies of `SKILL.md`. Each row gives the upstream revision, license, SHA-256 checksums for both versions and any local changes.
 
 ## Included skills
-
-The Godot guides from [Game-Dev-Agentic-Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e) use [LGPLv3](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE), which incorporates the terms of [GPLv3](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/COPYING).
 
 | Skill | Source | License | Tasks |
 | --- | --- | --- | --- |
@@ -20,18 +18,6 @@ The Godot guides from [Game-Dev-Agentic-Skills](https://github.com/thedivergenta
 | <a name="skill-game-ui-ux"></a>[game-ui-ux](G020/skills/game-ui-ux/SKILL.md) | [GitHub](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/2edd54a2af7234030770e862b155057df79988be/skills/disciplines/game-ui-ux/SKILL.md "2edd54a2af72") | [Apache-2.0](LICENSES/gamedev-skills--awesome-gamedev-agent-skills/2edd54a2af/LICENSE) · [Notice](LICENSES/gamedev-skills--awesome-gamedev-agent-skills/2edd54a2af/NOTICE) | [T14](README.md#t14 "Tidal ruins"), [T15](README.md#t15 "Coastal endurance race"), [T16](README.md#t16 "Storm harbor relay") |
 | <a name="skill-gdal"></a>[gdal](w02_t2_valley/skills/gdal/SKILL.md) | [GitHub](https://github.com/isaaccorley/geospatial-skills/blob/a203446cb997cd1dbf054918b1021a6040b69824/plugins/gdal/skills/gdal/SKILL.md "a203446cb997") | [Apache-2.0](LICENSES/isaaccorley--geospatial-skills/a203446cb9/LICENSE) | [T33](README.md#t33 "Malbun valley terrain") |
 | <a name="skill-godot"></a>[godot](w12_b_ldtk_world/skills/godot/SKILL.md) | [GitHub](https://github.com/haxqer/godot-skill/blob/037c03e9858ae748bf66c010aeb9942dbe9b93d6/skill/godot/SKILL.md "037c03e9858a") | [MIT](LICENSES/haxqer--godot-skill/037c03e985/LICENSE) | [T19](README.md#t19 "Two playable levels") |
-| <a name="skill-godot-3d-world-building"></a>[godot-3d-world-building](G900/skills/godot-3d-world-building/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-3d-world-building/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T13](README.md#t13 "Island emergency routes"), [T14](README.md#t14 "Tidal ruins"), [T16](README.md#t16 "Storm harbor relay") |
-| <a name="skill-godot-ai-navigation"></a>[godot-ai-navigation](G040/skills/godot-ai-navigation/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-ai-navigation/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T15](README.md#t15 "Coastal endurance race"), [T16](README.md#t16 "Storm harbor relay") |
-| <a name="skill-godot-economy-system"></a>[godot-economy-system](G900/skills/godot-economy-system/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-economy-system/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T13](README.md#t13 "Island emergency routes") |
-| <a name="skill-godot-inventory-system"></a>[godot-inventory-system](G900/skills/godot-inventory-system/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-inventory-system/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T13](README.md#t13 "Island emergency routes"), [T14](README.md#t14 "Tidal ruins"), [T17](README.md#t17 "Mountain supply dispatch") |
-| <a name="skill-godot-multiplayer-networking"></a>[godot-multiplayer-networking](G900/skills/godot-multiplayer-networking/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-multiplayer-networking/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T13](README.md#t13 "Island emergency routes"), [T16](README.md#t16 "Storm harbor relay") |
-| <a name="skill-godot-navigation-pathfinding"></a>[godot-navigation-pathfinding](G900/skills/godot-navigation-pathfinding/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-navigation-pathfinding/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T13](README.md#t13 "Island emergency routes"), [T17](README.md#t17 "Mountain supply dispatch") |
-| <a name="skill-godot-physics-3d"></a>[godot-physics-3d](G040/skills/godot-physics-3d/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-physics-3d/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T15](README.md#t15 "Coastal endurance race") |
-| <a name="skill-godot-quest-system"></a>[godot-quest-system](G020/skills/godot-quest-system/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-quest-system/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T14](README.md#t14 "Tidal ruins") |
-| <a name="skill-godot-save-load-systems"></a>[godot-save-load-systems](G900/skills/godot-save-load-systems/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-save-load-systems/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T13](README.md#t13 "Island emergency routes"), [T14](README.md#t14 "Tidal ruins"), [T15](README.md#t15 "Coastal endurance race") |
-| <a name="skill-godot-server-architecture"></a>[godot-server-architecture](G900/skills/godot-server-architecture/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-server-architecture/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T13](README.md#t13 "Island emergency routes"), [T16](README.md#t16 "Storm harbor relay") |
-| <a name="skill-godot-state-machine-advanced"></a>[godot-state-machine-advanced](G023/skills/godot-state-machine-advanced/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-state-machine-advanced/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T17](README.md#t17 "Mountain supply dispatch") |
-| <a name="skill-godot-testing-patterns"></a>[godot-testing-patterns](G900/skills/godot-testing-patterns/SKILL.md) | [GitHub](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-testing-patterns/SKILL.md "db004d74c406") | [LGPL-3.0](LICENSES/thedivergentai--Game-Dev-Agentic-Skills/db004d74c4/LICENSE) | [T13](README.md#t13 "Island emergency routes"), [T17](README.md#t17 "Mountain supply dispatch") |
 | <a name="skill-graphviz-renderer"></a>[graphviz-renderer](w19_b_cn_flow/skills/graphviz-renderer/SKILL.md) | [GitHub](https://github.com/a5c-ai/babysitter/blob/feb68abe397acc14f32b34984975c48fedba2b33/library/specializations/software-architecture/skills/graphviz-renderer/SKILL.md "feb68abe397a") | [MIT](LICENSES/a5c-ai--babysitter/feb68abe39/LICENSE.md) | [T50](README.md#t50 "Procurement approval slides") |
 | <a name="skill-ifc-syntax-georeferencing"></a>[ifc-syntax-georeferencing](w04_t2_warehouse/skills/ifc-syntax-georeferencing/SKILL.md) | [GitHub](https://github.com/FreekHeijting/IFC-Claude-Skill-Package/blob/3fe75941064c10150a556c66c35149ff8dbad4f7/skills/source/ifc-syntax/ifc-syntax-georeferencing/SKILL.md "3fe75941064c") | [MIT](LICENSES/FreekHeijting--IFC-Claude-Skill-Package/3fe7594106/LICENSE) | [T21](README.md#t21 "Warehouse viewer") |
 | <a name="skill-ifcos-impl-creation"></a>[ifcos-impl-creation](w04_t2_warehouse/skills/ifcos-impl-creation/SKILL.md) | [GitHub](https://github.com/FreekHeijting/Blender-Bonsai-ifcOpenshell-Sverchok-Claude-Skill-Package/blob/dc56112d81b25b64d3e1c7b765673a035981543f/skills/ifcopenshell/impl/ifcos-impl-creation/SKILL.md "dc56112d81b2") | [MIT](LICENSES/FreekHeijting--Blender-Bonsai-ifcOpenshell-Sverchok-Claude-Skill-Package/dc56112d81/LICENSE) | [T21](README.md#t21 "Warehouse viewer") |
@@ -78,7 +64,28 @@ The Godot guides from [Game-Dev-Agentic-Skills](https://github.com/thedivergenta
 
 ## Linked skills
 
-These links point to fixed upstream revisions. No license file was found for these versions, so the benchmark includes links only.
+### Godot skills
+
+T13–T17 use [Game-Dev-Agentic-Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e) at revision `db004d74c406`. Open a guide or follow its directory link for the accompanying references and scripts. For offline use, copy the relevant directories into each task’s `skills/` folder before starting. The upstream files are licensed under [LGPL-3.0](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/LICENSE).
+
+| Guide | Files | Tasks |
+| --- | --- | --- |
+| <a name="skill-godot-3d-world-building"></a>[godot-3d-world-building](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-3d-world-building/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-3d-world-building) | [T13](README.md#t13 "Island emergency routes"), [T14](README.md#t14 "Tidal ruins"), [T16](README.md#t16 "Storm harbor relay") |
+| <a name="skill-godot-ai-navigation"></a>[godot-ai-navigation](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-ai-navigation/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-ai-navigation) | [T15](README.md#t15 "Coastal endurance race"), [T16](README.md#t16 "Storm harbor relay") |
+| <a name="skill-godot-economy-system"></a>[godot-economy-system](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-economy-system/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-economy-system) | [T13](README.md#t13 "Island emergency routes") |
+| <a name="skill-godot-inventory-system"></a>[godot-inventory-system](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-inventory-system/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-inventory-system) | [T13](README.md#t13 "Island emergency routes"), [T14](README.md#t14 "Tidal ruins"), [T17](README.md#t17 "Mountain supply dispatch") |
+| <a name="skill-godot-multiplayer-networking"></a>[godot-multiplayer-networking](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-multiplayer-networking/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-multiplayer-networking) | [T13](README.md#t13 "Island emergency routes"), [T16](README.md#t16 "Storm harbor relay") |
+| <a name="skill-godot-navigation-pathfinding"></a>[godot-navigation-pathfinding](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-navigation-pathfinding/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-navigation-pathfinding) | [T13](README.md#t13 "Island emergency routes"), [T17](README.md#t17 "Mountain supply dispatch") |
+| <a name="skill-godot-physics-3d"></a>[godot-physics-3d](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-physics-3d/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-physics-3d) | [T15](README.md#t15 "Coastal endurance race") |
+| <a name="skill-godot-quest-system"></a>[godot-quest-system](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-quest-system/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-quest-system) | [T14](README.md#t14 "Tidal ruins") |
+| <a name="skill-godot-save-load-systems"></a>[godot-save-load-systems](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-save-load-systems/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-save-load-systems) | [T13](README.md#t13 "Island emergency routes"), [T14](README.md#t14 "Tidal ruins"), [T15](README.md#t15 "Coastal endurance race") |
+| <a name="skill-godot-server-architecture"></a>[godot-server-architecture](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-server-architecture/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-server-architecture) | [T13](README.md#t13 "Island emergency routes"), [T16](README.md#t16 "Storm harbor relay") |
+| <a name="skill-godot-state-machine-advanced"></a>[godot-state-machine-advanced](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-state-machine-advanced/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-state-machine-advanced) | [T17](README.md#t17 "Mountain supply dispatch") |
+| <a name="skill-godot-testing-patterns"></a>[godot-testing-patterns](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/blob/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-testing-patterns/SKILL.md) | [Skill directory](https://github.com/thedivergentai/Game-Dev-Agentic-Skills/tree/db004d74c40686ca2f7a35fe067b119a9cda593e/skills/godot-testing-patterns) | [T13](README.md#t13 "Island emergency routes"), [T17](README.md#t17 "Mountain supply dispatch") |
+
+### Guides without a license file
+
+The following links point to upstream revisions that do not include a license file.
 
 | Skill | Revision | Tasks |
 | --- | --- | --- |
@@ -87,9 +94,26 @@ These links point to fixed upstream revisions. No license file was found for the
 | <a name="skill-orca-slicer"></a>[orca-slicer](https://github.com/santiagomoneta/3d-printing-skills/blob/99fea766b522d8b0a73a3d450e68016498729dd2/skills/orca-slicer/SKILL.md) | 99fea766 | [T30](README.md#t30 "Storage organizer"), [T31](README.md#t31 "Instrument panel"), [T32](README.md#t32 "Adjustable cable clip") |
 | <a name="skill-typst-author"></a>[typst-author](https://github.com/apcamargo/typst-skills/blob/433372acabe4764020632317fe1ca914ce27a945/typst-author/SKILL.md) | 433372ac | [T36](README.md#t36 "Microbead tracking"), [T47](README.md#t47 "Field recordings"), [T48](README.md#t48 "Print imposition") |
 
+## SoL-Studio tools
+
+These tasks use tools developed for SoL-Studio. Each link opens the implementation in this repository.
+
+| Tool | Tasks |
+| --- | --- |
+| <a name="skill-deckkit"></a>[deckkit](../workflows/authoring/kits/deckkit.py) | [T50](README.md#t50 "Procurement approval slides") |
+| <a name="skill-ldtkkit"></a>[ldtkkit](../workflows/authoring/kits/ldtkkit.py) | [T19](README.md#t19 "Two playable levels") |
+| <a name="skill-pagekit"></a>[pagekit](../workflows/authoring/kits/pagekit.py) | [T36](README.md#t36 "Microbead tracking"), [T47](README.md#t47 "Field recordings"), [T48](README.md#t48 "Print imposition") |
+| <a name="skill-plotkit"></a>[plotkit](../workflows/authoring/kits/plotkit.py) | [T39](README.md#t39 "Rainfall by station") |
+| <a name="skill-print-slicing"></a>[print-slicing](../workflows/engineering/skills/native/print-slicing/scripts/gcodeqc.py) | [T30](README.md#t30 "Storage organizer"), [T31](README.md#t31 "Instrument panel"), [T32](README.md#t32 "Adjustable cable clip") |
+| <a name="skill-sciviz-figures"></a>[sciviz-figures](../workflows/engineering/skills/native/sciviz-figures/scripts/vizqc.py) | [T37](README.md#t37 "Pipe flow"), [T38](README.md#t38 "Temperature field") |
+| <a name="skill-scorekit"></a>[scorekit](../workflows/authoring/kits/scorekit.py) | [T46](README.md#t46 "Rehearsal score") |
+| <a name="skill-spicekit"></a>[spicekit](../workflows/authoring/skills/native/w13/spicekit/scripts/spicekit.py) | [T28](README.md#t28 "Sensor filter"), [T29](README.md#t29 "Two-stage RC circuit") |
+| <a name="skill-terrain-relief"></a>[terrain-relief](../workflows/engineering/skills/native/terrain-relief/scripts/reliefqc.py) | [T34](README.md#t34 "Shaded relief map"), [T35](README.md#t35 "Mountain ridge") |
+| <a name="skill-video-delivery"></a>[video-delivery](../workflows/engineering/skills/native/video-delivery/scripts/vidqc.py) | [T01](README.md#t01 "Replacing a film shot"), [T02](README.md#t02 "Product film"), [T03](README.md#t03 "End credits") |
+
 ## Other guides
 
-These tasks use additional guides whose public sources could not be verified. Only the names are listed.
+The following guides are referenced by name in the tasks. Their text is not included here.
 
 | Guide name | Tasks |
 | --- | --- |
@@ -97,10 +121,8 @@ These tasks use additional guides whose public sources could not be verified. On
 | <a name="skill-blender-notes"></a>blender-notes | [T20](README.md#t20 "Animated toolbox"), [T22](README.md#t22 "Jewelry box"), [T24](README.md#t24 "Knuckle-boom crane"), [T26](README.md#t26 "Articulated desk lamp") |
 | <a name="skill-build123d-notes"></a>build123d-notes | [T25](README.md#t25 "Pan–tilt camera mount") |
 | <a name="skill-case-links"></a>case-links | [T42](README.md#t42 "Goods received · Batch 1"), [T43](README.md#t43 "Goods received · Batch 2"), [T44](README.md#t44 "Exchange approval") |
-| <a name="skill-deckkit"></a>deckkit | [T50](README.md#t50 "Procurement approval slides") |
 | <a name="skill-inspection-records"></a>inspection-records | [T42](README.md#t42 "Goods received · Batch 1"), [T43](README.md#t43 "Goods received · Batch 2") |
 | <a name="skill-ldtk-importer"></a>ldtk-importer | [T19](README.md#t19 "Two playable levels") |
-| <a name="skill-ldtkkit"></a>ldtkkit | [T19](README.md#t19 "Two playable levels") |
 | <a name="skill-ledger-export"></a>ledger-export | [T45](README.md#t45 "Refund audit") |
 | <a name="skill-level-grid"></a>level-grid | [T18](README.md#t18 "Warehouse robot") |
 | <a name="skill-mujoco-notes"></a>mujoco-notes | [T24](README.md#t24 "Knuckle-boom crane"), [T25](README.md#t25 "Pan–tilt camera mount"), [T26](README.md#t26 "Articulated desk lamp") |
@@ -113,20 +135,12 @@ These tasks use additional guides whose public sources could not be verified. On
 | <a name="skill-op-sheet"></a>op-sheet | [T40](README.md#t40 "Invoice posting"), [T41](README.md#t41 "Sales settlement") |
 | <a name="skill-op-verify"></a>op-verify | [T41](README.md#t41 "Sales settlement") |
 | <a name="skill-p5-notes"></a>p5-notes | [T09](README.md#t09 "Service robot walk cycle"), [T10](README.md#t10 "Courier walk cycle"), [T11](README.md#t11 "Frog messenger"), [T12](README.md#t12 "Knight animation") |
-| <a name="skill-pagekit"></a>pagekit | [T36](README.md#t36 "Microbead tracking"), [T47](README.md#t47 "Field recordings"), [T48](README.md#t48 "Print imposition") |
 | <a name="skill-parcel-history"></a>parcel-history | [T44](README.md#t44 "Exchange approval") |
-| <a name="skill-plotkit"></a>plotkit | [T39](README.md#t39 "Rainfall by station") |
-| <a name="skill-print-slicing"></a>print-slicing | [T30](README.md#t30 "Storage organizer"), [T31](README.md#t31 "Instrument panel"), [T32](README.md#t32 "Adjustable cable clip") |
 | <a name="skill-receiving-ledger"></a>receiving-ledger | [T42](README.md#t42 "Goods received · Batch 1"), [T43](README.md#t43 "Goods received · Batch 2") |
-| <a name="skill-sciviz-figures"></a>sciviz-figures | [T37](README.md#t37 "Pipe flow"), [T38](README.md#t38 "Temperature field") |
-| <a name="skill-scorekit"></a>scorekit | [T46](README.md#t46 "Rehearsal score") |
-| <a name="skill-spicekit"></a>spicekit | [T28](README.md#t28 "Sensor filter"), [T29](README.md#t29 "Two-stage RC circuit") |
 | <a name="skill-sqlite-window"></a>sqlite-window | [T45](README.md#t45 "Refund audit") |
 | <a name="skill-stock-check"></a>stock-check | [T44](README.md#t44 "Exchange approval") |
-| <a name="skill-terrain-relief"></a>terrain-relief | [T34](README.md#t34 "Shaded relief map"), [T35](README.md#t35 "Mountain ridge") |
 | <a name="skill-threejs-notes"></a>threejs-notes | [T20](README.md#t20 "Animated toolbox"), [T22](README.md#t22 "Jewelry box") |
 | <a name="skill-tile-art"></a>tile-art | [T18](README.md#t18 "Warehouse robot") |
-| <a name="skill-video-delivery"></a>video-delivery | [T01](README.md#t01 "Replacing a film shot"), [T02](README.md#t02 "Product film"), [T03](README.md#t03 "End credits") |
 
 ## Tool documentation
 

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """mjcf_writer.py -- generic robot model -> MuJoCo MJCF writer (chain kit template; numpy only, so it also runs inside
 Blender's Python). Your exporter builds a MODEL dict and calls write_scene(MODEL, out_dir). Everything in MODEL is in
 METRES, RADIANS, world coordinates at the home pose (all joints 0), Z up:

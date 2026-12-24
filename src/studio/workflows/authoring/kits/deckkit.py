@@ -15,8 +15,7 @@
                                                  -o also writes a picture of the SVG as Chromium draws it
   deckkit render FILE.dot [-o FILE.svg]          dot -Tsvg (same engine as your build) and the svg report
 
-Image files are written where -o says (default: outputs/.deckkit/); open them with your image viewer/Read tool.
-Everything runs the real engines (dot, quarto output, Chromium); nothing is estimated."""
+Image files are written where -o says (default: outputs/.deckkit/); open them with your image viewer/Read tool."""
 import argparse
 import json
 import re

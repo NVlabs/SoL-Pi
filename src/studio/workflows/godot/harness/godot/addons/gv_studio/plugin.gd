@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 @tool
 extends EditorPlugin
 # Godot Studio: resident headless editor import. Listens on 127.0.0.1:$GVS_EDITOR_PORT, one client, JSON lines:

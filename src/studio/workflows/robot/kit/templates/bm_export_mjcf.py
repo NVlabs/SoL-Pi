@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """Exporter: Blender .blend -> MuJoCo, from the chain kit template (blender-mjcf style: mesh objects = links, Empties =
 hinge joints). Run: blender -b <file.blend> --python <this file>
 describe() reads the open .blend into the MODEL dict documented in mjcf_writer.py (METRES -- the scene's unit scale is

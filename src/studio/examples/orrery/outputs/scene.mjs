@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: MIT
 // An orrery of nested brass hoops. One clock drives each orbit and its note.
 import * as T from "three";
 

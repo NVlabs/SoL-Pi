@@ -16,8 +16,7 @@
                                    run one DuckDB query from the workspace root (relative paths such as
                                    'inputs/x/*.csv' work) and show the result table as an image + text
 
-Images are written where -o says (default outputs/.plotkit/); open them with your image viewer / Read tool.
-Everything runs the real engines; nothing is estimated."""
+Images are written where -o says (default outputs/.plotkit/); open them with your image viewer / Read tool."""
 import argparse
 import base64
 import contextlib

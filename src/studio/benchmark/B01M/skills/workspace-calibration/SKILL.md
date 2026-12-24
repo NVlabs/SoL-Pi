@@ -13,6 +13,8 @@ metadata:
 
 # Lazy Workspace Calibration ([`calibration.py`](scripts/calibration.py))
 
+> **Modified for CrossSkill-Bench.** The safety link points to the shared robotics rules in this task.
+
 Use bundled [`calibration.py`](scripts/calibration.py) (`numpy opencv-python`)
 for lazy, capability-keyed memoization in `.robot_calibration.json` (following
 [`physical_robot_safety.md`](../_shared/robotics/rules/physical_robot_safety.md)). **Probe
@@ -45,5 +47,3 @@ clean target Z.
    - Use fixed-camera `fit_plane_homography` only as a cached coarse seed for a
      wrist camera (or fallback when no wrist camera, depth, or `T_world_cam`
      exists).
-
-<!-- The safety link has been adjusted for this directory layout. -->

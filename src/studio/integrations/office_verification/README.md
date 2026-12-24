@@ -59,11 +59,11 @@ The suite creates a quote and checks missing files, tampering, missing final rea
 
 ## Verification results
 
-We compared four workflows on 19 December 2026 using Pi 1.1.0. The main comparison requested workflow use and ran each task three times per model. The table shows total recorded cost in USD for 12 attempts per configuration. All configurations passed 12 of 12 checks.
+We ran the sales summary, invoice posting, quote and channel brief three times each. Both models passed all 12 checks in every setting.
 
 | Model | Native | Fused execution | Execution with verification | Change from fused execution |
 | --- | ---: | ---: | ---: | ---: |
-| GPT-6.1-Sol | 0.37081 | 0.33340 | 0.28125 | −15.6% |
-| Claude Opus 5.5 | 0.99162 | 0.91194 | 0.76628 | −16.0% |
+| [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol) | $0.51 | $0.45 | $0.38 | −15.6% |
+| [Claude Opus 5.5](https://platform.claude.com/docs/en/about-claude/pricing) | $1.44 | $1.32 | $1.11 | −16.0% |
 
-The 24 additional free-choice attempts had uneven tool use. Their cost differences cannot be attributed to verification alone. The comparison includes 96 accepted attempts and excludes 18 infrastructure failures. These measurements concern the tested templates and model configurations.
+Model costs cover 12 runs at standard API list prices. Percentages use unrounded totals.

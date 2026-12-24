@@ -28,7 +28,7 @@ SoL-Studio links dependent steps at execution time and leaves the skill files un
 - **Action Fusion** lets the agent run several steps in one call. The agent decides where to pause and inspect the result.
 
 <p align="center">
-  <img src="assets/framework.svg" width="70%" alt="Separate calls return control to the agent after each step. A single look() call runs the linked steps and returns the preview." />
+  <img src="assets/framework.svg" width="70%" alt="Separate calls take 4 model requests and 9.00 seconds for the second edit. A linked build uses 2 model requests and takes 5.92 seconds." />
 </p>
 
 The agent writes one build script and uses two calls to run it and check the result.
@@ -86,7 +86,7 @@ Either way, the agent shows its plan and waits for your confirmation before it b
     <td width="50%" valign="top">
       <img src="assets/case-video.jpg" width="100%" alt="A black hole film made with Nanolize and SoL-Studio" /><br />
       <b>Video production · Nanolize + Three.js</b><br />
-      Eight film briefs with two models. Model cost $22.21 → $16.67 (<b>−24.9%</b>).
+      Eight film briefs with two models. Model cost fell from $32.00 to $23.98 (<b>−25.0%</b>).
     </td>
     <td width="50%" valign="top">
       <img src="assets/case-voice.jpg" width="100%" alt="Three Blender setups building the Lujiazui skyline while voice edits arrive" /><br />
@@ -98,7 +98,7 @@ Either way, the agent shows its plan and waits for your confirmation before it b
     <td width="50%" valign="top">
       <img src="assets/case-game.jpg" width="100%" alt="A truck delivery game on a snowy mountain map" /><br />
       <b>Game development · Godot</b><br />
-      The same game, 47 → 32 model requests. Model cost $0.949 → $0.765 (<b>−19.3%</b>).
+      The same game, 47 → 32 model requests. Model cost fell from $1.29 to $1.04 (<b>−19.3%</b>).
     </td>
     <td width="50%" valign="top">
       <img src="assets/case-robot.jpg" width="100%" alt="A Franka Panda arm sorting colored cubes in MuJoCo" /><br />
@@ -129,15 +129,17 @@ Each agent received a brief, input files and skills. An independent grader check
 
 We ran the same 50 projects with native tools and SoL-Studio in each of four settings, for 200 paired comparisons.
 
-| Harness | Model | Pass rate | Total model cost | Mean time |
+| Harness | Model | Pass rate | Model cost | Mean time |
 |---|---|---:|---:|---:|
-| Claude Code | Opus 5.5 | +7.1% | $97.55 → $73.10 (−25.1%) | 1,646 s → 1,218 s (−26.0%) |
-| Codex CLI | GPT-6.2 Sol | +7.7% | $31.78 → $23.24 (−26.9%) | 455 s → 430 s (−5.3%) |
-| Pi | Opus 5.5 | +2.3% | $87.55 → $61.45 (−29.8%) | 937 s → 642 s (−31.5%) |
-| Pi | GPT-6.2 Sol | +7.5% | $22.15 → $17.79 (−19.7%) | 498 s → 547 s (+9.7%) |
-| **All four** | | **+6.1%** | **$239.03 → $175.59 (−26.5%)** | **884 s → 709 s (−19.8%)** |
+| Claude Code | Opus 5.5 | +7.1% | $140.42 → $105.21 (−25.1%) | 1,646 s → 1,218 s (−26.0%) |
+| Codex CLI | GPT-6.2 Sol | +7.7% | $43.29 → $31.66 (−26.9%) | 455 s → 430 s (−5.3%) |
+| Pi | Opus 5.5 | +2.3% | $127.44 → $89.26 (−30.0%) | 937 s → 642 s (−31.5%) |
+| Pi | GPT-6.2 Sol | +7.5% | $30.18 → $24.24 (−19.7%) | 498 s → 547 s (+9.7%) |
+| **All four** | | **+6.1%** | **$341.34 → $250.37** | **884 s → 709 s (−19.8%)** |
 
 Arrows show native tools → SoL-Studio.
+
+Model costs in the table use standard API list prices for [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) and [Claude Opus 5.5](https://platform.claude.com/docs/en/about-claude/pricing), including cache reads and writes.
 
 ## License
 

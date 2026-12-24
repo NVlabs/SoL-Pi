@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 @tool
 extends EditorScenePostImport
 # kit.glb post-import (pinned in kit.glb.import): LOD switch distances per prop from res://kit_lods.json (written by

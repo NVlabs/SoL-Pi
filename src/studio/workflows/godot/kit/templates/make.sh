@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 # Build: inputs/kit.blend -> outputs/game (Godot project; res://kit.tscn instances the exported res://kit.glb).
 # Run from the workspace root: bash outputs/make.sh. Everything is rebuilt from the inputs, no manual steps.
 set -euo pipefail

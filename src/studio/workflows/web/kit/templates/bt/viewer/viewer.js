@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: MIT
 // Web viewer for the asset exported from the source file: loads the glTF, plays its animation on one time base, and
 // offers every camera in the file as a preset (name, placement, lens). Test hooks: window.cameraNames and
 // window.renderAt(t, camera), which draws the frame for time t seconds from that preset synchronously.

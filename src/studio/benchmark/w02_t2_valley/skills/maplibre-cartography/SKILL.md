@@ -166,5 +166,3 @@ MapLibre styles are rendered in the browser as a WebGL canvas. Accessibility con
 ---
 
 **This skill is a snapshot.** Where a primary source contradicts it — the References above, MapLibre's current documentation, or what MapLibre does when you run it — that source wins. Follow it, then [report the disagreement](https://github.com/maplibre/maplibre-agent-skills/issues/new?template=ai-failure-report.md), citing the source and your MapLibre version: editing your installed copy helps no one else and is overwritten on the next update.
-
-<!-- Local edition: related MapLibre guides are linked from references/. -->

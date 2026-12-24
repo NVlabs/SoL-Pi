@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 """PyMOL design dump (SoL-Studio template; edit freely). Runs a PyMOL design script and writes what a Blender build
 needs: every atom (chain, residue, name, element, xyz in Angstrom, PyMOL colour as RGB 0..1, shown representations),
 the stored views (cmd.get_view after `view NAME, recall`), field of view, orthoscopic flag, transparency, background,

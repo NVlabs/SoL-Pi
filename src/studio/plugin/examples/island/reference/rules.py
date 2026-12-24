@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 def make_valid(world):
     grid = world['map']
     stones = {tuple(cell) for cell in world['stones']}

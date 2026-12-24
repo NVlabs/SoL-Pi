@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
 extends SceneTree
 # gamekit probe (public kit): headless read-back of a Godot project's main scene.
 #   godot --headless --path GAME --script res://__gamekit_probe.gd -- OUT_DIR SETTLE_FRAMES RAYS_JSON
