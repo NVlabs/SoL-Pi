@@ -1,0 +1,4 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+exec "$STUDIO_PY" -I "$(dirname "$0")/service.py"

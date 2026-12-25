@@ -1,0 +1,25 @@
+{
+  "name": "sol-studio",
+  "version": "1.1.0",
+  "description": "Local MCP server that builds, previews and checks linked creative and engineering work in one tool call",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NVlabs/SoL-Pi.git",
+    "directory": "src/studio"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.62.1"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.1.0",
+    "three": "0.180.0"
+  },
+  "scripts": {
+    "test": "node tests/pi_validation_check.mjs && node tests/pi_bridge_check.mjs && python3 -m unittest discover -s tests -v && python3 tests/smoke_studio.py",
+    "test:film": "node tests/pi_film_check.mjs && python3 -m unittest discover -s tests -p test_film.py -v",
+    "test:delivery": "python3 tests/check_delivery.py -v"
+  }
+}

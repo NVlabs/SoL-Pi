@@ -56,8 +56,10 @@ function packedFiles(): string[] {
 		shell: process.platform === "win32",
 	});
 	if (result.status !== 0) throw new Error(result.stderr || result.stdout);
-	const report = JSON.parse(result.stdout) as PackReport[];
-	return report[0]?.files.map((file) => file.path) ?? [];
+	// npm 12 keys pack reports by package name. Earlier versions return an array.
+	const report = JSON.parse(result.stdout) as PackReport[] | Record<string, PackReport>;
+	const pack = Array.isArray(report) ? report[0] : report["sol-pi"];
+	return pack?.files.map((file) => file.path) ?? [];
 }
 
 describe("published package", () => {
@@ -225,6 +227,17 @@ describe("Pi compatibility check", { timeout: 30_000 }, () => {
 		expect(result.status, result.output).toBe(1);
 		expect(result.output).toContain("Missing public Pi API: @earendil-works/pi-coding-agent getAgentDir");
 		expect(result.output).toContain("Missing public Pi API: createBashToolDefinition");
+	});
+
+	it("ignores installed dependencies under src/studio when checking Pi imports", () => {
+		const script = fakeCheckout({});
+		for (const folder of ["node_modules", ".venv"]) {
+			const dir = join(dirname(dirname(script)), "src", "studio", folder, "dependency");
+			mkdirSync(dir, { recursive: true });
+			writeFileSync(join(dir, "index.d.ts"), "export declare const value: number;");
+		}
+		const result = runScript(script, ["--strict"]);
+		expect(result.status, result.output).toBe(0);
 	});
 
 	it("checks only the Pi imports that survive TypeScript import elision", () => {

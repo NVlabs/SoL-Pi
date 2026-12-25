@@ -26,6 +26,12 @@ The four Pi packages are also tested at 1.0.4 and at 0.84.2, the supported floor
 
 The documentation workflow checks out the MIT-licensed [Star History renderer](https://github.com/star-history/star-history/tree/c326eac651bc5afb4cd40d354223dd419e1e2ae6) to preserve its chart design. Its source and dependencies are installed only for chart generation and are not included in the SoL-Pi npm tarball. The generated chart branch includes the upstream MIT license as `LICENSE-star-history.txt`.
 
+## SoL-Studio (`src/studio`)
+
+`./install.sh studio` installs the Python and Node.js dependencies listed in the [Studio third-party notices](src/studio/THIRD_PARTY_NOTICES.md). External engines are installed separately. Each package and engine retains its own license.
+
+[CrossSkill-Bench](src/studio/benchmark/README.md) includes third-party skill guides and supporting files under their original terms. See [Skills and licenses](src/studio/benchmark/SKILL_LINKS.md) for sources, licenses, notices and external guides.
+
 ## Voxt Fast (`examples/voxt-fast`)
 
 The example is licensed under the Apache License 2.0 (`examples/voxt-fast/LICENSE`). Its `NOTICE` files list the copied and ported code in detail.

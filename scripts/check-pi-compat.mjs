@@ -120,7 +120,10 @@ function compareVersions(left, right) {
 function sourceFiles(dir) {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
 		const path = join(dir, entry.name);
-		if (entry.isDirectory()) return sourceFiles(path);
+		if (entry.isDirectory()) {
+			if (entry.name === "node_modules" || entry.name === ".venv") return [];
+			return sourceFiles(path);
+		}
 		return entry.isFile() && entry.name.endsWith(".ts") ? [path] : [];
 	});
 }

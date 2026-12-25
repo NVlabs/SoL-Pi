@@ -1,0 +1,47 @@
+{
+ "artist": "inputs/art/robot.aseprite",
+ "artist_layers": [
+  "shadow",
+  "legs",
+  "body"
+ ],
+ "atlas_json": "outputs/game/atlas.json",
+ "atlas_png": "outputs/game/atlas.png",
+ "canvas": [
+  480,
+  270
+ ],
+ "case": "ap4_robot",
+ "density": 1,
+ "exporter": "outputs/export_atlas.sh",
+ "ground": "#5C8A3A",
+ "ground_from": 220,
+ "ground_line": 220,
+ "n_frames": 5,
+ "new_layer": {
+  "colour": "#F4A300",
+  "min_px": 5,
+  "name": "antenna",
+  "rows": [
+   0,
+   9
+  ]
+ },
+ "page": "outputs/game/index.html",
+ "scale": 3,
+ "sky": "#9BD4E4",
+ "sky_until": 220,
+ "source": "outputs/robot.aseprite",
+ "sprite": [
+  32,
+  32
+ ],
+ "tag": "walk",
+ "task_sha256": "9dc7db61672d26d4d8bd0a2a65876678494e00d5b64955115205235768b56cc7",
+ "x": {
+  "kind": "walk",
+  "text": "x(t) = 100 + floor(30 t)",
+  "v": 30.0,
+  "x0": 100
+ }
+}

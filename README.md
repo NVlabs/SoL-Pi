@@ -14,12 +14,13 @@
 </p>
 
 > [!NOTE]
-> This repository contains the open-source version of SoL-Pi, a standalone extension for [Pi](https://github.com/earendil-works/pi), and [SoL-Pi v2](#-sol-pi-v2) (Model Switch and Agent Swarm). It is not an official distribution of Pi.
+> This repository contains [SoL-Pi v1](#sol-pi-v1), a standalone extension for [Pi](https://github.com/earendil-works/pi), [SoL-Pi v2](#-sol-pi-v2) (Model Switch and Agent Swarm), and [SoL-Studio](#sol-studio) for linked skill execution. It is not an official distribution of Pi.
 >
 > SoL-Pi is under active development to support pi-v1 and the latest model checkpoints.
 
 ## 📰 News
 
+- **2026-12-24** — **Introducing [SoL-Studio](src/studio/README.md)** ([blog](https://nvlabs.github.io/SoL-Pi/studio/)). Agents can run multiple skills in one call. Relative to native tools, SoL-Studio raised the pass rate by **6.1%** while cutting model costs by **26.5%** and average completion time by **19.8%**. **Many Skills. One Studio.**
 - **2026-12-17** — **SoL-Pi v2 is released** ([blog](https://nvlabs.github.io/SoL-Pi/v2/)). **Model Switch** hands the execution steps of a session to a cheaper model, for Pi, Codex CLI and Claude Code ([`src/model-switch`](src/model-switch)); on EdgeBench it lowers API cost by **26%** within one point of the frontier model alone. **Agent Swarm** (Ultra mode) runs a coordinator with up to 20 parallel workers ([`src/swarm`](src/swarm)) and matches Codex `ultra` at **6.6%** lower cost. Also released: [Voxt Fast](examples/voxt-fast/README.md), an offline macOS dictation app optimized with Agent Swarm ([download](https://github.com/NVlabs/SoL-Pi/releases/tag/voxt-fast-v0.4.0)). See [SoL-Pi v2](#-sol-pi-v2) below to install.
 - **2026-11-20** — Announced SoL-Pi v2 development, with support for Codex and Claude Code and **Ultra**, an agent-swarm mode.
 - **2026-10-14** — Released the [SoL-Pi Skill](examples/sol-pi-skill/README.md) example: use SoL-Pi as a skill from Claude Code (`/sol-pi`) or Codex (`$sol-pi`). The current task is handed to SoL-Pi with the host conversation as context, runs in the background, and its result is reported back to the session.
@@ -43,7 +44,15 @@ cd SoL-Pi
 ./install.sh --help
 ```
 
-The rest of this README covers SoL-Pi v1, which installs with `pi install git:github.com/NVlabs/SoL-Pi`.
+## SoL-Studio
+
+[SoL-Studio](src/studio/README.md) links skills through a local MCP server for Claude Code, Codex CLI and Pi. After an edit, one `look()` call rebuilds the project and returns a preview.
+
+Run `./install.sh studio` from the repository root. Browse the 50 tasks in [CrossSkill-Bench](src/studio/benchmark/README.md).
+
+## SoL-Pi v1
+
+Install the [SoL-Pi extension](src/sol-pi/) with `pi install git:github.com/NVlabs/SoL-Pi`.
 
 ## 💡 TL;DR
 

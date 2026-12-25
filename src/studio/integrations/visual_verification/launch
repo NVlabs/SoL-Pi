@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+# Aseprite and web preview server with verification readback.
+exec "$STUDIO_PY" -I "$(dirname "$0")/service_v.py" "$STUDIO_WORKSPACE" "$STUDIO_EVIDENCE_DIR/ap_calls.jsonl"

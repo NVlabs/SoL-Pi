@@ -1,0 +1,83 @@
+{
+ "schema": "studio-tools-1",
+ "task_id": "w17_a_manual",
+ "server": "studio",
+ "tools": [
+  {
+   "name": "chain_start",
+   "description": "Link the chain and build it once. `build` is your rebuild script (default outputs/make.sh); a starter\n    (every inputs/*.svg exported by Inkscape as a plain SVG into outputs/, every outputs/*.typ compiled by Typst) is\n    written only if it does not exist. Returns ONE sheet: up to 12 PDF pages and SVGs in outputs/ (use look for more)\n    as Inkscape renders them, plus <= 10 facts (pages/size, fonts and whether embedded, raster images, vector figure\n    regions and the fonts of the text inside them, text off the page or overlapping, header/footer per page, SVG font\n    families Typst cannot resolve, freshness). Afterwards any change to inputs/, the build script or outputs/ sources\n    (*.py *.sh *.typ *.json *.csv *.yml *.toml), by any tool, re-runs the build at the next Studio call.",
+   "inputSchema": {
+    "properties": {
+     "build": {
+      "default": "outputs/make.sh",
+      "title": "Build",
+      "type": "string"
+     }
+    },
+    "title": "chain_startArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "look",
+   "description": "Re-sync (re-run the build if any chain file changed) and return the sheet. view: all | pdf | svg. Sheets show 12 items at a time. Use all:2, pdf:2 or svg:2 for the second sheet.",
+   "inputSchema": {
+    "properties": {
+     "view": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "View"
+     }
+    },
+    "title": "lookArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "page",
+   "description": "One PDF page (after syncing the chain) at 2x: vector figure regions outlined in blue, text leaving the page or\n    overlapping other text outlined in red; plus every text line with its font, size and position. n starts at 1;\n    pdf: path relative to the workspace (default: the first PDF in outputs/).",
+   "inputSchema": {
+    "properties": {
+     "n": {
+      "title": "N",
+      "type": "integer"
+     },
+     "pdf": {
+      "default": "",
+      "title": "Pdf",
+      "type": "string"
+     }
+    },
+    "required": [
+     "n"
+    ],
+    "title": "pageArguments",
+    "type": "object"
+   }
+  },
+  {
+   "name": "svg",
+   "description": "Inkscape document report of one SVG in the workspace (e.g. inputs/assembly.svg or outputs/figure.svg; after\n    syncing the chain): page size and viewBox, layers (label, id, visible), objects extending beyond the page, the\n    drawing's bounding box, every font-family and how Inkscape (fontconfig) and Typst resolve it; plus its Inkscape\n    rendering.",
+   "inputSchema": {
+    "properties": {
+     "file": {
+      "title": "File",
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ],
+    "title": "svgArguments",
+    "type": "object"
+   }
+  }
+ ]
+}

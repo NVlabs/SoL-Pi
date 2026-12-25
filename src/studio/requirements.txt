@@ -1,0 +1,8 @@
+anyio==4.16.0
+jsonschema==4.26.0
+mcp==1.30.0
+numpy==2.5.5
+Pillow==13.0.0
+mujoco==4.1.0
+pypdfium2==5.16.0
+pdfplumber==0.11.11

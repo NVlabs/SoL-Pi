@@ -1,0 +1,46 @@
+{
+ "artist": "inputs/art/frog.aseprite",
+ "artist_layers": [
+  "shadow",
+  "legs",
+  "body"
+ ],
+ "atlas_json": "outputs/game/atlas.json",
+ "atlas_png": "outputs/game/atlas.png",
+ "canvas": [
+  480,
+  270
+ ],
+ "case": "ap2_frog",
+ "density": 1,
+ "exporter": "outputs/export_atlas.sh",
+ "ground": "#5C8A3A",
+ "ground_from": 220,
+ "ground_line": 220,
+ "n_frames": 5,
+ "new_layer": {
+  "colour": "#B5651D",
+  "min_px": 6,
+  "name": "parcel",
+  "rows": [
+   5,
+   22
+  ]
+ },
+ "page": "outputs/game/index.html",
+ "scale": 3,
+ "sky": "#9BD4E4",
+ "sky_until": 220,
+ "source": "outputs/frog.aseprite",
+ "sprite": [
+  32,
+  32
+ ],
+ "tag": "hop",
+ "task_sha256": "f052a158b52c72e9515e6c8e8bc9e95cef7f029905442ab5452921bb9cfa95c9",
+ "x": {
+  "kind": "fixed",
+  "text": "x(t) = 240",
+  "x": 240
+ }
+}

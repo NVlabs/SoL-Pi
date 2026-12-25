@@ -1,0 +1,23 @@
+{
+  "name": "sol-studio",
+  "version": "0.1.0",
+  "description": "Build with your skills. Many skills, one call.",
+  "author": {
+    "name": "NVIDIA"
+  },
+  "mcpServers": {
+    "sol-studio": {
+      "command": "python3",
+      "args": [
+        "-I",
+        "${CLAUDE_PLUGIN_ROOT}/mcp_server.py"
+      ],
+      "env": {
+        "SOL_STUDIO_PLUGIN_LAUNCH": "1"
+      }
+    }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/NVlabs/SoL-Pi/tree/main/src/studio",
+  "repository": "https://github.com/NVlabs/SoL-Pi"
+}

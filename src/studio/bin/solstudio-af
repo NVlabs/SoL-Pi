@@ -1,0 +1,42 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+# Run one of the two specialist Action Fusion adapters over MCP stdio.
+set -eu
+if [ "$#" -ne 5 ] || [ "$2" != "--workspace" ] || [ "$4" != "--evidence-dir" ]; then
+    echo "Usage: solstudio-af visual|office --workspace DIR --evidence-dir DIR" >&2
+    exit 2
+fi
+root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd -P)
+case "$1" in
+    visual) ;;
+    office)
+        : "${CX_PORT:?Set CX_PORT to the local workflow engine port}"
+        : "${CX_OPERATIONS:?Set CX_OPERATIONS to the comma-separated operation names}"
+        ;;
+    *) echo "Expected visual or office" >&2; exit 2 ;;
+esac
+if [ ! -d "$3" ] || [ -z "$5" ]; then
+    echo "Supply an existing project and a separate evidence directory" >&2
+    exit 2
+fi
+STUDIO_WORKSPACE=$(CDPATH= cd -- "$3" && pwd -P)
+umask 077
+mkdir -p -- "$5"
+STUDIO_EVIDENCE_DIR=$(CDPATH= cd -- "$5" && pwd -P)
+case "$STUDIO_EVIDENCE_DIR/" in
+    "$STUDIO_WORKSPACE/"*) echo "Keep evidence outside the project" >&2; exit 2 ;;
+esac
+STUDIO_NATIVE_DIR=$STUDIO_EVIDENCE_DIR
+STUDIO_PY=${STUDIO_PY:-"$root/.venv/bin/python"}
+if [ ! -x "$STUDIO_PY" ]; then
+    echo "Install the runtime in .venv or set STUDIO_PY to a Python executable" >&2
+    exit 2
+fi
+export STUDIO_PY STUDIO_WORKSPACE STUDIO_EVIDENCE_DIR STUDIO_NATIVE_DIR
+export PATH="$(dirname "$STUDIO_PY"):$PATH"
+if [ -n "${PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH:-}" ]; then
+    export STUDIO_CHROMIUM="${STUDIO_CHROMIUM:-$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}"
+fi
+cd "$STUDIO_WORKSPACE"
+exec "$root/integrations/action-fusion/$1/launch"

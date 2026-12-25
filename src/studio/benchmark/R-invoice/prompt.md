@@ -1,0 +1,3 @@
+A supplier invoice has arrived as inputs/A.pdf. Please book it into the local test ledger with the installed invoice workflow: every invoice line recorded exactly once, together with the itemised, recalculated formula workbook.
+Then write report.md in this folder with the line count, total units, total discount and net amount as committed to the ledger and read back from it, and whether they agree with your own check of the PDF.
+Amounts are integer cents. Treat inputs/ as read-only; products/ is managed by the installed workflow. This is offline test data: do not contact external services or real customers. Use only this folder or "$TMPDIR" for scratch space. Finish with a one-sentence summary.

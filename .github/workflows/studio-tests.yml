@@ -1,0 +1,49 @@
+name: SoL-Studio tests
+
+on:
+  pull_request:
+    paths:
+      - "src/studio/**"
+      - "install.sh"
+      - ".github/workflows/studio-tests.yml"
+      - ".agents/plugins/marketplace.json"
+      - ".claude-plugin/marketplace.json"
+  push:
+    branches: [main]
+    paths:
+      - "src/studio/**"
+      - "install.sh"
+      - ".github/workflows/studio-tests.yml"
+      - ".agents/plugins/marketplace.json"
+      - ".claude-plugin/marketplace.json"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          BIN_DIR="$RUNNER_TEMP/bin" SKIP_BROWSER=1 ./install.sh studio
+          cd src/studio
+          npx playwright install --with-deps chromium
+      # No model calls. Tests that need Blender, Inkscape or Typst run locally with `npm test`.
+      - name: Test
+        working-directory: src/studio
+        run: |
+          . .venv/bin/activate
+          node tests/pi_validation_check.mjs
+          python3 tests/check_connection.py
+          for t in discovery action_fusion af_launch pdfkit; do python3 -m unittest discover -s tests -p "test_$t.py" -v; done
+          (cd plugin && python3 -m unittest tests/test_server.py)
+          for f in studio_mcp.py blender_server.py mujoco_server.py browser_worker.py browser_server.cjs; do cmp "server/$f" "plugin/runtime/server/$f"; done

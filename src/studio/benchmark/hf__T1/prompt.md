@@ -1,0 +1,7 @@
+I have a short motion clip at inputs/reference.mp4 (12 seconds, 1280x720, 30 fps, no sound) and a storyboard of it in inputs/storyboard.txt. I need it rebuilt as an editable HyperFrames project that matches the original as closely as possible: same layout, colours, text, captions, timing and transitions.
+
+Put the project in outputs/project/ and render it to outputs/final.mp4 at the same size, frame rate and length as the original. No voiceover or music. I won't be around to look at a preview, so don't wait for my approval: go ahead and render when it's ready.
+
+We are on HyperFrames 0.9.94 (it is installed here), so please stick to that version rather than upgrading.
+
+HyperFrames 0.9.94 skill references — [hyperframes](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/hyperframes/SKILL.md) · [hyperframes-cli](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/hyperframes-cli/SKILL.md) · [hyperframes-registry](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/hyperframes-registry/SKILL.md) · [media-use](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/media-use/SKILL.md) · [reverse-any-video](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/reverse-any-video/SKILL.md) · [style-sampling](https://github.com/heygen-com/hyperframes/blob/81869faaa769c3a1f720ac6adcf59d3201a58046/skills/style-sampling/SKILL.md).

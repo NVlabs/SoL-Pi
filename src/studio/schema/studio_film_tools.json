@@ -1,0 +1,40 @@
+{
+  "tools": [
+    {
+      "name": "preview",
+      "description": "Sample up to eight source frames from inputs/timeline.json and outputs/scene.mjs. No audio needed.",
+      "inputSchema": {
+        "properties": {},
+        "title": "previewArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "deliver",
+      "description": "Build and verify outputs/film/final.mp4 with outputs/score.py. Set absolute gain_db to save a mix\n        change in this call. Reuse matching verified picture automatically. fresh forces a new render.",
+      "inputSchema": {
+        "properties": {
+          "gain_db": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Gain Db"
+          },
+          "fresh": {
+            "default": false,
+            "title": "Fresh",
+            "type": "boolean"
+          }
+        },
+        "title": "deliverArguments",
+        "type": "object"
+      }
+    }
+  ]
+}
