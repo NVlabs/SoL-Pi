@@ -26,8 +26,10 @@ import {
 	type ExtensionAPI,
 	type ExtensionContext,
 	type ExtensionFactory,
+	type Theme,
 	type WriteToolOptions,
 } from "@earendil-works/pi-coding-agent";
+import { type Component, Text } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
 import { resolveToolPath } from "./file-queue.ts";
 import { isNestedToolCallId, renderSolPiTool, showSolPiSavings } from "../../tui.ts";
@@ -82,6 +84,18 @@ function showsSavingsBanner(thenRun: unknown, context: { readonly isError?: bool
 	return Boolean(thenRun) && !context.isError;
 }
 
+function fuseRow(base: Component, showsBanner: boolean, theme: Theme): Component {
+	if (showsBanner) return renderSolPiTool(theme, "Action Fusion", "1 model round-trip avoided", base);
+	return base;
+}
+
+function fallbackResult(text: string, expanded: boolean): Component {
+	if (expanded) return new Text(text, 0, 0);
+	const lines = text.split("\n");
+	const preview = lines.slice(0, 10).join("\n").slice(0, 2000);
+	return new Text(preview + (lines.length > 10 || preview.length < text.length ? "\n... (expand to see more)" : ""), 0, 0);
+}
+
 export function createActionFusionExtension(options: ActionFusionOptions = {}): ExtensionFactory {
 	const baseEdit = memoizeByCwd((cwd: string) => createEditToolDefinition(cwd, options.editOptions));
 	const baseWrite = memoizeByCwd((cwd: string) => createWriteToolDefinition(cwd, options.writeOptions));
@@ -116,18 +130,19 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 				announceSavings(status, toolCallId, ctx);
 				return result;
 			},
-			renderCall: (args, theme, context) => {
-				const base = baseEdit(context.cwd).renderCall!(args, theme, context);
-				return showsSavingsBanner(args.then_run, context)
-					? renderSolPiTool(theme, "Action Fusion", "1 model round-trip avoided", base)
-					: base;
-			},
-			renderResult: (result, resultOptions, theme, context) => {
-				const base = baseEdit(context.cwd).renderResult!(result, resultOptions, theme, context);
-				return showsSavingsBanner(context.args.then_run, context)
-					? renderSolPiTool(theme, "Action Fusion", "1 model round-trip avoided", base)
-					: base;
-			},
+			renderCall: (args, theme, context) =>
+				fuseRow(
+					baseEdit(context.cwd).renderCall?.(args, theme, context) ?? new Text(`edit ${args.path ?? ""}`, 0, 0),
+					showsSavingsBanner(args.then_run, context),
+					theme,
+				),
+			renderResult: (result, resultOptions, theme, context) =>
+				fuseRow(
+					baseEdit(context.cwd).renderResult?.(result, resultOptions, theme, context) ??
+						fallbackResult(result.content.map((block) => block.type === "text" ? block.text : "[image]").join("\n"), resultOptions.expanded),
+					showsSavingsBanner(context.args.then_run, context),
+					theme,
+				),
 		});
 
 		pi.registerTool<typeof writeParameters, undefined>({
@@ -147,18 +162,19 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 				announceSavings(status, toolCallId, ctx);
 				return result;
 			},
-			renderCall: (args, theme, context) => {
-				const base = baseWrite(context.cwd).renderCall!(args, theme, context);
-				return showsSavingsBanner(args.then_run, context)
-					? renderSolPiTool(theme, "Action Fusion", "1 model round-trip avoided", base)
-					: base;
-			},
-			renderResult: (result, resultOptions, theme, context) => {
-				const base = baseWrite(context.cwd).renderResult!(result, resultOptions, theme, context);
-				return showsSavingsBanner(context.args.then_run, context)
-					? renderSolPiTool(theme, "Action Fusion", "1 model round-trip avoided", base)
-					: base;
-			},
+			renderCall: (args, theme, context) =>
+				fuseRow(
+					baseWrite(context.cwd).renderCall?.(args, theme, context) ?? new Text(`write ${args.path ?? ""}`, 0, 0),
+					showsSavingsBanner(args.then_run, context),
+					theme,
+				),
+			renderResult: (result, resultOptions, theme, context) =>
+				fuseRow(
+					baseWrite(context.cwd).renderResult?.(result, resultOptions, theme, context) ??
+						fallbackResult(result.content.map((block) => block.type === "text" ? block.text : "[image]").join("\n"), resultOptions.expanded),
+					showsSavingsBanner(context.args.then_run, context),
+					theme,
+				),
 		});
 	};
 }
