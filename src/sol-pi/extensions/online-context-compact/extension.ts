@@ -43,6 +43,8 @@ export const SKIPPED_COMPACTION_REMINDER =
 	"Continue the remaining work from the current plan.";
 // Pi rejects these before committing a replacement summary, so the current
 // context is still usable. Unknown errors and user cancellation remain distinct.
+// Pi 1.6+ prefixes the rejection it rethrows from AgentSession.compact().
+const COMPACTION_FAILED_PREFIX = /^Compaction failed:\s*/;
 const RECOVERABLE_COMPACTION_ERRORS = new Set([
 	"Nothing to compact (session too small)",
 	"Already compacted",
@@ -449,7 +451,7 @@ export function createOnlineContextCompactExtension(options: OnlineContextCompac
 				});
 				compactionInFlight = false;
 				const failure = compactionError && !isUserAbort(compactionError) ? compactionError : undefined;
-				const recoverableError = failure !== undefined && RECOVERABLE_COMPACTION_ERRORS.has(failure.message);
+				const recoverableError = failure !== undefined && RECOVERABLE_COMPACTION_ERRORS.has(failure.message.replace(COMPACTION_FAILED_PREFIX, ""));
 				if (recoverableError) {
 					compactionRefused = true;
 					pi.appendEntry("sol-pi-online-context-compact-skipped", { reason: failure!.message });

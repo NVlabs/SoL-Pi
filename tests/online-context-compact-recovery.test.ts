@@ -82,6 +82,20 @@ describe("Online Context Compact recovery", () => {
 		expect(compact).toHaveBeenCalledTimes(2);
 	});
 
+	it.each([
+		"Compaction failed: Nothing to compact (session too small)",
+		"Compaction failed: Already compacted",
+		"Compaction failed: Summarization failed: generation hit the token cap and the summary is incomplete",
+	])("treats Pi's wrapped refusal %s as a skip", async (message) => {
+		const { pi, manager, ctx, boundary } = await scenario(new Error(message));
+		await boundary("first");
+		await expect(pi.emit("agent_settled", {}, ctx)).resolves.toBeUndefined();
+		expect(pi.sentMessages[0]?.message.content).toBe(SKIPPED_COMPACTION_REMINDER);
+		expect(manager.entries).toEqual(expect.arrayContaining([
+			expect.objectContaining({ type: "custom", customType: "sol-pi-online-context-compact-skipped", data: { reason: message } }),
+		]));
+	});
+
 	it.each([new Error("Compaction cancelled"), Object.assign(new Error("cancelled"), { name: "AbortError" })])("does not resume cancelled work: $name / $message", async (error) => {
 		const { pi, ctx, boundary } = await scenario(error);
 		await boundary("first");
