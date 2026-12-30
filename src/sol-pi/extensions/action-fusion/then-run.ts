@@ -59,18 +59,24 @@ function thenRunSkippedError(error: unknown): Error {
 	return new Error(`${errorText(error)}\n\n${THEN_RUN_SKIPPED} ${THEN_RUN_SKIPPED_REASON}`);
 }
 
-async function fileSha256(path: string): Promise<string> {
-	return createHash("sha256").update(await readFile(path)).digest("hex");
+/** Reads a file for the hash guard; the local filesystem unless an extension provides its own. */
+export type FileReader = (absolutePath: string) => Promise<Buffer>;
+
+const readLocalFile: FileReader = (path) => readFile(path);
+
+async function fileSha256(path: string, read: FileReader): Promise<string> {
+	return createHash("sha256").update(await read(path)).digest("hex");
 }
 
 export async function assertUnchangedBeforeCommand(
 	path: string,
 	yieldForInterference: () => Promise<void> = () => new Promise<void>((resolve) => setImmediate(resolve)),
+	read: FileReader = readLocalFile,
 ): Promise<void> {
 	try {
-		const mutationHash = await fileSha256(path);
+		const mutationHash = await fileSha256(path, read);
 		await yieldForInterference();
-		const commandHash = await fileSha256(path);
+		const commandHash = await fileSha256(path, read);
 		if (mutationHash !== commandHash) {
 			throw new Error("target content changed after the fused mutation");
 		}
@@ -101,6 +107,8 @@ interface FusedMutationOptions<TDetails> {
 	bashOptions: BashToolOptions | undefined;
 	signal: AbortSignal | undefined;
 	ctx: ToolExecuteContext;
+	/** Where the hash guard reads the target; the local filesystem by default. */
+	readFile?: FileReader;
 }
 
 /**
@@ -123,6 +131,7 @@ export async function runFusedMutation<TDetails>({
 	bashOptions,
 	signal,
 	ctx,
+	readFile: read = readLocalFile,
 }: FusedMutationOptions<TDetails>): Promise<{ result: AgentToolResult<TDetails>; status: ThenRunStatus }> {
 	return withFusedFileQueue(absolutePath, async () => {
 		let mutationResult: AgentToolResult<TDetails>;
@@ -145,7 +154,7 @@ export async function runFusedMutation<TDetails>({
 			};
 		}
 
-		await assertUnchangedBeforeCommand(absolutePath);
+		await assertUnchangedBeforeCommand(absolutePath, undefined, read);
 		const bash = createBashToolDefinition(ctx.cwd, bashOptions);
 		let bashResult: AgentToolResult<unknown>;
 		try {

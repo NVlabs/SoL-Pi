@@ -13,6 +13,8 @@ import {
 	type ToolDefinition,
 } from "@earendil-works/pi-coding-agent";
 import {
+	ACTION_FUSION_LOADED_EVENT,
+	ACTION_FUSION_OPERATIONS_EVENT,
 	type ActionFusionOptions,
 	assertUnchangedBeforeCommand,
 	createActionFusionExtension,
@@ -667,6 +669,92 @@ describe("action fusion then_run", () => {
 			assertUnchangedBeforeCommand(filePath, async () => {
 				await writeFile(filePath, "external change\n");
 			}),
+		).rejects.toThrow("[then_run:skipped] target content changed after the fused mutation");
+	});
+});
+
+describe("operations provided by another extension", () => {
+	function loadWithBus(): FusedTools & { emit: (channel: string, data: unknown) => void; loaded: string[] } {
+		const registered = new Map<string, ToolDefinition>();
+		const handlers = new Map<string, Array<(data: unknown) => void>>();
+		const loaded: string[] = [];
+		const events = {
+			on: (channel: string, handler: (data: unknown) => void) => {
+				handlers.set(channel, [...(handlers.get(channel) ?? []), handler]);
+				return () => {};
+			},
+			emit: (channel: string, data: unknown) => {
+				loaded.push(channel);
+				for (const handler of handlers.get(channel) ?? []) handler(data);
+			},
+		};
+		const pi = { registerTool: (tool: ToolDefinition) => registered.set(tool.name, tool), events } as unknown as ExtensionAPI;
+		createActionFusionExtension()(pi);
+		const edit = registered.get("edit");
+		const write = registered.get("write");
+		if (!edit || !write) throw new Error("action fusion did not register edit and write");
+		return { edit, write, emit: events.emit, loaded };
+	}
+
+	it("announces that it loaded, so an earlier extension can provide its operations again", () => {
+		expect(loadWithBus().loaded).toEqual([ACTION_FUSION_LOADED_EVENT]);
+	});
+
+	it("mutates, guards and runs the command through the provided operations, not the local machine", async () => {
+		const dir = await createTempDir();
+		const filePath = join(dir, "remote.txt");
+		const remote = new Map<string, Buffer>([[filePath, Buffer.from("old\n")]]);
+		const commands: string[] = [];
+		const { edit, write, emit } = loadWithBus();
+		emit(ACTION_FUSION_OPERATIONS_EVENT, {
+			edit: {
+				readFile: async (path: string) => remote.get(path) ?? Buffer.from(""),
+				writeFile: async (path: string, content: string) => void remote.set(path, Buffer.from(content)),
+				access: async () => {},
+			},
+			write: {
+				writeFile: async (path: string, content: string) => void remote.set(path, Buffer.from(content)),
+				mkdir: async () => {},
+			},
+			bash: {
+				exec: async (command: string, _cwd: string, { onData }: { onData: (data: Buffer) => void }) => {
+					commands.push(command);
+					onData(Buffer.from(`saw ${remote.get(filePath)?.toString().trim()}\n`));
+					return { exitCode: 0 };
+				},
+			},
+		});
+
+		const edited = await edit.execute(
+			"edit-remote",
+			{ path: filePath, edits: [{ oldText: "old", newText: "new" }], then_run: { command: "check" } },
+			undefined,
+			undefined,
+			createContext(dir),
+		);
+		expect(text(edited)).toContain("[then_run:succeeded]");
+		expect(text(edited)).toContain("saw new");
+
+		const written = await write.execute(
+			"write-remote",
+			{ path: join(dir, "made.txt"), content: "made\n", then_run: { command: "check made" } },
+			undefined,
+			undefined,
+			createContext(dir),
+		);
+		expect(text(written)).toContain("[then_run:succeeded]");
+		expect(commands).toEqual(["check", "check made"]);
+		// Nothing reached the local disk: the file there is untouched, and made.txt does not exist.
+		expect(await readFile(filePath, "utf8").catch(() => "absent")).toBe("absent");
+		expect(remote.get(join(dir, "made.txt"))?.toString()).toBe("made\n");
+	});
+
+	it("guards the command with the provided reader", async () => {
+		const dir = await createTempDir();
+		const filePath = join(dir, "guarded.txt");
+		let reads = 0;
+		await expect(
+			assertUnchangedBeforeCommand(filePath, async () => {}, async () => Buffer.from(`read ${reads++}`)),
 		).rejects.toThrow("[then_run:skipped] target content changed after the fused mutation");
 	});
 });

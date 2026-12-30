@@ -15,23 +15,56 @@
  * definitions: their schemas, prompt text, argument shims, and renderers.
  *
  * This standalone version composes only Pi's public tool definitions.
+ *
+ * Another extension that runs tools somewhere else, such as a sandbox or a
+ * remote machine, can hand its operations to the fused tools on the shared
+ * event bus (see {@link ACTION_FUSION_OPERATIONS_EVENT}). Without them the
+ * fused tools would replace that extension's `edit` and `write` and act on the
+ * local machine instead.
  */
 
 import {
+	type BashOperations,
 	type BashToolOptions,
 	createEditToolDefinition,
+	type EditOperations,
 	createWriteToolDefinition,
 	type EditToolDetails,
 	type EditToolOptions,
 	type ExtensionAPI,
 	type ExtensionContext,
 	type ExtensionFactory,
+	type WriteOperations,
 	type WriteToolOptions,
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { resolveToolPath } from "./file-queue.ts";
 import { isNestedToolCallId, renderSolPiTool, showSolPiSavings } from "../../tui.ts";
-import { createThenRunSchema, runFusedMutation, type ThenRunInput, type ThenRunStatus } from "./then-run.ts";
+import {
+	createThenRunSchema,
+	type FileReader,
+	runFusedMutation,
+	type ThenRunInput,
+	type ThenRunStatus,
+} from "./then-run.ts";
+
+/**
+ * Event on `pi.events` that hands the fused tools the operations of an
+ * extension that runs tools elsewhere. Emit it while loading; the latest
+ * payload applies to every later call. Action Fusion emits
+ * {@link ACTION_FUSION_LOADED_EVENT} when it loads, so an extension that
+ * loaded earlier can emit its operations again.
+ */
+export const ACTION_FUSION_OPERATIONS_EVENT = "sol-pi:action-fusion:operations";
+export const ACTION_FUSION_LOADED_EVENT = "sol-pi:action-fusion:loaded";
+
+export interface ActionFusionOperations {
+	readonly edit?: EditOperations;
+	readonly write?: WriteOperations;
+	readonly bash?: BashOperations;
+	/** Read for the hash guard between the mutation and the command; defaults to `edit.readFile`. */
+	readonly readFile?: FileReader;
+}
 
 const EDIT_THEN_RUN_DESCRIPTION =
 	"Command to run next on this file after the edit succeeds — e.g. run, build, start/restart, install, or check it; optional timeout in seconds. Skipped if the edit fails; a non-zero exit is reported but keeps the edit.";
@@ -87,6 +120,22 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 	const baseWrite = memoizeByCwd((cwd: string) => createWriteToolDefinition(cwd, options.writeOptions));
 
 	return (pi: ExtensionAPI) => {
+		let provided: ActionFusionOperations = {};
+		pi.events?.on(ACTION_FUSION_OPERATIONS_EVENT, (data) => {
+			provided = (data ?? {}) as ActionFusionOperations;
+		});
+		pi.events?.emit(ACTION_FUSION_LOADED_EVENT, {});
+		// Provided operations win over the programmatic options, and are read on every call.
+		const editFor = (cwd: string) =>
+			provided.edit ? createEditToolDefinition(cwd, { ...options.editOptions, operations: provided.edit }) : baseEdit(cwd);
+		const writeFor = (cwd: string) =>
+			provided.write
+				? createWriteToolDefinition(cwd, { ...options.writeOptions, operations: provided.write })
+				: baseWrite(cwd);
+		const bashFor = (): BashToolOptions | undefined =>
+			provided.bash ? { ...options.bashOptions, operations: provided.bash } : options.bashOptions;
+		const readerFor = (): FileReader | undefined => provided.readFile ?? provided.edit?.readFile;
+
 		const editTemplate = baseEdit(process.cwd());
 		const writeTemplate = baseWrite(process.cwd());
 
@@ -108,10 +157,11 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 					toolCallId,
 					absolutePath: resolveToolPath(ctx.cwd, input.path),
 					thenRun: then_run,
-					bashOptions: options.bashOptions,
+					bashOptions: bashFor(),
 					signal,
 					ctx,
-					mutate: () => baseEdit(ctx.cwd).execute(toolCallId, editInput, signal, onUpdate, ctx),
+					readFile: readerFor(),
+					mutate: () => editFor(ctx.cwd).execute(toolCallId, editInput, signal, onUpdate, ctx),
 				});
 				announceSavings(status, toolCallId, ctx);
 				return result;
@@ -139,10 +189,11 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 					toolCallId,
 					absolutePath: resolveToolPath(ctx.cwd, input.path),
 					thenRun: then_run,
-					bashOptions: options.bashOptions,
+					bashOptions: bashFor(),
 					signal,
 					ctx,
-					mutate: () => baseWrite(ctx.cwd).execute(toolCallId, writeInput, signal, onUpdate, ctx),
+					readFile: readerFor(),
+					mutate: () => writeFor(ctx.cwd).execute(toolCallId, writeInput, signal, onUpdate, ctx),
 				});
 				announceSavings(status, toolCallId, ctx);
 				return result;
@@ -163,7 +214,7 @@ export function createActionFusionExtension(options: ActionFusionOptions = {}): 
 	};
 }
 
-export type { ThenRunInput } from "./then-run.ts";
+export type { FileReader, ThenRunInput } from "./then-run.ts";
 export {
 	assertUnchangedBeforeCommand,
 	executeMutationThenRun,
